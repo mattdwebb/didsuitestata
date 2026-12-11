@@ -1,0 +1,250 @@
+-------------------------------------------------------------------------------
+      name:  compatibility_evidence
+       log:  $SCRATCH/unident
+> ified_cells_do.log
+  log type:  text
+ opened on:  11 Dec 2026, 17:29:29
+
+. display "LICENSED_STATA_VERSION=" c(stata_version)
+LICENSED_STATA_VERSION=18.5
+
+. capture noisily do "C:/Users/mattw/AppData/Local/Temp/didsuite-compat-7_zwvru
+> g/unidentified_cells_do.do"
+
+. version 16
+
+. clear all
+
+. set more off
+
+. adopath ++ ".."
+  [1]              ".."
+  [2]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/fastcsdid/stata"
+  [3]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/fastlpdidstata"
+  [4]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/faststackedstata"
+  [5]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/suitedidintstata"
+  [6]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/suiteundidstata"
+  [7]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/fastflexstata"
+  [8]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/fastbjsstata"
+  [9]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/fastdid2sstata"
+  [10]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/fasttwfestata"
+  [11]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/didsuitestata"
+  [12] (BASE)      "C:\Program Files\Stata18\ado\base/"
+  [13] (SITE)      "C:\Program Files\Stata18\ado\site/"
+  [14]             "."
+  [15] (PERSONAL)  "C:\Users\mattw\ado\personal/"
+  [16] (PLUS)      "C:\Users\mattw\ado\plus/"
+  [17] (OLDPLACE)  "c:\ado/"
+
+. adopath ++ "../../fastcsdid/stata"
+  [1]              "../../fastcsdid/stata"
+  [2]              ".."
+  [3]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/fastcsdid/stata"
+  [4]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/fastlpdidstata"
+  [5]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/faststackedstata"
+  [6]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/suitedidintstata"
+  [7]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/suiteundidstata"
+  [8]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/fastflexstata"
+  [9]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/fastbjsstata"
+  [10]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/fastdid2sstata"
+  [11]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/fasttwfestata"
+  [12]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/didsuitestata"
+  [13] (BASE)      "C:\Program Files\Stata18\ado\base/"
+  [14] (SITE)      "C:\Program Files\Stata18\ado\site/"
+  [15]             "."
+  [16] (PERSONAL)  "C:\Users\mattw\ado\personal/"
+  [17] (PLUS)      "C:\Users\mattw\ado\plus/"
+  [18] (OLDPLACE)  "c:\ado/"
+
+. tempfile summary
+
+. tempname records
+
+. postfile `records' str3 method str10 weighting double cluster double deletion
+>  double att double se using "`summary'", replace
+(file
+    $SCRATCH\ST_2fac_000001
+    > .tmp not found)
+
+. foreach method in reg dr {
+  2.  foreach weighting in fullwindow comparison {
+  3.   import delimited using unidentified_cell.csv, clear varnames(1) asdouble
+  4.   didsuite y x z [aw=w], time(time) cluster(cluster) gvar(g) datamode(rcs)
+>  estimators(csdid) csdidmethod(`method') csdidweights(`weighting') inference(
+> point)
+  5.   matrix bad=e(results)
+  6.   assert missing(bad[1,1])
+  7.   tempfile table
+  8.   didsuite y x z [aw=w], time(time) cluster(cluster) gvar(g) datamode(rcs)
+>  estimators(csdid) csdidmethod(`method') csdidweights(`weighting') inference(
+> point) saving("`table'")
+  9.   preserve
+ 10.   use "`table'", clear
+ 11.   assert status=="IDENTIFICATION_FAILURE"
+ 12.   restore
+ 13.   import delimited using partial_deletion.csv, clear varnames(1) asdouble
+ 14.   didsuite y x z [aw=w], time(time) cluster(cluster) gvar(g) datamode(rcs)
+>  estimators(csdid) csdidmethod(`method') csdidweights(`weighting')
+ 15.   matrix good=e(results)
+ 16.   matrix del=e(deletions)
+ 17.   assert !missing(good[1,1],good[1,6])
+ 18.   assert good[1,8]==12
+ 19.   assert rowsof(del)==13
+ 20.   forvalues j=1/13 {
+ 21.    assert !missing(del[`j',1])
+ 22.    post `records' ("`method'") ("`weighting'") (`j') (del[`j',1]) (good[1,
+> 1]) (good[1,6])
+ 23.   }
+ 24.   if "`weighting'"=="fullwindow" {
+ 25.    fastcsdid y, time(time) cluster(cluster) gvar(g) weights(w) covariates(
+> x z) method(`method') jackknife
+ 26.    matrix standalone=e(deleted)
+ 27.    forvalues j=1/13 {
+ 28.     assert abs(standalone[`j',1]-del[`j',1])<1e-8
+ 29.    }
+ 30.   }
+ 31.  }
+ 32. }
+(8 vars, 893 obs)
+(1 missing value generated)
+(1 missing value generated)
+(1 missing value generated)
+(1 missing value generated)
+(1 missing value generated)
+
+DiD Suite: estimates and clustered uncertainty
+                   Model        ATT  Native SE      JK SE       Status
+                   csdid          .          .          .      FAIL-ID
+(1 missing value generated)
+(1 missing value generated)
+(1 missing value generated)
+(1 missing value generated)
+(1 missing value generated)
+
+DiD Suite: estimates and clustered uncertainty
+                   Model        ATT  Native SE      JK SE       Status
+                   csdid          .          .          .      FAIL-ID
+(8 vars, 908 obs)
+(1 missing value generated)
+
+DiD Suite: estimates and clustered uncertainty
+                   Model        ATT  Native SE      JK SE       Status
+                   csdid     0.0948     0.0931     0.2067         PASS
+RCS aggregate ATT =   0.09480404
+Native SE (normal reference) =   0.09313267
+(8 vars, 893 obs)
+(1 missing value generated)
+(1 missing value generated)
+(1 missing value generated)
+(1 missing value generated)
+(1 missing value generated)
+
+DiD Suite: estimates and clustered uncertainty
+                   Model        ATT  Native SE      JK SE       Status
+                   csdid          .          .          .      FAIL-ID
+(1 missing value generated)
+(1 missing value generated)
+(1 missing value generated)
+(1 missing value generated)
+(1 missing value generated)
+
+DiD Suite: estimates and clustered uncertainty
+                   Model        ATT  Native SE      JK SE       Status
+                   csdid          .          .          .      FAIL-ID
+(8 vars, 908 obs)
+(1 missing value generated)
+
+DiD Suite: estimates and clustered uncertainty
+                   Model        ATT  Native SE      JK SE       Status
+                   csdid     0.1073     0.0970     0.2144         PASS
+(8 vars, 893 obs)
+(1 missing value generated)
+(1 missing value generated)
+(1 missing value generated)
+(1 missing value generated)
+(1 missing value generated)
+
+DiD Suite: estimates and clustered uncertainty
+                   Model        ATT  Native SE      JK SE       Status
+                   csdid          .          .          .      FAIL-ID
+(1 missing value generated)
+(1 missing value generated)
+(1 missing value generated)
+(1 missing value generated)
+(1 missing value generated)
+
+DiD Suite: estimates and clustered uncertainty
+                   Model        ATT  Native SE      JK SE       Status
+                   csdid          .          .          .      FAIL-ID
+(8 vars, 908 obs)
+(1 missing value generated)
+
+DiD Suite: estimates and clustered uncertainty
+                   Model        ATT  Native SE      JK SE       Status
+                   csdid     0.2574     0.1188     0.2815         PASS
+RCS aggregate ATT =   0.25737048
+Native SE (normal reference) =   0.11883844
+(8 vars, 893 obs)
+(1 missing value generated)
+(1 missing value generated)
+(1 missing value generated)
+(1 missing value generated)
+(1 missing value generated)
+
+DiD Suite: estimates and clustered uncertainty
+                   Model        ATT  Native SE      JK SE       Status
+                   csdid          .          .          .      FAIL-ID
+(1 missing value generated)
+(1 missing value generated)
+(1 missing value generated)
+(1 missing value generated)
+(1 missing value generated)
+
+DiD Suite: estimates and clustered uncertainty
+                   Model        ATT  Native SE      JK SE       Status
+                   csdid          .          .          .      FAIL-ID
+(8 vars, 908 obs)
+(1 missing value generated)
+
+DiD Suite: estimates and clustered uncertainty
+                   Model        ATT  Native SE      JK SE       Status
+                   csdid     0.2703     0.1236     0.2827         PASS
+
+. postclose `records'
+
+. use "`summary'", clear
+
+. format cluster deletion att se %24.17g
+
+. export delimited using unidentified_results.csv, replace datafmt
+file unidentified_results.csv saved
+
+. display "FULL_SAMPLE_FAILURE_AND_SURVIVING_DELETIONS_PASS"
+FULL_SAMPLE_FAILURE_AND_SURVIVING_DELETIONS_PASS
+
+. 
+end of do-file
+
+. local rc=_rc
+
+. capture log close _all

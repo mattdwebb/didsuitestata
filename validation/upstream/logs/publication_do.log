@@ -1,0 +1,162 @@
+-------------------------------------------------------------------------------
+      name:  compatibility_evidence
+       log:  $SCRATCH/publica
+> tion_do.log
+  log type:  text
+ opened on:  11 Dec 2026, 17:29:39
+
+. display "LICENSED_STATA_VERSION=" c(stata_version)
+LICENSED_STATA_VERSION=18.5
+
+. capture noisily do "C:/Users/mattw/AppData/Local/Temp/didsuite-compat-7_zwvru
+> g/publication_do.do"
+
+. version 16
+
+. set more off
+
+. * Exercise real single- and multi-specification output before the escaping fi
+> xture.
+. import delimited using "../examples/school_policy.csv", clear varnames(1) asd
+> ouble
+(7 vars, 960 obs)
+
+. tempfile single actual_multi
+
+. quietly didsuite test_score baseline_score, time(year) cluster(school) gvar(f
+> irst_treat) estimators(cdh) cdheffects(2)
+
+. assert colsof(e(results))==17
+
+. didsuite_export using "`single'", format(markdown)
+DiD Suite results exported as markdown: C:\Users\mattw\AppData\Local\Temp\didsu
+> ite-compat-7_zwvrug\ST_30b0_000001.tmp
+
+. quietly didsuite test_score baseline_score, time(year) cluster(school) gvar(f
+> irst_treat) ///
+>     specs("adjusted: cdh, cdheffects(2) | bare: cdh, nocovariates cdheffects(
+> 2)")
+
+. assert rowsof(e(results))==2 & "`e(model1)'"=="adjusted" & "`e(model2)'"=="ba
+> re"
+
+. didsuite_export using "`actual_multi'", format(latex)
+DiD Suite results exported as latex: C:\Users\mattw\AppData\Local\Temp\didsuite
+> -compat-7_zwvrug\ST_30b0_000002.tmp
+
+. capture program drop _didsuite_publication_fixture
+
+. program define _didsuite_publication_fixture, eclass
+  1.     version 16
+  2.     tempname result
+  3.     matrix `result'=(1.25,.2,6.25,.,.001,.3,4.1666667,7,.004,.05,.1,100,8,
+> .858,1.642,.5406,1.9594 \ 2.5,.,.,.,.,.4,6.25,7,.0004,.,.,90,7,.,.,1.554,3.44
+> 6)
+  4.     matrix colnames `result'=estimate native_se native_stat native_df nati
+> ve_p jackknife_se jackknife_t jackknife_df jackknife_p ri_beta_p ri_t_native_
+> p N N_clust native_ci_lower native_ci_upper jackknife_ci_lower jackknife_ci_u
+> pper
+  5.     matrix rownames `result'=csdid didint
+  6.     ereturn clear
+  7.     ereturn matrix results=`result'
+  8.     ereturn scalar level=95
+  9.     ereturn local cmd didsuite
+ 10.     ereturn local model1 "RA model"
+ 11.     ereturn local variant1 "CSDID-RA"
+ 12.     ereturn local target1 "Overall ATT"
+ 13.     ereturn local status1 "PASS"
+ 14.     ereturn local model2 "Adjusted"
+ 15.     ereturn local variant2 "DID-INT"
+ 16.     ereturn local target2 "Surviving aggregate"
+ 17.     ereturn local status2 "native_inference_unavailable"
+ 18. end
+
+. _didsuite_publication_fixture
+
+. mata: st_global("e(model1)","RA & B_50% {x} # "+char(36)+" "+char(92)+" ~ ^ |
+>  <tag> * [q] "+char(96))
+
+. mata: st_global("e(target1)","ATT("+char(34)+"cohort"+char(34)+") & weighted_
+> aggregate")
+
+. tempfile tex md
+
+. didsuite_export using "`tex'", format(latex)
+DiD Suite results exported as latex: C:\Users\mattw\AppData\Local\Temp\didsuite
+> -compat-7_zwvrug\ST_30b0_000003.tmp
+
+. didsuite_export using "`md'", format(markdown)
+DiD Suite results exported as markdown: C:\Users\mattw\AppData\Local\Temp\didsu
+> ite-compat-7_zwvrug\ST_30b0_000004.tmp
+
+. assert "`e(cmd)'"=="didsuite" & e(results)[1,1]==1.25
+
+. capture didsuite_export using "`tex'", format(latex)
+
+. assert _rc==602
+
+. didsuite_export using "`tex'", format(latex) replace
+DiD Suite results exported as latex: C:\Users\mattw\AppData\Local\Temp\didsuite
+> -compat-7_zwvrug\ST_30b0_000003.tmp
+
+. capture didsuite_export using "`tex'", format(html) replace
+
+. assert _rc==198
+
+. mata:
+------------------------------------------------- mata (type end to exit) -----
+: string scalar _didsuite_publication_read(string scalar filename)
+> {
+>     real scalar fh
+>     string scalar line,out
+>     fh=fopen(filename,"r"); out=""
+>     while((line=fget(fh))!=J(0,0,"")) out=out+line+char(10)
+>     fclose(fh)
+>     return(out)
+> }
+
+: bs=char(92)
+
+: tex=_didsuite_publication_read(st_local("tex"))
+
+: md=_didsuite_publication_read(st_local("md"))
+
+: assert(strpos(tex,bs+"toprule")>0)
+
+: assert(strpos(tex,bs+"&")>0 & strpos(tex,bs+"_")>0 & strpos(tex,bs+"%")>0)
+
+: assert(strpos(tex,bs+"{")>0 & strpos(tex,bs+"#")>0 & strpos(tex,bs+char(36))>
+> 0)
+
+: assert(strpos(tex,bs+"textbackslash{}")>0 & strpos(tex,bs+"textasciitilde{}")
+> >0 & strpos(tex,bs+"textasciicircum{}")>0)
+
+: assert(strpos(md,"&lt;tag&gt;")>0 & strpos(md,bs+"|")>0 & strpos(md,bs+"*")>0
+> )
+
+: assert(strpos(md,"CSDID-RA")>0 & strpos(md,"DID-INT")>0)
+
+: assert(strpos(tex,"native"+bs+"_inference"+bs+"_unavailable")>0)
+
+: assert(strpos(tex,"1.25")>0 & strpos(md,"2.5")>0)
+
+: assert(strpos(tex,"0.5406")>0 & strpos(md,"1.9594")>0)
+
+: assert(strpos(tex,"N/A")>0 & strpos(md,"N/A")>0)
+
+: assert(strpos(tex,"Normal")>0 & strpos(md,"t(7)")>0)
+
+: end
+-------------------------------------------------------------------------------
+
+. display "PASS publication: full stored fields, method/target/variant labels, 
+> missing values, escaping, overwrite protection, preserved e()"
+PASS publication: full stored fields, method/target/variant labels, missing val
+> ues, escaping, overwrite protection, preserved e()
+
+. 
+end of do-file
+
+. local rc=_rc
+
+. capture log close _all

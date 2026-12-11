@@ -1,14 +1,29 @@
-*! _didsuite_eval 0.1.0, 21nov2026, Matthew D. Webb; MIT license
+*! _didsuite_eval 0.2.0, 11dec2026, Matthew D. Webb; MIT license
 program define _didsuite_eval, rclass
     version 16
     syntax varlist(min=1 numeric) [if] [in] [aw], TIME(varname numeric) ///
         CLuster(varname numeric) GVAR(varname numeric) ESTimator(string) ///
         [IVAR(varname) DATAMode(string) WINDOW(numlist integer min=2 max=2) ///
-        METHOD(string) CONTROLGroup(string) COHORTFirst AGGWeights(string) ORIGINALCS NATIVE DELETION]
+        METHOD(string) CONTROLGroup(string) COHORTFirst AGGWeights(string) ORIGINALCS NATIVE DELETION CDHEffects(integer 0) ADOption(string)]
     marksample use, novarlist
     gettoken y x : varlist
     local wopt
     if "`weight'"!="" local wopt "[aw`exp']"
+    if "`estimator'"=="cdh" {
+        local h=`cdheffects'
+        if "`window'"!="" {
+            if `h'!=0 exit 198
+            gettoken lo hi : window
+            if `lo'!=0 | `hi'<0 exit 198
+            local h=`hi'+1
+        }
+        if `h'==0 local h=1
+        local ctrl
+        if "`controlgroup'"!="" local ctrl controlgroup(`controlgroup')
+        quietly _didsuite_cdh `varlist' if `use' `wopt', time(`time') cluster(`cluster') gvar(`gvar') effects(`h') `ctrl'
+        return add
+        exit
+    }
     if inlist("`estimator'","twfe","did2s","bjs","flex") {
         capture which fast`estimator'
         if _rc exit 199
@@ -38,14 +53,23 @@ program define _didsuite_eval, rclass
         if r(N)>0 exit 198
         local unitopt
         if "`ivar'"!="" local unitopt "ivar(`ivar')"
+        if "`estimator'"=="didint" & "`adoption'"!="" local unitopt `unitopt' adoption(`adoption')
         quietly suite_`estimator' `varlist', time(`time') cluster(`cluster') ///
             gvar(`gvar') datamode(`datamode') inference(point) `unitopt' `cohortfirst'
         tempname b cells minc maxc
-        matrix `cells'=e(att_st)
-        local used=rowsof(`cells')
+        local used=e(n_cells_used)
         local eligible=e(n_cells_eligible)
-        mata: st_numscalar("`minc'",min(st_matrix("`cells'")[,8]))
-        mata: st_numscalar("`maxc'",max(st_matrix("`cells'")[,8]))
+        if "`e(adoption)'"=="common" {
+            quietly levelsof `cluster' if `gvar'==0, local(commoncontrols)
+            local nc : word count `commoncontrols'
+            scalar `minc'=`nc'
+            scalar `maxc'=`nc'
+        }
+        else {
+            matrix `cells'=e(att_st)
+            mata: st_numscalar("`minc'",min(st_matrix("`cells'")[,8]))
+            mata: st_numscalar("`maxc'",max(st_matrix("`cells'")[,8]))
+        }
         scalar `b'=e(estimate)
         local target "`e(target_label)'"
         restore

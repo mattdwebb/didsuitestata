@@ -1,7 +1,7 @@
 v 3
-d Version: 0.1.0
+d Version: 0.2.0
 d Author: Matthew D. Webb
-d Native DiD Suite 0.1.0
+d Native DiD Suite 0.2.0
 d Copyright 2026 Matthew D. Webb. MIT License.
 f didsuite.ado
 f didsuite_discover.ado
@@ -10,3 +10,14 @@ f _didsuite_jk.ado
 f didsuite.sthlp
 f LICENSE
 f _didsuite_csdid_comparison.ado
+f _didsuite_cdh.ado
+f _didsuite_single.ado
+f _didsuite_assign.ado
+f didsuite_export.ado
+f didsuite_export.sthlp
+f didsuite_event.ado
+f didsuite_plot.ado
+f didsuite_event.sthlp
+f didsuite_plot.sthlp
+f didsuite_diagnostics.ado
+f didsuite_diagnostics.sthlp

@@ -41,3 +41,11 @@ See each dependency's method specification and original-paper references:
 [LP-DiD](https://github.com/mattdwebb/fastlpdidstata).
 Development repositories remain access-controlled until their visibility is
 changed separately.
+
+## CDH dynamic DiD
+
+The built-in `cdh` row implements the binary absorbing-treatment average total effect. [CDH.md](CDH.md) specifies its horizons, weights, covariate regression, native variance, changing-support jackknife, and pinned independent numerical validation. It is the tenth family; the nine external backend pins remain separate.
+
+## DID-INT common adoption
+
+The pinned DID-INT backend uses the current upstream all-period state-year regression for common adoption. With integrated covariates, it re-evaluates cell outcomes at the treated post-treatment population under each assignment and deletion. A staggered-adoption jackknife retains its parent aggregation after a cohort disappears. The wrapper passes this context explicitly. Common adoption reports regression-cell support, not invented ATT(s,t) subaggregates.

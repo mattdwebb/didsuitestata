@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "upstreams": [
+    {"family":"cdh","repository":"Credible-Answers/did_multiplegt_dyn","commit":"ead294efe15c36af83091a1ec68edda4145e35c5","branch":"main","engine":"official Stata","scope":"binary absorbing average total effect; frozen full/deletion and assignment oracles"},
+    {"family":"didint","repository":"ebjamieson97/DiDInt.jl","commit":"a90db9636e1e55d8f4f4a82d63259035e11015d2","branch":"main","engine":"official Julia","scope":"integrated common/staggered adoption; internal deletion vectors; frozen oracle"}
+  ],
+  "other_checks": [
+    {"family":"twfe","script":"oracle.do","reference":"Stata regress with explicit state/year dummies; native cluster variance and all deletion estimates"},
+    {"family":"csdid","script":"csdid_weighting.do","reference":"frozen cross-language weighting/control/deletion regression; not a claim of live official csdid parity"}
+  ],
+  "tolerances":{"estimate":2e-11,"native_se":2e-10,"jackknife_se":2e-11,"csdid_fixture_assertions":1e-8},
+  "coverage_note":"The other estimator families receive suite regression coverage, not a newly claimed independent upstream oracle. Hosted CI verifies source-bound licensed evidence; it does not execute Stata. Latest source monitoring is not numerical verification."
+}

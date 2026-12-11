@@ -1,0 +1,341 @@
+-------------------------------------------------------------------------------
+      name:  compatibility_evidence
+       log:  $SCRATCH/routes_
+> do.log
+  log type:  text
+ opened on:  11 Dec 2026, 17:29:18
+
+. display "LICENSED_STATA_VERSION=" c(stata_version)
+LICENSED_STATA_VERSION=18.5
+
+. capture noisily do "C:/Users/mattw/AppData/Local/Temp/didsuite-compat-7_zwvru
+> g/routes_do.do"
+
+. clear all
+
+. set more off
+
+. set type double
+
+. adopath ++ ".."
+  [1]              ".."
+  [2]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/fastcsdid/stata"
+  [3]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/fastlpdidstata"
+  [4]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/faststackedstata"
+  [5]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/suitedidintstata"
+  [6]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/suiteundidstata"
+  [7]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/fastflexstata"
+  [8]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/fastbjsstata"
+  [9]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/fastdid2sstata"
+  [10]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/fasttwfestata"
+  [11]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/didsuitestata"
+  [12] (BASE)      "C:\Program Files\Stata18\ado\base/"
+  [13] (SITE)      "C:\Program Files\Stata18\ado\site/"
+  [14]             "."
+  [15] (PERSONAL)  "C:\Users\mattw\ado\personal/"
+  [16] (PLUS)      "C:\Users\mattw\ado\plus/"
+  [17] (OLDPLACE)  "c:\ado/"
+
+. adopath ++ "../../fastcsdid/stata"
+  [1]              "../../fastcsdid/stata"
+  [2]              ".."
+  [3]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/fastcsdid/stata"
+  [4]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/fastlpdidstata"
+  [5]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/faststackedstata"
+  [6]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/suitedidintstata"
+  [7]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/suiteundidstata"
+  [8]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/fastflexstata"
+  [9]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/fastbjsstata"
+  [10]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/fastdid2sstata"
+  [11]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/fasttwfestata"
+  [12]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/didsuitestata"
+  [13] (BASE)      "C:\Program Files\Stata18\ado\base/"
+  [14] (SITE)      "C:\Program Files\Stata18\ado\site/"
+  [15]             "."
+  [16] (PERSONAL)  "C:\Users\mattw\ado\personal/"
+  [17] (PLUS)      "C:\Users\mattw\ado\plus/"
+  [18] (OLDPLACE)  "c:\ado/"
+
+. adopath ++ "../../fastlpdidstata"
+  [1]              "../../fastlpdidstata"
+  [2]              "../../fastcsdid/stata"
+  [3]              ".."
+  [4]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/fastcsdid/stata"
+  [5]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/fastlpdidstata"
+  [6]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/faststackedstata"
+  [7]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/suitedidintstata"
+  [8]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/suiteundidstata"
+  [9]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/fastflexstata"
+  [10]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/fastbjsstata"
+  [11]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/fastdid2sstata"
+  [12]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/fasttwfestata"
+  [13]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/didsuitestata"
+  [14] (BASE)      "C:\Program Files\Stata18\ado\base/"
+  [15] (SITE)      "C:\Program Files\Stata18\ado\site/"
+  [16]             "."
+  [17] (PERSONAL)  "C:\Users\mattw\ado\personal/"
+  [18] (PLUS)      "C:\Users\mattw\ado\plus/"
+  [19] (OLDPLACE)  "c:\ado/"
+
+. adopath ++ "../../fasttwfestata"
+  [1]              "../../fasttwfestata"
+  [2]              "../../fastlpdidstata"
+  [3]              "../../fastcsdid/stata"
+  [4]              ".."
+  [5]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/fastcsdid/stata"
+  [6]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/fastlpdidstata"
+  [7]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/faststackedstata"
+  [8]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/suitedidintstata"
+  [9]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/suiteundidstata"
+  [10]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/fastflexstata"
+  [11]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/fastbjsstata"
+  [12]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/fastdid2sstata"
+  [13]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/fasttwfestata"
+  [14]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/didsuitestata"
+  [15] (BASE)      "C:\Program Files\Stata18\ado\base/"
+  [16] (SITE)      "C:\Program Files\Stata18\ado\site/"
+  [17]             "."
+  [18] (PERSONAL)  "C:\Users\mattw\ado\personal/"
+  [19] (PLUS)      "C:\Users\mattw\ado\plus/"
+  [20] (OLDPLACE)  "c:\ado/"
+
+. log using routes_results.log, text replace
+-------------------------------------------------------------------------------
+      name:  <unnamed>
+       log:  C:\Users\mattw\Dropbox\research\placebo\output\didsuite_cdh_didint
+> _20261211\repos\didsuitestata\tests\routes_results.log
+  log type:  text
+ opened on:  11 Dec 2026, 17:29:18
+
+. set obs 225
+Number of observations (_N) was 0, now 225.
+
+. generate int state=ceil(_n/25)
+
+. bysort state: generate int time=ceil(_n/5)
+
+. bysort state time: generate int person=_n
+
+. generate double g=cond(state<=3,3,cond(state<=6,4,0))
+
+. generate byte D=g>0 & time>=g
+
+. generate double x=sin(person*2+state*.3+time*.7)
+
+. generate double y=state*.3+time*.2+.4*x+2*D+sin(state*time)*.3+cos(person+sta
+> te)*.2
+
+. generate long unit=state*10+person
+
+. generate double w=1+mod(person,3)/4
+
+. foreach m in none reg ipw dripw {
+  2.     local xopt
+  3.     local covopt
+  4.     if "`m'"!="none" {
+  5.         local xopt x
+  6.         local covopt covariates(x)
+  7.     }
+  8.     fastcsdid y, time(time) cluster(state) gvar(g) method(`m') weights(w) 
+> `covopt'
+  9.     scalar refb=_b[ATT]
+ 10.     scalar refs=e(native_se)
+ 11.     didsuite y `xopt' [aw=w], time(time) cluster(state) gvar(g) ///
+>         estimators(csdid) csdidmethod(`m') inference(standard)
+ 12.     matrix R=e(results)
+ 13.     assert abs(R[1,1]-refb)<1e-10
+ 14.     assert abs(R[1,2]-refs)<1e-10
+ 15.     assert R[1,6]<.
+ 16. }
+RCS aggregate ATT =   2.08256368
+Native SE (normal reference) =   0.16202678
+(1 missing value generated)
+
+DiD Suite: estimates and clustered uncertainty
+                   Model        ATT  Native SE      JK SE       Status
+                   csdid     2.0826     0.1620     0.2087         PASS
+RCS aggregate ATT =   2.08649151
+Native SE (normal reference) =   0.16898831
+(1 missing value generated)
+
+DiD Suite: estimates and clustered uncertainty
+                   Model        ATT  Native SE      JK SE       Status
+                   csdid     2.0865     0.1690     0.2200         PASS
+RCS aggregate ATT =   2.07299675
+Native SE (normal reference) =   0.16123642
+(1 missing value generated)
+
+DiD Suite: estimates and clustered uncertainty
+                   Model        ATT  Native SE      JK SE       Status
+                   csdid     2.0730     0.1612     0.2065         PASS
+RCS aggregate ATT =   1.97570580
+Native SE (normal reference) =   0.16553356
+(1 missing value generated)
+
+DiD Suite: estimates and clustered uncertainty
+                   Model        ATT  Native SE      JK SE       Status
+                   csdid     1.9757     0.1655     0.2165         PASS
+
+. display "PASS all four weighted CSDID methods and complete JK routing"
+PASS all four weighted CSDID methods and complete JK routing
+
+. fastcsdid y, time(time) cluster(state) gvar(g) control(not_yet)
+RCS aggregate ATT =   2.04898793
+Native SE (normal reference) =   0.17227029
+
+. scalar refb=_b[ATT]
+
+. didsuite y, time(time) cluster(state) gvar(g) estimators(csdid) ///
+>     csdidcontrol(not_yet) inference(point)
+(1 missing value generated)
+(1 missing value generated)
+(1 missing value generated)
+(1 missing value generated)
+(1 missing value generated)
+
+DiD Suite: estimates and clustered uncertainty
+                   Model        ATT  Native SE      JK SE       Status
+                   csdid     2.0490          .          .         PASS
+
+. matrix R=e(results)
+
+. assert abs(R[1,1]-refb)<1e-10
+
+. display "PASS CSDID not-yet control routing"
+PASS CSDID not-yet control routing
+
+. matrix A=(4,4,4,0,0,0,3,3,3 \ 0,0,0,3,3,3,4,4,4 \ 3,3,4,4,4,0,0,0,3)
+
+. fastlpdid y, unit(unit) time(time) cluster(state) gvar(g) window(0 1)
+(results __000001 are active now)
+------------------------------------------------------------------------------
+             | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+      pooled |   2.062917     .15655    13.18   0.000     1.701912    2.423922
+------------------------------------------------------------------------------
+
+. scalar refb=e(estimate)
+
+. scalar refs=e(native_se)
+
+. scalar refdf=e(native_df)
+
+. scalar refp=e(native_p)
+
+. didsuite y, time(time) cluster(state) gvar(g) ivar(unit) datamode(panel) ///
+>     estimators(lpdid) lpdidwindow(0 1) inference(full) assignments(A)
+(1 missing value generated)
+
+DiD Suite: estimates and clustered uncertainty
+                   Model        ATT  Native SE      JK SE       Status
+                   lpdid     2.0629     0.1566     0.1899         PASS
+
+. matrix R=e(results)
+
+. assert abs(R[1,1]-refb)<1e-10
+
+. assert abs(R[1,2]-refs)<1e-10
+
+. assert R[1,4]==refdf
+
+. assert abs(R[1,5]-refp)<1e-12
+
+. forvalues j=6/12 {
+  2.     assert R[1,`j']<.
+  3. }
+
+. display "PASS LP panel full inference routing"
+PASS LP panel full inference routing
+
+. fasttwfe y x [aw=w], time(time) cluster(state) gvar(g) inference(native)
+fasttwfe: development reference implementation
+estimate =   2.01507099
+
+. scalar refb=e(estimate)
+
+. scalar refs=e(native_se)
+
+. scalar refdf=e(native_df)
+
+. scalar refp=e(native_p)
+
+. didsuite y x [aw=w], time(time) cluster(state) gvar(g) estimators(twfe) infer
+> ence(native)
+(1 missing value generated)
+(1 missing value generated)
+(1 missing value generated)
+
+DiD Suite: estimates and clustered uncertainty
+                   Model        ATT  Native SE      JK SE       Status
+                    twfe     2.0151     0.0946          .         PASS
+
+. matrix R=e(results)
+
+. assert abs(R[1,1]-refb)<1e-10
+
+. assert abs(R[1,2]-refs)<1e-10
+
+. assert R[1,4]==refdf
+
+. assert abs(R[1,5]-refp)<1e-12
+
+. display "PASS TWFE native package routing"
+PASS TWFE native package routing
+
+. display "DIDSUITE_STATA_ROUTES_PASS"
+DIDSUITE_STATA_ROUTES_PASS
+
+. log close
+      name:  <unnamed>
+       log:  C:\Users\mattw\Dropbox\research\placebo\output\didsuite_cdh_didint
+> _20261211\repos\didsuitestata\tests\routes_results.log
+  log type:  text
+ closed on:  11 Dec 2026, 17:29:22
+-------------------------------------------------------------------------------
+
+. 
+end of do-file
+
+. local rc=_rc
+
+. capture log close _all

@@ -1,9 +1,9 @@
-*! _didsuite_jk 0.1.0, 21nov2026, Matthew D. Webb; MIT license
+*! _didsuite_jk 0.2.0, 11dec2026, Matthew D. Webb; MIT license
 program define _didsuite_jk, rclass
     version 16
     syntax varlist(min=1 numeric) [aw], TIME(varname numeric) CLuster(varname numeric) ///
         GVAR(varname numeric) ESTimator(string) [IVAR(varname) DATAMode(string) ///
-        WINDOW(numlist integer min=2 max=2) METHOD(string) CONTROLGroup(string) AGGWeights(string) COHORTFirst ORIGINALCS]
+        WINDOW(numlist integer min=2 max=2) METHOD(string) CONTROLGroup(string) AGGWeights(string) COHORTFirst ORIGINALCS CDHEffects(integer 0)]
     local wopt
     if "`weight'"!="" local wopt "[aw`exp']"
     local opts time(`time') cluster(`cluster') gvar(`gvar') estimator(`estimator') datamode(`datamode')
@@ -13,18 +13,44 @@ program define _didsuite_jk, rclass
     if "`controlgroup'"!="" local opts `opts' controlgroup(`controlgroup')
     if "`aggweights'"!="" local opts `opts' aggweights(`aggweights')
     local opts `opts' `cohortfirst' `originalcs'
+    if "`estimator'"=="cdh" local opts `opts' cdheffects(`cdheffects')
+    if "`estimator'"=="didint" {
+        quietly levelsof `gvar' if `gvar'>0, local(didintcohorts)
+        local ncohorts : word count `didintcohorts'
+        local adoption=cond(`ncohorts'==1,"common","staggered")
+        local opts `opts' adoption(`adoption')
+    }
     quietly levelsof `cluster', local(ids)
     local G : word count `ids'
     if `G'<2 exit 498
-    tempname dels full scale
+    tempname dels full scale diag
     quietly _didsuite_eval `varlist' `wopt', `opts'
     scalar `full'=r(estimate)
+    local fullterms=r(cells_used)
+    quietly levelsof `gvar' if `gvar'>0, local(fullcohorts)
+    matrix `diag'=J(`G',9,.)
+    matrix colnames `diag'=cluster_index estimate return_code cohorts_removed full_terms remaining_terms support_changed weights_recomputed controls_removed
     matrix `dels'=J(`G',1,.)
     local i=0
     foreach c of local ids {
         local ++i
+        quietly levelsof `gvar' if `gvar'>0 & `cluster'!=`c', local(leftcohorts)
+        local removed : list fullcohorts - leftcohorts
+        local nr : word count `removed'
+        quietly count if `cluster'==`c' & `gvar'==0
+        local controlremoved=(r(N)>0)
         capture quietly _didsuite_eval `varlist' if `cluster'!=`c' `wopt', `opts' deletion
-        if !_rc matrix `dels'[`i',1]=r(estimate)
+        local rc=_rc
+        if !`rc' & missing(r(estimate)) local rc=498
+        local remain=.
+        if !`rc' {
+            matrix `dels'[`i',1]=r(estimate)
+            local remain=r(cells_used)
+        }
+        local changed=.
+        if !missing(`fullterms',`remain') local changed=(`fullterms'!=`remain')
+        if `nr'>0 local changed=1
+        matrix `diag'[`i',1]=(`i',`dels'[`i',1],`rc',`nr',`fullterms',`remain',`changed',(`rc'==0),`controlremoved')
     }
     tempname se
     mata: st_numscalar("`se'",sqrt((rows(st_matrix("`dels'"))-1)/rows(st_matrix("`dels'"))*sum((st_matrix("`dels'"):-mean(st_matrix("`dels'"))):^2)))
@@ -34,5 +60,6 @@ program define _didsuite_jk, rclass
     return scalar se=scalar(`se')
     return scalar df=`G'-1
     return matrix deletions=`dels'
+    return matrix deletion_diagnostics=`diag'
 end
 
