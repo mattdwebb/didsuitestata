@@ -21,6 +21,10 @@ forvalues s=1/6 {
     quietly didsuite y x if state!=`s', time(year) cluster(state) gvar(g) ///
         estimators(undid didint flex csdid) inference(point) csdidmethod(reg)
     matrix b=e(results)
+    * The DID-INT deletion retains its parent staggered aggregation.
+    quietly _didsuite_eval y x if state!=`s', time(year) cluster(state) gvar(g) ///
+        estimator(didint) datamode(rcs) adoption(staggered)
+    matrix b[2,1]=r(estimate)
     forvalues j=1/4 {
         assert !missing(d[`s',`j'], b[`j',1])
         assert abs(d[`s',`j']-b[`j',1])<1e-10
@@ -33,6 +37,9 @@ quietly didsuite y x, time(year) cluster(state) gvar(g) estimators(undid didint 
 matrix single=e(deletions)
 quietly didsuite y x if state!=1, time(year) cluster(state) gvar(g) estimators(undid didint csdid) inference(point) csdidmethod(reg)
 matrix remaining=e(results)
+quietly _didsuite_eval y x if state!=1, time(year) cluster(state) gvar(g) ///
+    estimator(didint) datamode(rcs) adoption(staggered)
+matrix remaining[2,1]=r(estimate)
 forvalues j=1/3 {
     assert !missing(single[1,`j'],remaining[`j',1])
     assert abs(single[1,`j']-remaining[`j',1])<1e-10

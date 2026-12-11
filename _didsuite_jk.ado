@@ -14,6 +14,12 @@ program define _didsuite_jk, rclass
     if "`aggweights'"!="" local opts `opts' aggweights(`aggweights')
     local opts `opts' `cohortfirst' `originalcs'
     if "`estimator'"=="cdh" local opts `opts' cdheffects(`cdheffects')
+    if "`estimator'"=="didint" {
+        quietly levelsof `gvar' if `gvar'>0, local(didintcohorts)
+        local ncohorts : word count `didintcohorts'
+        local adoption=cond(`ncohorts'==1,"common","staggered")
+        local opts `opts' adoption(`adoption')
+    }
     quietly levelsof `cluster', local(ids)
     local G : word count `ids'
     if `G'<2 exit 498

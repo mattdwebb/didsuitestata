@@ -23,7 +23,7 @@
     },
     {
       "repository": "mattdwebb/suitedidintstata",
-      "commit": "df8cc8e11dd14dc2931484d6b0d9a4e8d465257b"
+      "commit": "848b955d14eaf19a701695a9d21bb5ce91f98078"
     },
     {
       "repository": "mattdwebb/faststackedstata",
@@ -43,7 +43,7 @@
       "tag_status": "published; annotated v1.0.1 resolves to the pinned commit; immutable"
     }
   ],
-  "status": "Pinned commits in the live private replacement repositories; canonical public Fast CSDID v1.0.1",
+  "status": "Pinned public repository commits; canonical Fast CSDID v1.0.1; CDH built into the suite",
   "built_in_estimators": [
     "cdh"
   ]
