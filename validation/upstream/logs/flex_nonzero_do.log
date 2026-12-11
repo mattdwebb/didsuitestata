@@ -1,15 +1,13 @@
--------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
       name:  compatibility_evidence
-       log:  $SCRATCH/flex_no
-> nzero_do.log
+       log:  $SCRATCH/flex_nonzero_do.log
   log type:  text
- opened on:  11 Dec 2026, 17:29:27
+ opened on:  11 Dec 2026, 17:34:42
 
 . display "LICENSED_STATA_VERSION=" c(stata_version)
 LICENSED_STATA_VERSION=18.5
 
-. capture noisily do "C:/Users/mattw/AppData/Local/Temp/didsuite-compat-7_zwvru
-> g/flex_nonzero_do.do"
+. capture noisily do "$SCRATCH/flex_nonzero_do.do"
 
 . version 16
 
@@ -19,68 +17,47 @@ LICENSED_STATA_VERSION=18.5
 
 . adopath ++ ".."
   [1]              ".."
-  [2]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fastcsdid/stata"
-  [3]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fastlpdidstata"
-  [4]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/faststackedstata"
-  [5]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/suitedidintstata"
-  [6]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/suiteundidstata"
-  [7]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fastflexstata"
-  [8]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fastbjsstata"
-  [9]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fastdid2sstata"
-  [10]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fasttwfestata"
-  [11]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/didsuitestata"
-  [12] (BASE)      "C:\Program Files\Stata18\ado\base/"
-  [13] (SITE)      "C:\Program Files\Stata18\ado\site/"
+  [2]              "$BACKENDS/fastcsdid/stata"
+  [3]              "$BACKENDS/fastlpdidstata"
+  [4]              "$BACKENDS/faststackedstata"
+  [5]              "$BACKENDS/suitedidintstata"
+  [6]              "$BACKENDS/suiteundidstata"
+  [7]              "$BACKENDS/fastflexstata"
+  [8]              "$BACKENDS/fastbjsstata"
+  [9]              "$BACKENDS/fastdid2sstata"
+  [10]             "$BACKENDS/fasttwfestata"
+  [11]             "$REPO"
+  [12] (BASE)      "$STATA_HOME\ado\base/"
+  [13] (SITE)      "$STATA_HOME\ado\site/"
   [14]             "."
-  [15] (PERSONAL)  "C:\Users\mattw\ado\personal/"
-  [16] (PLUS)      "C:\Users\mattw\ado\plus/"
-  [17] (OLDPLACE)  "c:\ado/"
+  [15] (PERSONAL)  "$USER_HOME\ado\personal/"
+  [16] (PLUS)      "$USER_HOME\ado\plus/"
+  [17] (OLDPLACE)  "$USER_ADO/"
 
 . adopath ++ "../../fastflexstata"
   [1]              "../../fastflexstata"
   [2]              ".."
-  [3]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fastcsdid/stata"
-  [4]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fastlpdidstata"
-  [5]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/faststackedstata"
-  [6]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/suitedidintstata"
-  [7]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/suiteundidstata"
-  [8]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fastflexstata"
-  [9]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fastbjsstata"
-  [10]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fastdid2sstata"
-  [11]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fasttwfestata"
-  [12]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/didsuitestata"
-  [13] (BASE)      "C:\Program Files\Stata18\ado\base/"
-  [14] (SITE)      "C:\Program Files\Stata18\ado\site/"
+  [3]              "$BACKENDS/fastcsdid/stata"
+  [4]              "$BACKENDS/fastlpdidstata"
+  [5]              "$BACKENDS/faststackedstata"
+  [6]              "$BACKENDS/suitedidintstata"
+  [7]              "$BACKENDS/suiteundidstata"
+  [8]              "$BACKENDS/fastflexstata"
+  [9]              "$BACKENDS/fastbjsstata"
+  [10]             "$BACKENDS/fastdid2sstata"
+  [11]             "$BACKENDS/fasttwfestata"
+  [12]             "$REPO"
+  [13] (BASE)      "$STATA_HOME\ado\base/"
+  [14] (SITE)      "$STATA_HOME\ado\site/"
   [15]             "."
-  [16] (PERSONAL)  "C:\Users\mattw\ado\personal/"
-  [17] (PLUS)      "C:\Users\mattw\ado\plus/"
-  [18] (OLDPLACE)  "c:\ado/"
+  [16] (PERSONAL)  "$USER_HOME\ado\personal/"
+  [17] (PLUS)      "$USER_HOME\ado\plus/"
+  [18] (OLDPLACE)  "$USER_ADO/"
 
 . insheet using "../examples/school_policy.csv", comma names clear double
 (7 vars, 960 obs)
 
-. fastflex test_score baseline_score, time(year) cluster(school) gvar(first_tre
-> at) inference(native)
+. fastflex test_score baseline_score, time(year) cluster(school) gvar(first_treat) inference(native)
 fastflex: development reference implementation
 estimate =   2.29780667
 
@@ -88,8 +65,7 @@ estimate =   2.29780667
 
 . scalar expecteddf=e(native_df)
 
-. didsuite test_score baseline_score, time(year) cluster(school) gvar(first_tre
-> at) estimators(flex) inference(native) null(`=null')
+. didsuite test_score baseline_score, time(year) cluster(school) gvar(first_treat) estimators(flex) inference(native) null(`=null')
 (1 missing value generated)
 (1 missing value generated)
 (1 missing value generated)

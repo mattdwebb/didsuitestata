@@ -31,6 +31,8 @@ The first command launches a hidden licensed Stata process, runs every release
 test, and saves sanitized logs and evidence in `validation/upstream/`. It changes
 no installed package or upstream checkout. Commit that evidence together with
 the implementation. The second command needs only Python's standard library.
+Transcript continuation lines are joined before replacing workspace, home, and
+installation directories with portable placeholders. Numeric results are retained.
 
 The gate is an auditable maintainer-evidence check, not independent remote
 execution or cryptographic attestation of the Stata process. Until licensed CI

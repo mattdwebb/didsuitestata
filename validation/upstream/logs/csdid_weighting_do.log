@@ -1,15 +1,13 @@
--------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
       name:  compatibility_evidence
-       log:  $SCRATCH/csdid_w
-> eighting_do.log
+       log:  $SCRATCH/csdid_weighting_do.log
   log type:  text
- opened on:  11 Dec 2026, 17:29:27
+ opened on:  11 Dec 2026, 17:34:42
 
 . display "LICENSED_STATA_VERSION=" c(stata_version)
 LICENSED_STATA_VERSION=18.5
 
-. capture noisily do "C:/Users/mattw/AppData/Local/Temp/didsuite-compat-7_zwvru
-> g/csdid_weighting_do.do"
+. capture noisily do "$SCRATCH/csdid_weighting_do.do"
 
 . version 16
 
@@ -19,81 +17,56 @@ LICENSED_STATA_VERSION=18.5
 
 . adopath ++ ".."
   [1]              ".."
-  [2]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fastcsdid/stata"
-  [3]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fastlpdidstata"
-  [4]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/faststackedstata"
-  [5]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/suitedidintstata"
-  [6]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/suiteundidstata"
-  [7]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fastflexstata"
-  [8]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fastbjsstata"
-  [9]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fastdid2sstata"
-  [10]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fasttwfestata"
-  [11]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/didsuitestata"
-  [12] (BASE)      "C:\Program Files\Stata18\ado\base/"
-  [13] (SITE)      "C:\Program Files\Stata18\ado\site/"
+  [2]              "$BACKENDS/fastcsdid/stata"
+  [3]              "$BACKENDS/fastlpdidstata"
+  [4]              "$BACKENDS/faststackedstata"
+  [5]              "$BACKENDS/suitedidintstata"
+  [6]              "$BACKENDS/suiteundidstata"
+  [7]              "$BACKENDS/fastflexstata"
+  [8]              "$BACKENDS/fastbjsstata"
+  [9]              "$BACKENDS/fastdid2sstata"
+  [10]             "$BACKENDS/fasttwfestata"
+  [11]             "$REPO"
+  [12] (BASE)      "$STATA_HOME\ado\base/"
+  [13] (SITE)      "$STATA_HOME\ado\site/"
   [14]             "."
-  [15] (PERSONAL)  "C:\Users\mattw\ado\personal/"
-  [16] (PLUS)      "C:\Users\mattw\ado\plus/"
-  [17] (OLDPLACE)  "c:\ado/"
+  [15] (PERSONAL)  "$USER_HOME\ado\personal/"
+  [16] (PLUS)      "$USER_HOME\ado\plus/"
+  [17] (OLDPLACE)  "$USER_ADO/"
 
 . adopath ++ "../../fastcsdid/stata"
   [1]              "../../fastcsdid/stata"
   [2]              ".."
-  [3]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fastcsdid/stata"
-  [4]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fastlpdidstata"
-  [5]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/faststackedstata"
-  [6]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/suitedidintstata"
-  [7]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/suiteundidstata"
-  [8]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fastflexstata"
-  [9]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fastbjsstata"
-  [10]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fastdid2sstata"
-  [11]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fasttwfestata"
-  [12]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/didsuitestata"
-  [13] (BASE)      "C:\Program Files\Stata18\ado\base/"
-  [14] (SITE)      "C:\Program Files\Stata18\ado\site/"
+  [3]              "$BACKENDS/fastcsdid/stata"
+  [4]              "$BACKENDS/fastlpdidstata"
+  [5]              "$BACKENDS/faststackedstata"
+  [6]              "$BACKENDS/suitedidintstata"
+  [7]              "$BACKENDS/suiteundidstata"
+  [8]              "$BACKENDS/fastflexstata"
+  [9]              "$BACKENDS/fastbjsstata"
+  [10]             "$BACKENDS/fastdid2sstata"
+  [11]             "$BACKENDS/fasttwfestata"
+  [12]             "$REPO"
+  [13] (BASE)      "$STATA_HOME\ado\base/"
+  [14] (SITE)      "$STATA_HOME\ado\site/"
   [15]             "."
-  [16] (PERSONAL)  "C:\Users\mattw\ado\personal/"
-  [17] (PLUS)      "C:\Users\mattw\ado\plus/"
-  [18] (OLDPLACE)  "c:\ado/"
+  [16] (PERSONAL)  "$USER_HOME\ado\personal/"
+  [17] (PLUS)      "$USER_HOME\ado\plus/"
+  [18] (OLDPLACE)  "$USER_ADO/"
 
 . foreach method in reg dr {
   2.  foreach control in never not_yet {
   3.   foreach weighting in cohort comparison {
-  4.    import delimited using csdid_weighting_reference.csv, clear varnames(1)
->  asdouble
-  5.    keep if method=="`method'" & control=="`control'" & weighting=="`weight
-> ing'"
+  4.    import delimited using csdid_weighting_reference.csv, clear varnames(1) asdouble
+  5.    keep if method=="`method'" & control=="`control'" & weighting=="`weighting'"
   6.    sort cluster
   7.    mkmat estimate, matrix(ref)
   8.    scalar refse=native_se[1]
   9.    scalar refjk=jk_se[1]
- 10.    import delimited using csdid_weighting_data.csv, clear varnames(1) asdo
-> uble
+ 10.    import delimited using csdid_weighting_data.csv, clear varnames(1) asdouble
  11.    local option fullwindow
  12.    if "`weighting'"=="comparison" local option comparison
- 13.    didsuite y x z [aw=w], time(time) cluster(cluster) gvar(g) datamode(rcs
-> ) estimators(csdid) csdidmethod(`method') csdidcontrol(`control') csdidweight
-> s(`option')
+ 13.    didsuite y x z [aw=w], time(time) cluster(cluster) gvar(g) datamode(rcs) estimators(csdid) csdidmethod(`method') csdidcontrol(`control') csdidweights(`option')
  14.    matrix res=e(results)
  15.    matrix del=e(deletions)
  16.    assert abs(res[1,1]-ref[1,1])<1e-8

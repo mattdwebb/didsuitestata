@@ -1,15 +1,13 @@
--------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
       name:  compatibility_evidence
-       log:  $SCRATCH/cdh_do.
-> log
+       log:  $SCRATCH/cdh_do.log
   log type:  text
- opened on:  11 Dec 2026, 17:29:31
+ opened on:  11 Dec 2026, 17:34:46
 
 . display "LICENSED_STATA_VERSION=" c(stata_version)
 LICENSED_STATA_VERSION=18.5
 
-. capture noisily do "C:/Users/mattw/AppData/Local/Temp/didsuite-compat-7_zwvru
-> g/cdh_do.do"
+. capture noisily do "$SCRATCH/cdh_do.do"
 
 . version 16
 
@@ -19,63 +17,47 @@ LICENSED_STATA_VERSION=18.5
 
 . adopath ++ ".."
   [1]              ".."
-  [2]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fastcsdid/stata"
-  [3]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fastlpdidstata"
-  [4]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/faststackedstata"
-  [5]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/suitedidintstata"
-  [6]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/suiteundidstata"
-  [7]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fastflexstata"
-  [8]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fastbjsstata"
-  [9]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fastdid2sstata"
-  [10]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fasttwfestata"
-  [11]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/didsuitestata"
-  [12] (BASE)      "C:\Program Files\Stata18\ado\base/"
-  [13] (SITE)      "C:\Program Files\Stata18\ado\site/"
+  [2]              "$BACKENDS/fastcsdid/stata"
+  [3]              "$BACKENDS/fastlpdidstata"
+  [4]              "$BACKENDS/faststackedstata"
+  [5]              "$BACKENDS/suitedidintstata"
+  [6]              "$BACKENDS/suiteundidstata"
+  [7]              "$BACKENDS/fastflexstata"
+  [8]              "$BACKENDS/fastbjsstata"
+  [9]              "$BACKENDS/fastdid2sstata"
+  [10]             "$BACKENDS/fasttwfestata"
+  [11]             "$REPO"
+  [12] (BASE)      "$STATA_HOME\ado\base/"
+  [13] (SITE)      "$STATA_HOME\ado\site/"
   [14]             "."
-  [15] (PERSONAL)  "C:\Users\mattw\ado\personal/"
-  [16] (PLUS)      "C:\Users\mattw\ado\plus/"
-  [17] (OLDPLACE)  "c:\ado/"
+  [15] (PERSONAL)  "$USER_HOME\ado\personal/"
+  [16] (PLUS)      "$USER_HOME\ado\plus/"
+  [17] (OLDPLACE)  "$USER_ADO/"
 
 . tempfile reference
 
-. import delimited using "fixtures/cdh/reference.csv", clear varnames(1) asdoub
-> le
+. import delimited using "fixtures/cdh/reference.csv", clear varnames(1) asdouble
 (7 vars, 162 obs)
 
 . save `reference'
-file
-    $SCRATCH\ST_a474_000001
-    > .tmp saved as .dta format
+file $SCRATCH\ST_add4_000001.tmp saved as .dta format
 
 . foreach design in common staggered single_cohorts {
   2.  forvalues adjusted=0/1 {
   3.   forvalues effects=1/3 {
   4.    forvalues deletion=0/8 {
   5.     use `reference', clear
-  6.     keep if design=="`design'" & adjusted==`adjusted' & effects==`effects'
->  & deletion==`deletion'
+  6.     keep if design=="`design'" & adjusted==`adjusted' & effects==`effects' & deletion==`deletion'
   7.     assert _N==1
   8.     scalar expected_b=estimate[1]
   9.     scalar expected_se=native_se[1]
  10.     scalar expected_jk=jackknife_se[1]
- 11.     import delimited using "fixtures/cdh/`design'.csv", clear varnames(1) 
-> asdouble
+ 11.     import delimited using "fixtures/cdh/`design'.csv", clear varnames(1) asdouble
  12.     if `deletion'>0 drop if state==`deletion'
  13.     local x
  14.     if `adjusted' local x x1 x2
  15.     if `deletion'==0 {
- 16.       quietly didsuite y `x', time(time) cluster(state) gvar(g) estimators
-> (cdh) cdheffects(`effects') inference(standard)
+ 16.       quietly didsuite y `x', time(time) cluster(state) gvar(g) estimators(cdh) cdheffects(`effects') inference(standard)
  17.       matrix got=e(results)
  18.       assert abs(got[1,1]-expected_b)<2e-11
  19.       assert abs(got[1,2]-expected_se)<2e-10
@@ -83,8 +65,7 @@ file
  21.       assert got[1,8]==7
  22.     }
  23.     else {
- 24.       quietly _didsuite_cdh y `x', time(time) cluster(state) gvar(g) effec
-> ts(`effects')
+ 24.       quietly _didsuite_cdh y `x', time(time) cluster(state) gvar(g) effects(`effects')
  25.       assert abs(r(estimate)-expected_b)<2e-11
  26.       assert abs(r(native_se)-expected_se)<2e-10
  27.     }
@@ -564,28 +545,23 @@ file
 . display "PASS CDH: 162 official comparisons, including all deletions"
 PASS CDH: 162 official comparisons, including all deletions
 
-. import delimited using "fixtures/cdh/assignments.csv", clear varnames(nonames
-> ) asdouble
+. import delimited using "fixtures/cdh/assignments.csv", clear varnames(nonames) asdouble
 (8 vars, 19 obs)
 
 . mkmat *, matrix(A)
 
 . forvalues setting=0/3 {
-  2.  import delimited using "fixtures/cdh/inference_reference.csv", clear varn
-> ames(1) asdouble
+  2.  import delimited using "fixtures/cdh/inference_reference.csv", clear varnames(1) asdouble
   3.  keep if setting==`setting'
-  4.  mkmat estimate native_se jackknife_se ri_beta_p ri_t_native_p, matrix(exp
-> ected)
-  5.  import delimited using "fixtures/cdh/weighted.csv", clear varnames(1) asd
-> ouble
+  4.  mkmat estimate native_se jackknife_se ri_beta_p ri_t_native_p, matrix(expected)
+  5.  import delimited using "fixtures/cdh/weighted.csv", clear varnames(1) asdouble
   6.  local x
   7.  local wopt
   8.  local ctrl not_yet
   9.  if `setting'>0 local x x1 x2
  10.  if `setting'==2 local ctrl never
  11.  if `setting'==3 local wopt [aw=w]
- 12.  quietly didsuite y `x' `wopt', time(time) cluster(state) gvar(g) estimato
-> rs(cdh) cdheffects(3) cdhcontrol(`ctrl') inference(full) assignments(A)
+ 12.  quietly didsuite y `x' `wopt', time(time) cluster(state) gvar(g) estimators(cdh) cdheffects(3) cdhcontrol(`ctrl') inference(full) assignments(A)
  13.  matrix got=e(results)
  14.  assert abs(got[1,1]-expected[1,1])<2e-11
  15.  assert abs(got[1,2]-expected[1,2])<2e-11
@@ -606,20 +582,16 @@ PASS CDH: 162 official comparisons, including all deletions
 (3 observations deleted)
 (9 vars, 1,007 obs)
 
-. display "PASS CDH: shared-assignment, never-control, and weighted oracle chec
-> ks"
+. display "PASS CDH: shared-assignment, never-control, and weighted oracle checks"
 PASS CDH: shared-assignment, never-control, and weighted oracle checks
 
 . 
-. * Alias uses the same estimator, complete deletions, and shared RI assignment
-> s.
+. * Alias uses the same estimator, complete deletions, and shared RI assignments.
 . matrix canonical=e(results)
 
 . matrix canonical_deletions=e(deletions)
 
-. quietly didsuite y x1 x2 [aw=w], time(time) cluster(state) gvar(g) ///
->     estimators(dch) cdheffects(3) cdhcontrol(not_yet) inference(full) assignm
-> ents(A)
+. quietly didsuite y x1 x2 [aw=w], time(time) cluster(state) gvar(g) ///    estimators(dch) cdheffects(3) cdhcontrol(not_yet) inference(full) assignments(A)
 
 . matrix alias=e(results)
 
@@ -637,18 +609,15 @@ PASS CDH: shared-assignment, never-control, and weighted oracle checks
 
 . assert mreldif(alias_deletions,canonical_deletions)==0
 
-. capture didsuite y, time(time) cluster(state) gvar(g) estimators(cdh dch) inf
-> erence(point)
+. capture didsuite y, time(time) cluster(state) gvar(g) estimators(cdh dch) inference(point)
 
 . assert _rc==198
 
-. capture didsuite y, time(time) cluster(state) gvar(g) estimators(dch_unknown)
->  inference(point)
+. capture didsuite y, time(time) cluster(state) gvar(g) estimators(dch_unknown) inference(point)
 
 . assert _rc==198
 
-. quietly didsuite y x1 x2 [aw=w], time(time) cluster(state) gvar(g) ///
->     estimators(all) cdheffects(3) inference(point)
+. quietly didsuite y x1 x2 [aw=w], time(time) cluster(state) gvar(g) ///    estimators(all) cdheffects(3) inference(point)
 
 . matrix all_results=e(results)
 

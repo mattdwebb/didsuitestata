@@ -1,15 +1,13 @@
--------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
       name:  compatibility_evidence
-       log:  $SCRATCH/survivi
-> ng_att_do.log
+       log:  $SCRATCH/surviving_att_do.log
   log type:  text
- opened on:  11 Dec 2026, 17:29:25
+ opened on:  11 Dec 2026, 17:34:40
 
 . display "LICENSED_STATA_VERSION=" c(stata_version)
 LICENSED_STATA_VERSION=18.5
 
-. capture noisily do "C:/Users/mattw/AppData/Local/Temp/didsuite-compat-7_zwvru
-> g/surviving_att_do.do"
+. capture noisily do "$SCRATCH/surviving_att_do.do"
 
 . version 16
 
@@ -19,187 +17,126 @@ LICENSED_STATA_VERSION=18.5
 
 . adopath ++ ".."
   [1]              ".."
-  [2]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fastcsdid/stata"
-  [3]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fastlpdidstata"
-  [4]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/faststackedstata"
-  [5]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/suitedidintstata"
-  [6]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/suiteundidstata"
-  [7]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fastflexstata"
-  [8]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fastbjsstata"
-  [9]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fastdid2sstata"
-  [10]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fasttwfestata"
-  [11]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/didsuitestata"
-  [12] (BASE)      "C:\Program Files\Stata18\ado\base/"
-  [13] (SITE)      "C:\Program Files\Stata18\ado\site/"
+  [2]              "$BACKENDS/fastcsdid/stata"
+  [3]              "$BACKENDS/fastlpdidstata"
+  [4]              "$BACKENDS/faststackedstata"
+  [5]              "$BACKENDS/suitedidintstata"
+  [6]              "$BACKENDS/suiteundidstata"
+  [7]              "$BACKENDS/fastflexstata"
+  [8]              "$BACKENDS/fastbjsstata"
+  [9]              "$BACKENDS/fastdid2sstata"
+  [10]             "$BACKENDS/fasttwfestata"
+  [11]             "$REPO"
+  [12] (BASE)      "$STATA_HOME\ado\base/"
+  [13] (SITE)      "$STATA_HOME\ado\site/"
   [14]             "."
-  [15] (PERSONAL)  "C:\Users\mattw\ado\personal/"
-  [16] (PLUS)      "C:\Users\mattw\ado\plus/"
-  [17] (OLDPLACE)  "c:\ado/"
+  [15] (PERSONAL)  "$USER_HOME\ado\personal/"
+  [16] (PLUS)      "$USER_HOME\ado\plus/"
+  [17] (OLDPLACE)  "$USER_ADO/"
 
-. foreach p in fasttwfestata fastflexstata suiteundidstata suitedidintstata fas
-> tcsdid/stata {
+. foreach p in fasttwfestata fastflexstata suiteundidstata suitedidintstata fastcsdid/stata {
   2.     adopath ++ "../../`p'"
   3. }
   [1]              "../../fasttwfestata"
   [2]              ".."
-  [3]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fastcsdid/stata"
-  [4]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fastlpdidstata"
-  [5]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/faststackedstata"
-  [6]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/suitedidintstata"
-  [7]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/suiteundidstata"
-  [8]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fastflexstata"
-  [9]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fastbjsstata"
-  [10]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fastdid2sstata"
-  [11]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fasttwfestata"
-  [12]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/didsuitestata"
-  [13] (BASE)      "C:\Program Files\Stata18\ado\base/"
-  [14] (SITE)      "C:\Program Files\Stata18\ado\site/"
+  [3]              "$BACKENDS/fastcsdid/stata"
+  [4]              "$BACKENDS/fastlpdidstata"
+  [5]              "$BACKENDS/faststackedstata"
+  [6]              "$BACKENDS/suitedidintstata"
+  [7]              "$BACKENDS/suiteundidstata"
+  [8]              "$BACKENDS/fastflexstata"
+  [9]              "$BACKENDS/fastbjsstata"
+  [10]             "$BACKENDS/fastdid2sstata"
+  [11]             "$BACKENDS/fasttwfestata"
+  [12]             "$REPO"
+  [13] (BASE)      "$STATA_HOME\ado\base/"
+  [14] (SITE)      "$STATA_HOME\ado\site/"
   [15]             "."
-  [16] (PERSONAL)  "C:\Users\mattw\ado\personal/"
-  [17] (PLUS)      "C:\Users\mattw\ado\plus/"
-  [18] (OLDPLACE)  "c:\ado/"
+  [16] (PERSONAL)  "$USER_HOME\ado\personal/"
+  [17] (PLUS)      "$USER_HOME\ado\plus/"
+  [18] (OLDPLACE)  "$USER_ADO/"
   [1]              "../../fastflexstata"
   [2]              "../../fasttwfestata"
   [3]              ".."
-  [4]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fastcsdid/stata"
-  [5]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fastlpdidstata"
-  [6]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/faststackedstata"
-  [7]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/suitedidintstata"
-  [8]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/suiteundidstata"
-  [9]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fastflexstata"
-  [10]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fastbjsstata"
-  [11]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fastdid2sstata"
-  [12]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fasttwfestata"
-  [13]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/didsuitestata"
-  [14] (BASE)      "C:\Program Files\Stata18\ado\base/"
-  [15] (SITE)      "C:\Program Files\Stata18\ado\site/"
+  [4]              "$BACKENDS/fastcsdid/stata"
+  [5]              "$BACKENDS/fastlpdidstata"
+  [6]              "$BACKENDS/faststackedstata"
+  [7]              "$BACKENDS/suitedidintstata"
+  [8]              "$BACKENDS/suiteundidstata"
+  [9]              "$BACKENDS/fastflexstata"
+  [10]             "$BACKENDS/fastbjsstata"
+  [11]             "$BACKENDS/fastdid2sstata"
+  [12]             "$BACKENDS/fasttwfestata"
+  [13]             "$REPO"
+  [14] (BASE)      "$STATA_HOME\ado\base/"
+  [15] (SITE)      "$STATA_HOME\ado\site/"
   [16]             "."
-  [17] (PERSONAL)  "C:\Users\mattw\ado\personal/"
-  [18] (PLUS)      "C:\Users\mattw\ado\plus/"
-  [19] (OLDPLACE)  "c:\ado/"
+  [17] (PERSONAL)  "$USER_HOME\ado\personal/"
+  [18] (PLUS)      "$USER_HOME\ado\plus/"
+  [19] (OLDPLACE)  "$USER_ADO/"
   [1]              "../../suiteundidstata"
   [2]              "../../fastflexstata"
   [3]              "../../fasttwfestata"
   [4]              ".."
-  [5]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fastcsdid/stata"
-  [6]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fastlpdidstata"
-  [7]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/faststackedstata"
-  [8]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/suitedidintstata"
-  [9]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/suiteundidstata"
-  [10]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fastflexstata"
-  [11]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fastbjsstata"
-  [12]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fastdid2sstata"
-  [13]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fasttwfestata"
-  [14]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/didsuitestata"
-  [15] (BASE)      "C:\Program Files\Stata18\ado\base/"
-  [16] (SITE)      "C:\Program Files\Stata18\ado\site/"
+  [5]              "$BACKENDS/fastcsdid/stata"
+  [6]              "$BACKENDS/fastlpdidstata"
+  [7]              "$BACKENDS/faststackedstata"
+  [8]              "$BACKENDS/suitedidintstata"
+  [9]              "$BACKENDS/suiteundidstata"
+  [10]             "$BACKENDS/fastflexstata"
+  [11]             "$BACKENDS/fastbjsstata"
+  [12]             "$BACKENDS/fastdid2sstata"
+  [13]             "$BACKENDS/fasttwfestata"
+  [14]             "$REPO"
+  [15] (BASE)      "$STATA_HOME\ado\base/"
+  [16] (SITE)      "$STATA_HOME\ado\site/"
   [17]             "."
-  [18] (PERSONAL)  "C:\Users\mattw\ado\personal/"
-  [19] (PLUS)      "C:\Users\mattw\ado\plus/"
-  [20] (OLDPLACE)  "c:\ado/"
+  [18] (PERSONAL)  "$USER_HOME\ado\personal/"
+  [19] (PLUS)      "$USER_HOME\ado\plus/"
+  [20] (OLDPLACE)  "$USER_ADO/"
   [1]              "../../suitedidintstata"
   [2]              "../../suiteundidstata"
   [3]              "../../fastflexstata"
   [4]              "../../fasttwfestata"
   [5]              ".."
-  [6]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fastcsdid/stata"
-  [7]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fastlpdidstata"
-  [8]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/faststackedstata"
-  [9]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/suitedidintstata"
-  [10]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/suiteundidstata"
-  [11]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fastflexstata"
-  [12]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fastbjsstata"
-  [13]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fastdid2sstata"
-  [14]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fasttwfestata"
-  [15]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/didsuitestata"
-  [16] (BASE)      "C:\Program Files\Stata18\ado\base/"
-  [17] (SITE)      "C:\Program Files\Stata18\ado\site/"
+  [6]              "$BACKENDS/fastcsdid/stata"
+  [7]              "$BACKENDS/fastlpdidstata"
+  [8]              "$BACKENDS/faststackedstata"
+  [9]              "$BACKENDS/suitedidintstata"
+  [10]             "$BACKENDS/suiteundidstata"
+  [11]             "$BACKENDS/fastflexstata"
+  [12]             "$BACKENDS/fastbjsstata"
+  [13]             "$BACKENDS/fastdid2sstata"
+  [14]             "$BACKENDS/fasttwfestata"
+  [15]             "$REPO"
+  [16] (BASE)      "$STATA_HOME\ado\base/"
+  [17] (SITE)      "$STATA_HOME\ado\site/"
   [18]             "."
-  [19] (PERSONAL)  "C:\Users\mattw\ado\personal/"
-  [20] (PLUS)      "C:\Users\mattw\ado\plus/"
-  [21] (OLDPLACE)  "c:\ado/"
+  [19] (PERSONAL)  "$USER_HOME\ado\personal/"
+  [20] (PLUS)      "$USER_HOME\ado\plus/"
+  [21] (OLDPLACE)  "$USER_ADO/"
   [1]              "../../fastcsdid/stata"
   [2]              "../../suitedidintstata"
   [3]              "../../suiteundidstata"
   [4]              "../../fastflexstata"
   [5]              "../../fasttwfestata"
   [6]              ".."
-  [7]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fastcsdid/stata"
-  [8]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fastlpdidstata"
-  [9]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/faststackedstata"
-  [10]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/suitedidintstata"
-  [11]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/suiteundidstata"
-  [12]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fastflexstata"
-  [13]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fastbjsstata"
-  [14]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fastdid2sstata"
-  [15]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fasttwfestata"
-  [16]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/didsuitestata"
-  [17] (BASE)      "C:\Program Files\Stata18\ado\base/"
-  [18] (SITE)      "C:\Program Files\Stata18\ado\site/"
+  [7]              "$BACKENDS/fastcsdid/stata"
+  [8]              "$BACKENDS/fastlpdidstata"
+  [9]              "$BACKENDS/faststackedstata"
+  [10]             "$BACKENDS/suitedidintstata"
+  [11]             "$BACKENDS/suiteundidstata"
+  [12]             "$BACKENDS/fastflexstata"
+  [13]             "$BACKENDS/fastbjsstata"
+  [14]             "$BACKENDS/fastdid2sstata"
+  [15]             "$BACKENDS/fasttwfestata"
+  [16]             "$REPO"
+  [17] (BASE)      "$STATA_HOME\ado\base/"
+  [18] (SITE)      "$STATA_HOME\ado\site/"
   [19]             "."
-  [20] (PERSONAL)  "C:\Users\mattw\ado\personal/"
-  [21] (PLUS)      "C:\Users\mattw\ado\plus/"
-  [22] (OLDPLACE)  "c:\ado/"
+  [20] (PERSONAL)  "$USER_HOME\ado\personal/"
+  [21] (PLUS)      "$USER_HOME\ado\plus/"
+  [22] (OLDPLACE)  "$USER_ADO/"
 
 . set obs 192
 Number of observations (_N) was 0, now 192.
@@ -218,11 +155,8 @@ Number of observations (_N) was 0, now 192.
 
 . gen double y=cos(person+year*state)+state*.1+year*.15+x*.2+D*.3
 
-. * One treated state survives deletion of either singleton. All states must be
->  deleted.
-. didsuite y x, time(year) cluster(state) gvar(g) estimators(undid didint flex 
-> csdid) ///
->     inference(standard) csdidmethod(reg)
+. * One treated state survives deletion of either singleton. All states must be deleted.
+. didsuite y x, time(year) cluster(state) gvar(g) estimators(undid didint flex csdid) ///    inference(standard) csdidmethod(reg)
 (4 missing values generated)
 (2 missing values generated)
 (2 missing values generated)
@@ -237,14 +171,10 @@ DiD Suite: estimates and clustered uncertainty
 . matrix d=e(deletions)
 
 . forvalues s=1/6 {
-  2.     quietly didsuite y x if state!=`s', time(year) cluster(state) gvar(g) 
-> ///
->         estimators(undid didint flex csdid) inference(point) csdidmethod(reg)
+  2.     quietly didsuite y x if state!=`s', time(year) cluster(state) gvar(g) ///        estimators(undid didint flex csdid) inference(point) csdidmethod(reg)
   3.     matrix b=e(results)
   4.     * The DID-INT deletion retains its parent staggered aggregation.
-.     quietly _didsuite_eval y x if state!=`s', time(year) cluster(state) gvar(
-> g) ///
->         estimator(didint) datamode(rcs) adoption(staggered)
+.     quietly _didsuite_eval y x if state!=`s', time(year) cluster(state) gvar(g) ///        estimator(didint) datamode(rcs) adoption(staggered)
   5.     matrix b[2,1]=r(estimate)
   6.     forvalues j=1/4 {
   7.         assert !missing(d[`s',`j'], b[`j',1])
@@ -252,25 +182,21 @@ DiD Suite: estimates and clustered uncertainty
   9.     }
  10. }
 
-. * With the late adoption in the final year, deleting the early adopter leaves
->  exactly one ATT.
+. * With the late adoption in the final year, deleting the early adopter leaves exactly one ATT.
 . preserve
 
 . replace g=4 if state==2
 (32 real changes made)
 
-. quietly didsuite y x, time(year) cluster(state) gvar(g) estimators(undid didi
-> nt csdid) inference(standard) csdidmethod(reg)
+. quietly didsuite y x, time(year) cluster(state) gvar(g) estimators(undid didint csdid) inference(standard) csdidmethod(reg)
 
 . matrix single=e(deletions)
 
-. quietly didsuite y x if state!=1, time(year) cluster(state) gvar(g) estimator
-> s(undid didint csdid) inference(point) csdidmethod(reg)
+. quietly didsuite y x if state!=1, time(year) cluster(state) gvar(g) estimators(undid didint csdid) inference(point) csdidmethod(reg)
 
 . matrix remaining=e(results)
 
-. quietly _didsuite_eval y x if state!=1, time(year) cluster(state) gvar(g) ///
->     estimator(didint) datamode(rcs) adoption(staggered)
+. quietly _didsuite_eval y x if state!=1, time(year) cluster(state) gvar(g) ///    estimator(didint) datamode(rcs) adoption(staggered)
 
 . matrix remaining[2,1]=r(estimate)
 
@@ -294,8 +220,7 @@ DiD Suite: estimates and clustered uncertainty
 
 . assert c[1,8]==4
 
-. * A dependence among nuisance covariates leaves an identified prediction unch
-> anged.
+. * A dependence among nuisance covariates leaves an identified prediction unchanged.
 . gen double duplicate=2*x
 
 . scalar theta=e(estimate)
@@ -304,13 +229,11 @@ DiD Suite: estimates and clustered uncertainty
 
 . assert abs(e(estimate)-theta)<1e-10
 
-. * If the last treated cluster is deleted, preserve the other valid deletion e
-> stimates.
+. * If the last treated cluster is deleted, preserve the other valid deletion estimates.
 . replace g=0 if state==2
 (32 real changes made)
 
-. quietly didsuite y, time(year) cluster(state) gvar(g) estimators(twfe) infere
-> nce(standard)
+. quietly didsuite y, time(year) cluster(state) gvar(g) estimators(twfe) inference(standard)
 
 . matrix b=e(results)
 
