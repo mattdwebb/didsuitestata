@@ -7,18 +7,18 @@ program define didsuite, eclass
         DATAMode(string) TARGETMode(string) SAMPLEMode(string) ///
         WINDOW(numlist integer min=2 max=2) STACKEDWindow(numlist integer min=2 max=2) ///
         STACKEDControl(string) CSDIDMethod(string) CSDIDControl(string) CSDIDWeights(string) CSDIDBackend(string) UNDIDWeights(string) ///
-        LPDIDWindow(numlist integer min=2 max=2) ///
+        LPDIDWindow(numlist integer min=2 max=2) CDHEffects(integer 0) CDHControl(string) ///
         NULL(real 0) SAVing(string) CSV(string)]
     if "`gvar'`treatment'"=="" exit 198
     if missing(`null') exit 198
     if "`assignunit'"!="" & "`assignunit'"!="`cluster'" exit 198
-    if "`estimators'"=="" | "`estimators'"=="all" local estimators "twfe did2s bjs flex csdid undid didint stacked lpdid"
+    if "`estimators'"=="" | "`estimators'"=="all" local estimators "twfe did2s bjs flex csdid undid didint stacked lpdid cdh"
     if !inlist("`undidweights'","","post","comparison") exit 198
     if !inlist("`csdidweights'","","fullwindow","comparison") exit 198
     if !inlist("`csdidbackend'","","suite","original") exit 198
     if "`csdidbackend'"=="original" & "`csdidweights'"=="fullwindow" exit 198
     if "`csdidbackend'"=="original" local csdidweights comparison
-    local allowed twfe did2s bjs flex csdid undid didint stacked lpdid
+    local allowed twfe did2s bjs flex csdid undid didint stacked lpdid cdh
     local seen
     foreach id of local estimators {
         if !`: list id in allowed' | `: list id in seen' exit 198
@@ -143,6 +143,10 @@ program define didsuite, eclass
         local status "PASS"
         local target ""
         local opts time(`time') cluster(`cc') gvar(`gg') estimator(`id') datamode(`datamode')
+        if "`id'"=="cdh" {
+            local opts `opts' cdheffects(`cdheffects')
+            if "`cdhcontrol'"!="" local opts `opts' controlgroup(`cdhcontrol')
+        }
         if "`ivar'"!="" local opts `opts' ivar(`ivar')
         if "`window'"!="" local opts `opts' window(`window')
         if "`id'"=="stacked" & "`stackedwindow'"!="" {
@@ -165,7 +169,7 @@ program define didsuite, eclass
         local rc=_rc
         if !`rc' & missing(r(estimate)) local rc=498
         if "`targetmode'"!="native" | "`samplemode'"!="native" local rc=198
-        if "`window'"!="" & !inlist("`id'","stacked","lpdid") local rc=198
+        if "`window'"!="" & !inlist("`id'","stacked","lpdid","cdh") local rc=198
         if `rc' {
             local status "UNSUPPORTED"
             if !inlist(`rc',198,199) local status "FAILURE"
@@ -300,13 +304,18 @@ program define didsuite, eclass
     quietly replace control_group="both" if estimator=="stacked"
     if "`stackedcontrol'"!="" quietly replace control_group="`stackedcontrol'" if estimator=="stacked"
     quietly replace control_group="native clean through pooled horizon" if estimator=="lpdid"
+    quietly replace control_group="not_yet" if estimator=="cdh"
+    if "`cdhcontrol'"!="" quietly replace control_group="`cdhcontrol'" if estimator=="cdh"
     generate str80 covariate_mode="native supplied covariates; no freezing"
     generate str80 weighting_scheme="native; positive analytic weights"
+    quietly replace weighting_scheme="treated group-period mass across supported horizons" if estimator=="cdh"
+    quietly replace covariate_mode="untreated first differences with period effects" if estimator=="cdh"
     quietly replace weighting_scheme="post-year treated state counts" if estimator=="undid"
     if "`undidweights'"=="comparison" quietly replace weighting_scheme="two-period weights within cohort, post counts across cells" if estimator=="undid"
     quietly replace weighting_scheme="full-window cohort mass" if estimator=="csdid"
     if "`csdidweights'"=="comparison" quietly replace weighting_scheme="comparison-period cohort mass" if estimator=="csdid"
     generate str64 native_method="estimator-specific; see adapter"
+    quietly replace native_method="CDH dynamic group-level analytic normal" if estimator=="cdh"
     foreach part in setup point native jk ri total {
         generate double runtime_`part'=.
     }

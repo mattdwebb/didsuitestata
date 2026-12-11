@@ -13,6 +13,7 @@ Development harness, version 0.1.0; not universal estimator certification.
 {cmd:datamode(}auto|rcs|panel{cmd:)}
 {cmd:stackedwindow(}lo hi{cmd:)} {cmd:stackedcontrol(}both|never_treated|not_yet_treated{cmd:)}
 {cmd:lpdidwindow(}lo hi{cmd:)} {cmd:csdidmethod(}method{cmd:)}
+{cmd:cdheffects(}positive integer{cmd:)} {cmd:cdhcontrol(}not_yet|never{cmd:)}
 {cmd:csdidcontrol(}never|not_yet{cmd:)} {cmd:csv(}path{cmd:)} {cmd:saving(}path{cmd:)}]
 
 {p 4 4 2}
@@ -54,8 +55,25 @@ each cohort-year by both periods and cohort-years by their post counts.
 {cmd:csdidweights(fullwindow)} is the native CSDID default;
 {cmd:csdidweights(comparison)} weights each supported cohort-year by treated
 counts or sampling-weight mass in its two comparison years. The same choices
-apply to all deletions and reassignments. Unidentified CSDID cells are excluded,
-with their counts reported as cells_used and cells_eligible.
+apply to all deletions and reassignments. An unidentified CSDID cell invalidates
+the full-sample aggregate. For a jackknife deletion, estimable surviving cells
+are retained and reweighted; their counts are cells_used and cells_eligible.
+
+{title:CDH dynamic DiD}
+
+{p 4 4 2}{cmd:estimators(cdh)} selects the built-in binary absorbing-treatment
+implementation of de Chaisemartin and D'Haultfoeuille's {cmd:did_multiplegt_dyn}.
+{cmd:cdheffects(2)} includes the adoption period and the following period;
+the default is one effect. The scalar is the average total effect, using
+treated group-period masses across supported horizons. It is not a normalized
+event-study effect. {cmd:cdhcontrol(not_yet)} is the default; {cmd:cdhcontrol(never)}
+uses only never-treated controls. The analysis requires equally spaced periods
+and observations in every cluster-period cell. Nonbinary treatment, reversals,
+placebos, and additional trend options are unsupported. Covariates enter an
+untreated first-difference regression with period effects. Native analytic
+inference uses a normal reference; the complete jackknife uses t(G-1).
+All regressions, comparisons, and aggregation weights are recomputed after
+reassignment or deletion. See CDH.md and the pinned numerical fixtures.
 
 {p 4 4 2}{cmd:csdidbackend(original)} explicitly calls the separately installed
 Stata {cmd:csdid} command with {cmd:agg(simple)} and its comparison-period

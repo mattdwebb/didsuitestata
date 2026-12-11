@@ -43,5 +43,8 @@
       "tag_status": "published; annotated v1.0.1 resolves to the pinned commit; immutable"
     }
   ],
-  "status": "Pinned commits in the live private replacement repositories; canonical public Fast CSDID v1.0.1"
+  "status": "Pinned commits in the live private replacement repositories; canonical public Fast CSDID v1.0.1",
+  "built_in_estimators": [
+    "cdh"
+  ]
 }

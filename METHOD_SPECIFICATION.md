@@ -41,3 +41,7 @@ See each dependency's method specification and original-paper references:
 [LP-DiD](https://github.com/mattdwebb/fastlpdidstata).
 Development repositories remain access-controlled until their visibility is
 changed separately.
+
+## CDH dynamic DiD
+
+The built-in `cdh` row implements the binary absorbing-treatment average total effect. [CDH.md](CDH.md) specifies its horizons, weights, covariate regression, native variance, changing-support jackknife, and pinned independent numerical validation. It is the tenth family; the nine external backend pins remain separate.

@@ -89,13 +89,14 @@ point estimates and jackknife standard errors are available.
 | DID-INT | suite_didint | Fully interacted fitted-value specification; no native analytic SE |
 | Corrective-weighted stacked DiD | faststacked | Explicit event window containing -1 |
 | LP-DiD | fastlpdid | Genuine panel; explicit horizon window |
+| CDH dynamic DiD | Built in | Binary absorbing treatment; complete group-period grid |
 
-For the eight supported RCS estimators, after making their repositories available:
+For the nine supported RCS estimators, after making their repositories available:
 
 ```stata
 didsuite test_score baseline_score, time(year) cluster(school) ///
     gvar(first_treat) datamode(rcs) ///
-    estimators(twfe did2s bjs flex csdid undid didint stacked) ///
+    estimators(twfe did2s bjs flex csdid undid didint stacked cdh) ///
     csdidmethod(reg) stackedwindow(-1 1) inference(standard)
 ```
 
@@ -113,10 +114,28 @@ didsuite test_score baseline_score, time(year) cluster(school) ///
     lpdidwindow(0 1) inference(standard)
 ```
 
-Do not request all nine on RCS data and expect nine supported rows: LP-DiD uses
+Do not request all ten on RCS data and expect ten supported rows: LP-DiD uses
 panel equations. Likewise, the supported CSDID implementation uses RCS equations.
 Omit `baseline_score` for an unadjusted model. Never-treated cohorts are zero in
 the common interface; the wrapper translates that convention for stacked DiD.
+
+### CDH dynamic DiD
+
+The built-in `cdh` estimator follows `did_multiplegt_dyn` for binary absorbing
+treatment. No other estimator package is required for this row:
+
+```stata
+didsuite test_score baseline_score, time(year) cluster(school) ///
+    gvar(first_treat) estimators(cdh) cdheffects(2) inference(standard)
+```
+
+`cdheffects(2)` includes the adoption period and the following period. The
+default is one effect. The scalar is CDH's average total effect, weighted by
+treated group-period sample mass. Not-yet-treated controls are the default;
+`cdhcontrol(never)` selects never-treated controls. Native analytic inference,
+complete cluster jackknives, coefficient RI, and native-studentized RI are
+supported. RI uses the same supplied assignment matrix as other suite rows.
+See [CDH definitions and limits](CDH.md).
 
 ## Inference and unavailable results
 

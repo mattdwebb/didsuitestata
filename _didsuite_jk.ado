@@ -3,7 +3,7 @@ program define _didsuite_jk, rclass
     version 16
     syntax varlist(min=1 numeric) [aw], TIME(varname numeric) CLuster(varname numeric) ///
         GVAR(varname numeric) ESTimator(string) [IVAR(varname) DATAMode(string) ///
-        WINDOW(numlist integer min=2 max=2) METHOD(string) CONTROLGroup(string) AGGWeights(string) COHORTFirst ORIGINALCS]
+        WINDOW(numlist integer min=2 max=2) METHOD(string) CONTROLGroup(string) AGGWeights(string) COHORTFirst ORIGINALCS CDHEffects(integer 0)]
     local wopt
     if "`weight'"!="" local wopt "[aw`exp']"
     local opts time(`time') cluster(`cluster') gvar(`gvar') estimator(`estimator') datamode(`datamode')
@@ -13,6 +13,7 @@ program define _didsuite_jk, rclass
     if "`controlgroup'"!="" local opts `opts' controlgroup(`controlgroup')
     if "`aggweights'"!="" local opts `opts' aggweights(`aggweights')
     local opts `opts' `cohortfirst' `originalcs'
+    if "`estimator'"=="cdh" local opts `opts' cdheffects(`cdheffects')
     quietly levelsof `cluster', local(ids)
     local G : word count `ids'
     if `G'<2 exit 498

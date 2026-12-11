@@ -7,7 +7,8 @@
     "surviving_att.do",
     "flex_nonzero.do",
     "csdid_weighting.do",
-    "unidentified_cells.do"
+    "unidentified_cells.do",
+    "cdh.do"
   ],
   "cwd": "tests"
 }

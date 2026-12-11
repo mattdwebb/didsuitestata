@@ -4,11 +4,26 @@ program define _didsuite_eval, rclass
     syntax varlist(min=1 numeric) [if] [in] [aw], TIME(varname numeric) ///
         CLuster(varname numeric) GVAR(varname numeric) ESTimator(string) ///
         [IVAR(varname) DATAMode(string) WINDOW(numlist integer min=2 max=2) ///
-        METHOD(string) CONTROLGroup(string) COHORTFirst AGGWeights(string) ORIGINALCS NATIVE DELETION]
+        METHOD(string) CONTROLGroup(string) COHORTFirst AGGWeights(string) ORIGINALCS NATIVE DELETION CDHEffects(integer 0)]
     marksample use, novarlist
     gettoken y x : varlist
     local wopt
     if "`weight'"!="" local wopt "[aw`exp']"
+    if "`estimator'"=="cdh" {
+        local h=`cdheffects'
+        if "`window'"!="" {
+            if `h'!=0 exit 198
+            gettoken lo hi : window
+            if `lo'!=0 | `hi'<0 exit 198
+            local h=`hi'+1
+        }
+        if `h'==0 local h=1
+        local ctrl
+        if "`controlgroup'"!="" local ctrl controlgroup(`controlgroup')
+        quietly _didsuite_cdh `varlist' if `use' `wopt', time(`time') cluster(`cluster') gvar(`gvar') effects(`h') `ctrl'
+        return add
+        exit
+    }
     if inlist("`estimator'","twfe","did2s","bjs","flex") {
         capture which fast`estimator'
         if _rc exit 199

@@ -149,7 +149,7 @@ quietly didsuite y x, time(time) cluster(state) gvar(g) estimators(all) inferenc
 
 matrix got=e(results)
 
-assert rowsof(got)==9
+assert rowsof(got)==10
 
 display "PASS all estimator rows retained"
 
