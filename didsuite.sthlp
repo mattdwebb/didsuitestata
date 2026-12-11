@@ -63,6 +63,8 @@ are retained and reweighted; their counts are cells_used and cells_eligible.
 
 {p 4 4 2}{cmd:estimators(cdh)} selects the built-in binary absorbing-treatment
 implementation of de Chaisemartin and D'Haultfoeuille's {cmd:did_multiplegt_dyn}.
+{cmd:estimators(dch)} is an alias; output keeps the name {cmd:cdh}.
+{cmd:estimators(all)} includes this family once. Specifying both names is a duplicate.
 {cmd:cdheffects(2)} includes the adoption period and the following period;
 the default is one effect. The scalar is the average total effect, using
 treated group-period masses across supported horizons. It is not a normalized

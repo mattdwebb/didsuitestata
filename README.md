@@ -129,6 +129,11 @@ didsuite test_score baseline_score, time(year) cluster(school) ///
     gvar(first_treat) estimators(cdh) cdheffects(2) inference(standard)
 ```
 
+`estimators(dch)` is an accepted alias. Results use the canonical name `cdh`,
+and `estimators(all)` includes it once. Run `do examples/cdh.do` from the
+repository root for a standalone example with native and jackknife standard
+errors and p-values. Keep the option names `cdheffects()` and `cdhcontrol()`.
+
 `cdheffects(2)` includes the adoption period and the following period. The
 default is one effect. The scalar is CDH's average total effect, weighted by
 treated group-period sample mass. Not-yet-treated controls are the default;

@@ -21,9 +21,11 @@ program define didsuite, eclass
     local allowed twfe did2s bjs flex csdid undid didint stacked lpdid cdh
     local seen
     foreach id of local estimators {
+        if "`id'"=="dch" local id cdh
         if !`: list id in allowed' | `: list id in seen' exit 198
         local seen `seen' `id'
     }
+    local estimators `seen'
     if "`inference'"=="" local inference "standard"
     if "`inference'"=="point" local inference ""
     if "`inference'"=="standard" local inference "native jackknife"

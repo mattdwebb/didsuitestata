@@ -5,6 +5,10 @@ the suite. The implementation is native to each language and is included with
 the suite. It does not require R from Python, Python from Stata, or the official
 CDH package at runtime.
 
+`estimators(dch)` is an alias for `estimators(cdh)`. Results keep the canonical
+name `cdh`. Selecting both spellings is an error. The `all` selection includes
+CDH once. Option names remain `cdheffects()` and `cdhcontrol()`.
+
 ## Target and controls
 
 This implementation covers **binary, absorbing treatment** on a complete,

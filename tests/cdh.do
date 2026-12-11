@@ -59,3 +59,31 @@ forvalues setting=0/3 {
  assert abs(got[1,11]-expected[1,5])<2e-11
 }
 display "PASS CDH: shared-assignment, never-control, and weighted oracle checks"
+
+* Alias uses the same estimator, complete deletions, and shared RI assignments.
+matrix canonical=e(results)
+matrix canonical_deletions=e(deletions)
+quietly didsuite y x1 x2 [aw=w], time(time) cluster(state) gvar(g) ///
+    estimators(dch) cdheffects(3) cdhcontrol(not_yet) inference(full) assignments(A)
+matrix alias=e(results)
+assert "`e(estimators)'"=="cdh"
+local names : rownames alias
+assert "`names'"=="cdh"
+foreach col in 1 2 5 6 9 10 11 {
+    assert abs(alias[1,`col']-canonical[1,`col'])<2e-11
+}
+matrix alias_deletions=e(deletions)
+assert mreldif(alias_deletions,canonical_deletions)==0
+capture didsuite y, time(time) cluster(state) gvar(g) estimators(cdh dch) inference(point)
+assert _rc==198
+capture didsuite y, time(time) cluster(state) gvar(g) estimators(dch_unknown) inference(point)
+assert _rc==198
+quietly didsuite y x1 x2 [aw=w], time(time) cluster(state) gvar(g) ///
+    estimators(all) cdheffects(3) inference(point)
+matrix all_results=e(results)
+local names : rownames all_results
+assert rowsof(all_results)==10
+local position : list posof "cdh" in names
+assert `position'>0
+assert abs(all_results[`position',1]-canonical[1,1])<2e-11
+display "PASS CDH: dch alias, all-selection, and duplicate rejection"
