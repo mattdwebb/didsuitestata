@@ -1,0 +1,182 @@
+-------------------------------------------------------------------------------
+      name:  compatibility_evidence
+       log:  $SCRATCH/csdid_w
+> eighting_do.log
+  log type:  text
+ opened on:  11 Dec 2026, 17:29:27
+
+. display "LICENSED_STATA_VERSION=" c(stata_version)
+LICENSED_STATA_VERSION=18.5
+
+. capture noisily do "C:/Users/mattw/AppData/Local/Temp/didsuite-compat-7_zwvru
+> g/csdid_weighting_do.do"
+
+. version 16
+
+. clear all
+
+. set more off
+
+. adopath ++ ".."
+  [1]              ".."
+  [2]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/fastcsdid/stata"
+  [3]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/fastlpdidstata"
+  [4]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/faststackedstata"
+  [5]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/suitedidintstata"
+  [6]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/suiteundidstata"
+  [7]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/fastflexstata"
+  [8]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/fastbjsstata"
+  [9]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/fastdid2sstata"
+  [10]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/fasttwfestata"
+  [11]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/didsuitestata"
+  [12] (BASE)      "C:\Program Files\Stata18\ado\base/"
+  [13] (SITE)      "C:\Program Files\Stata18\ado\site/"
+  [14]             "."
+  [15] (PERSONAL)  "C:\Users\mattw\ado\personal/"
+  [16] (PLUS)      "C:\Users\mattw\ado\plus/"
+  [17] (OLDPLACE)  "c:\ado/"
+
+. adopath ++ "../../fastcsdid/stata"
+  [1]              "../../fastcsdid/stata"
+  [2]              ".."
+  [3]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/fastcsdid/stata"
+  [4]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/fastlpdidstata"
+  [5]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/faststackedstata"
+  [6]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/suitedidintstata"
+  [7]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/suiteundidstata"
+  [8]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/fastflexstata"
+  [9]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/fastbjsstata"
+  [10]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/fastdid2sstata"
+  [11]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/fasttwfestata"
+  [12]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/didsuitestata"
+  [13] (BASE)      "C:\Program Files\Stata18\ado\base/"
+  [14] (SITE)      "C:\Program Files\Stata18\ado\site/"
+  [15]             "."
+  [16] (PERSONAL)  "C:\Users\mattw\ado\personal/"
+  [17] (PLUS)      "C:\Users\mattw\ado\plus/"
+  [18] (OLDPLACE)  "c:\ado/"
+
+. foreach method in reg dr {
+  2.  foreach control in never not_yet {
+  3.   foreach weighting in cohort comparison {
+  4.    import delimited using csdid_weighting_reference.csv, clear varnames(1)
+>  asdouble
+  5.    keep if method=="`method'" & control=="`control'" & weighting=="`weight
+> ing'"
+  6.    sort cluster
+  7.    mkmat estimate, matrix(ref)
+  8.    scalar refse=native_se[1]
+  9.    scalar refjk=jk_se[1]
+ 10.    import delimited using csdid_weighting_data.csv, clear varnames(1) asdo
+> uble
+ 11.    local option fullwindow
+ 12.    if "`weighting'"=="comparison" local option comparison
+ 13.    didsuite y x z [aw=w], time(time) cluster(cluster) gvar(g) datamode(rcs
+> ) estimators(csdid) csdidmethod(`method') csdidcontrol(`control') csdidweight
+> s(`option')
+ 14.    matrix res=e(results)
+ 15.    matrix del=e(deletions)
+ 16.    assert abs(res[1,1]-ref[1,1])<1e-8
+ 17.    assert abs(res[1,2]-refse)<1e-8
+ 18.    assert abs(res[1,6]-refjk)<1e-8
+ 19.    assert res[1,8]==11
+ 20.    forvalues i=1/12 {
+ 21.     assert abs(del[`i',1]-ref[`i'+1,1])<1e-8
+ 22.    }
+ 23.   }
+ 24.  }
+ 25. }
+(7 vars, 104 obs)
+(91 observations deleted)
+(8 vars, 908 obs)
+(1 missing value generated)
+
+DiD Suite: estimates and clustered uncertainty
+                   Model        ATT  Native SE      JK SE       Status
+                   csdid     0.0948     0.1016     0.1988         PASS
+(7 vars, 104 obs)
+(91 observations deleted)
+(8 vars, 908 obs)
+(1 missing value generated)
+
+DiD Suite: estimates and clustered uncertainty
+                   Model        ATT  Native SE      JK SE       Status
+                   csdid     0.1073     0.1048     0.2096         PASS
+(7 vars, 104 obs)
+(91 observations deleted)
+(8 vars, 908 obs)
+(1 missing value generated)
+
+DiD Suite: estimates and clustered uncertainty
+                   Model        ATT  Native SE      JK SE       Status
+                   csdid     0.0790     0.1016     0.1928         PASS
+(7 vars, 104 obs)
+(91 observations deleted)
+(8 vars, 908 obs)
+(1 missing value generated)
+
+DiD Suite: estimates and clustered uncertainty
+                   Model        ATT  Native SE      JK SE       Status
+                   csdid     0.0903     0.1051     0.2027         PASS
+(7 vars, 104 obs)
+(91 observations deleted)
+(8 vars, 908 obs)
+(1 missing value generated)
+
+DiD Suite: estimates and clustered uncertainty
+                   Model        ATT  Native SE      JK SE       Status
+                   csdid     0.2574     0.1320     0.2728         PASS
+(7 vars, 104 obs)
+(91 observations deleted)
+(8 vars, 908 obs)
+(1 missing value generated)
+
+DiD Suite: estimates and clustered uncertainty
+                   Model        ATT  Native SE      JK SE       Status
+                   csdid     0.2703     0.1322     0.2788         PASS
+(7 vars, 104 obs)
+(91 observations deleted)
+(8 vars, 908 obs)
+(1 missing value generated)
+
+DiD Suite: estimates and clustered uncertainty
+                   Model        ATT  Native SE      JK SE       Status
+                   csdid     0.2401     0.1321     0.2664         PASS
+(7 vars, 104 obs)
+(91 observations deleted)
+(8 vars, 908 obs)
+(1 missing value generated)
+
+DiD Suite: estimates and clustered uncertainty
+                   Model        ATT  Native SE      JK SE       Status
+                   csdid     0.2519     0.1328     0.2714         PASS
+
+. display "CSDID_ALL_WEIGHTS_CONTROLS_SURVIVING_COHORTS_PARITY_PASS"
+CSDID_ALL_WEIGHTS_CONTROLS_SURVIVING_COHORTS_PARITY_PASS
+
+. 
+end of do-file
+
+. local rc=_rc
+
+. capture log close _all

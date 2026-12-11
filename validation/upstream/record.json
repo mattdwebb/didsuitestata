@@ -1,0 +1,272 @@
+{
+  "schema_version": 1,
+  "recorded_at_utc": "2026-12-11T22:29:53.286420+00:00",
+  "status": "PASS",
+  "engine": "licensed Stata local execution",
+  "source_hashes": {
+    "_didsuite_assign.ado": "bc940b671badcd05f856acc61d592d938763e1c12f2eb69fedb9d784ac800b1e",
+    "_didsuite_cdh.ado": "4148d8da4f3046d08f919e7ae2df6b39cb4ebf3c954e288f4bf1d14d0bdad558",
+    "_didsuite_csdid_comparison.ado": "f21b2e328f9550ecdc108847f062db59bc8bcc8ff3db470fcb0ae4b0719d3452",
+    "_didsuite_eval.ado": "1f9ca52ebd5271ce48067b28f34e6c2e3c8b080efa641940831f797247c9e6f8",
+    "_didsuite_jk.ado": "4e405582409cb2bb01dd8ba9dbcbe51ede3b79a8846ae8d41a1427291b587479",
+    "_didsuite_single.ado": "4720d771d44cf9c983b4a1f1e957e4d6df2716c87084831bcf531fbd1ab9f1d5",
+    "didsuite.ado": "204b8a10901179df35921badf2f79f77a1d2d1c8ba2888788cafcccb681a1c18",
+    "didsuite.pkg": "d957dc5975a65cd07228f27a67d3e7b87d7558b57aeb3480e9a3f13aa90c6ae7",
+    "didsuite_diagnostics.ado": "c2a088d4dd1e06e962df55e36cf74d99fc09cd9361d6b6ca798db87b8597f24f",
+    "didsuite_discover.ado": "a9f382cd12f551f2e76e316dc4d90bc51bbcb663018192cb0c2fdaed48972856",
+    "didsuite_event.ado": "7827852f700ad631b46f1e9bbc833a44e27d4d59d25ee6fd737d99ba0e65a063",
+    "didsuite_export.ado": "55d41a57cefb7b4e1113de6195f4d1de8bd28b995b949fefe4932e12dae669db",
+    "didsuite_plot.ado": "d2bc021515dbf45dd9b0dc66675598f907c6dafde2deba6f1587e62329be1f5e",
+    "estimator-lock.json": "e5193609fb0d3224d784981294da856cb73c36101d8a4ecce327aeea57f7b188",
+    "tests/audit_routing.do": "a78eb98989740127227ef999e35544037e86f6b556e3e994902ce424945ecbd0",
+    "tests/cdh.do": "1e4b955197ed4f542f34474e24de76bdd2a48e6614eb84923560e1e71afe7b1e",
+    "tests/check_distribution.py": "1dc7c8bbfcd7f775e284d02b2dc086779ce90911d1e5943d6edd38467591f1f9",
+    "tests/csdid_weighting.do": "c6f8f0eefe5fe406a767b4da472107446d85942164f17b525e8d50605905f81c",
+    "tests/csdid_weighting_data.csv": "52b44c9333a450f0c5c7da7bd19887a8f6dfc64d29659f4f6613513afe78ac17",
+    "tests/csdid_weighting_reference.csv": "871ceec84e53b46f8f0c30a76979172e98ec86ccc0dbe61d4b2f7b8886d3b647",
+    "tests/diagnostics.do": "8a16d3ca4b14411ddc5cdd1ffd255b340bc742569bcfaee4c784e5165adb301b",
+    "tests/didint_common.do": "219573c708f5d4a7d86feebc6a1dd82284280432c96849f2c210f151d731ca4c",
+    "tests/event_study.do": "ff2751a396df7c2598cf898e6cb3df454ab21b5254c71f08a0663959f400194b",
+    "tests/fixtures/cdh/assignments.csv": "687b377b72574731773ddfcc7c656494a0c895ae4ff006d560baa97eaefc704c",
+    "tests/fixtures/cdh/common.csv": "4d16cf0929d42b050fe55570c1e65b2e8a11ef643ee6e897a41a5baf82ce6e0f",
+    "tests/fixtures/cdh/extended_reference.csv": "f2360c0b22f6fd4438c19db64cf93eae320ce5058c3120302babd707a180ec0c",
+    "tests/fixtures/cdh/inference_reference.csv": "412f46ded9a20134964186fc6e4c9ffda9855ee9eccded89567168808451226a",
+    "tests/fixtures/cdh/PROVENANCE.json": "06dcce9daeb55d5d7192a082c145443af932b8860c7ea8adbadf0e1db1fb935c",
+    "tests/fixtures/cdh/reference.csv": "e8cf3f1b11cbcf65a6af8d73f9e55ee63f2d1291596859cfae9286e9384c8221",
+    "tests/fixtures/cdh/single_cohorts.csv": "576b369c3662fa16f68ef0489b8072215219ea60d75f69a21cf3f3c4cdf8663e",
+    "tests/fixtures/cdh/staggered.csv": "44b83f4c9ff0aff258948305d4c6687070d94965e6375e006c3cb7cbe23af4c6",
+    "tests/fixtures/cdh/weighted.csv": "370fbd1cecceb59a00140d95cc39e12e0f0927c7f48a7f10acae58e81cdddf6c",
+    "tests/fixtures/didint_common/common.csv": "4d16cf0929d42b050fe55570c1e65b2e8a11ef643ee6e897a41a5baf82ce6e0f",
+    "tests/fixtures/didint_common/common_assignments.csv": "cc542e402a76aa779609c46c4ce38027f71d93ac177bcee45fad2513f591f89e",
+    "tests/fixtures/didint_common/common_ri.csv": "916523b4303a61971a4cb279911d67a5b92cd404cc7f2240f02f34d192862842",
+    "tests/fixtures/didint_common/common_ri_summary.csv": "fc5188260ddc66ecced210172c6ac7ad92c5d578eb72d575e57a3ea4b4ae8a9d",
+    "tests/fixtures/didint_common/common_sparse.csv": "08b74b714753e848d8cb832de9cc2a923447441b365bccb76b534170b3672ae5",
+    "tests/fixtures/didint_common/internal_jackknife.csv": "a56b09c4b56fa74e2d02437be148805a9baa6635f2e31040c38e0d765c0c50a9",
+    "tests/fixtures/didint_common/PROVENANCE.json": "9b465264e2ff6ab1971dbb0571c050f5c385a4f9b187cf9417c3af7ba015eab8",
+    "tests/fixtures/didint_common/single_cohorts.csv": "576b369c3662fa16f68ef0489b8072215219ea60d75f69a21cf3f3c4cdf8663e",
+    "tests/fixtures/didint_common/staggered.csv": "44b83f4c9ff0aff258948305d4c6687070d94965e6375e006c3cb7cbe23af4c6",
+    "tests/flex_nonzero.do": "8e30970b2c407ea85d6c4acb91d50644cbbc23b614358168b38831708ba82db9",
+    "tests/generate_cdh_oracle.do": "fbc1b85522c504ff01ff973ec96bd8d30e00c72c0fe728bc6e03448a7b16aa88",
+    "tests/oracle.do": "2fe416242d7a71124c8acf05169a2c9fb14d63cb7dd2d050dcce4d39b133d68d",
+    "tests/partial_deletion.csv": "70c729febcaeac90aca770913ca423512f91065c8c1298898e450efbe1f4083b",
+    "tests/publication.do": "3cfa4f38eb223b66c222bf081ea83faec5543b002da35433d3e752e59f4d97a5",
+    "tests/release_checks.json": "596bda977a7022a75c614acf7cabefc65e148ce3bddb9c3c6feab5560730d574",
+    "tests/routes.do": "9e03fc00576945c7034f420cc0207b303570b1b000dee1495fe05a6931648b3d",
+    "tests/smoke.do": "cdd9dca1063ee556a199c199bcb1c825a95b58d8049ab9b74a2eeefb339076ba",
+    "tests/specifications.do": "8853c1f754131657db85a0baca2fc1b5ba8146c3efac41c8e5128bfb2e5aada2",
+    "tests/surviving_att.do": "c02f60943b8833005a2fba806a9b257fc00d84466dbdbdb559e865d3eba3ddb7",
+    "tests/test_compatibility_gate.py": "c457b0c9e214f9fc734307a7dfc41f760f56d66787f786568ca86bff512eab12",
+    "tests/unidentified_cell.csv": "e7ee20804461d5b1dac7cbbf9e346a433c93bebdc84e59a8f223049b6e4d2c4d",
+    "tests/unidentified_cells.do": "d22316bbdd09c3a79b598b299d6c225386191039105d27d73fada298cacfda4f",
+    "tests/upstream_probe.do": "aa41c1fcae659311ed6545130aff6f50a53a7e4b1cdb2881bce76304662c58a9",
+    "tools/upstream-pins.json": "ae25716b47c9d61ab28bb7c8f27119f22f4e1f08d68c20518e66f2f2398951df",
+    "tools/upstream_compatibility.py": "3d9e8b12485caa37871ce7118791bf2a5977762094786ad35d99339f35bec4bb"
+  },
+  "backends": [
+    {
+      "repository": "mattdwebb/fasttwfestata",
+      "commit": "6cacf9f0c7ddc1cafb9022c49e6bf0cf600df064",
+      "source_hashes": {
+        "fasttwfe.ado": "769c1223fdd65270d586cbcf72203ed17f26872646be386279099eca2d8c1241",
+        "fasttwfe.mata": "3c44249445b5aae075b391ac6c42630260708687dff0436bf00fedd7b1adda60"
+      }
+    },
+    {
+      "repository": "mattdwebb/fastdid2sstata",
+      "commit": "bc37c2a271b1868678870e68b7981fa399362a7f",
+      "source_hashes": {
+        "fastdid2s.ado": "42178aff7e9a89a75d59d5a95ced8eca5f9867e9866cf376fa8c8c73fc00a880",
+        "fastdid2s.mata": "81852e75e60fa284a6c82dc2b2b7beddbfb77ea5aa6b2eff9175c082d83f0772"
+      }
+    },
+    {
+      "repository": "mattdwebb/fastbjsstata",
+      "commit": "6f0b46f670eff590c54dc20f610e5c03cdef2921",
+      "source_hashes": {
+        "fastbjs.ado": "f677dd025f05f0914312b3ddbdfc61cd1bf0edbb6b8923fac23c43665ef7f88e",
+        "fastbjs.mata": "e7ca1bb4abe30ff9cebb5c14b22a0f90e4ac648477b73e706c883c57b73fd482"
+      }
+    },
+    {
+      "repository": "mattdwebb/fastflexstata",
+      "commit": "c4bbbaced5d34f164acc3670d54b043d018ff33a",
+      "source_hashes": {
+        "fastflex.ado": "f136b7f0dda12ced8a13b4d8893c274d014afd01e379fa3e6f9bf4e2ca4749b4",
+        "fastflex.mata": "2cbbe440ceaf6b134ea9fa8634299fd66741b46d395e1333d9e7ed99632cb49c"
+      }
+    },
+    {
+      "repository": "mattdwebb/suiteundidstata",
+      "commit": "64bf73d0a06b6b12602a23d363dfa7e0c641fef4",
+      "source_hashes": {
+        "suite_undid.ado": "a4156a550129eb786c6e94f9a075d068ebbda73819b09895bc55edd72f81f1c2"
+      }
+    },
+    {
+      "repository": "mattdwebb/suitedidintstata",
+      "commit": "d41f9adf5d0f9b64338933a6fb7ef21abf346ceb",
+      "source_hashes": {
+        "suite_didint.ado": "7cc6c159714cf42b2ab75a41cc1725af36f8bd105257748e9a3bed40806f7154"
+      }
+    },
+    {
+      "repository": "mattdwebb/faststackedstata",
+      "commit": "8fbba58f4aefe450aced38cac87c6a3db769084e",
+      "source_hashes": {
+        "faststacked.ado": "a07a3f4657dd8924a10858a0607b321d7924d336eced67a319ecdfd4571309cf"
+      }
+    },
+    {
+      "repository": "mattdwebb/fastlpdidstata",
+      "commit": "889844c4597d87bdab52342c8915233dbbc20a6c",
+      "source_hashes": {
+        "fastlpdid.ado": "2edb133acfcb6a2a45f959b72e150ac2723f7153ff591907fc25da5bb8476210"
+      }
+    },
+    {
+      "repository": "mattdwebb/fastcsdid",
+      "commit": "bf4a7ada2e3e0dabaa693a050ab3f6df32416904",
+      "source_hashes": {
+        "stata/fastcsdid.ado": "3a16fa25e5af5d840f444b0433f0096cd29e46040729aab9c17387d81443de4f"
+      }
+    }
+  ],
+  "tests": [
+    {
+      "test": "smoke.do",
+      "stata_rc": "0",
+      "log": "logs/smoke_do.log",
+      "log_sha256": "bc7dbe69feb0f03fc0f4c9e8e97466b5e355988ec38008c35377ba96f3ef4c88"
+    },
+    {
+      "test": "oracle.do",
+      "stata_rc": "0",
+      "log": "logs/oracle_do.log",
+      "log_sha256": "0ac18e31c3f94d974b097a3ad90db69661a6bc6e1e78d720d7dc2a69296e3b77"
+    },
+    {
+      "test": "routes.do",
+      "stata_rc": "0",
+      "log": "logs/routes_do.log",
+      "log_sha256": "f22d842d1d031b61b48c7a490f235f6e09090a66b0ba19ec29c37353336449cd"
+    },
+    {
+      "test": "audit_routing.do",
+      "stata_rc": "0",
+      "log": "logs/audit_routing_do.log",
+      "log_sha256": "e01ecbdd0312af222581e3e155067c03cb013fca8a3401bd4dad847fd19d9280"
+    },
+    {
+      "test": "surviving_att.do",
+      "stata_rc": "0",
+      "log": "logs/surviving_att_do.log",
+      "log_sha256": "eedb6c00e1df0825477eff00116b76412690c9123075226be2f8b0c617993808"
+    },
+    {
+      "test": "flex_nonzero.do",
+      "stata_rc": "0",
+      "log": "logs/flex_nonzero_do.log",
+      "log_sha256": "3b10d13e507965658027e8f87fc6ab6b766a938090becce924335c0458388dfc"
+    },
+    {
+      "test": "csdid_weighting.do",
+      "stata_rc": "0",
+      "log": "logs/csdid_weighting_do.log",
+      "log_sha256": "fedc69d853106c4a891901176e226aca674b6089783985190c5d2aa4f017138a"
+    },
+    {
+      "test": "unidentified_cells.do",
+      "stata_rc": "0",
+      "log": "logs/unidentified_cells_do.log",
+      "log_sha256": "9b671b71b35787ca7c72c131dc1ecb9d5e8c2ccc1f82eb36f75cb44b1c91052a"
+    },
+    {
+      "test": "cdh.do",
+      "stata_rc": "0",
+      "log": "logs/cdh_do.log",
+      "log_sha256": "1622ea4ad4b5e44986aed77f00b407cdfccc39dcf03f04520e592c086523f60c"
+    },
+    {
+      "test": "didint_common.do",
+      "stata_rc": "0",
+      "log": "logs/didint_common_do.log",
+      "log_sha256": "61c04b0726776eb6489c5c0610a39f6876d5b4a2589850e65d80ee9f830abcaa"
+    },
+    {
+      "test": "publication.do",
+      "stata_rc": "0",
+      "log": "logs/publication_do.log",
+      "log_sha256": "641399589d2207d895550cc1d68a8bf6f96a6f3254626b8fe084238ceb93248c"
+    },
+    {
+      "test": "specifications.do",
+      "stata_rc": "0",
+      "log": "logs/specifications_do.log",
+      "log_sha256": "e135405ec53c277d329ef8e37df389ca0580fadf477fcbbbcb877fe3d83c40ad"
+    },
+    {
+      "test": "diagnostics.do",
+      "stata_rc": "0",
+      "log": "logs/diagnostics_do.log",
+      "log_sha256": "7979a49aa862eb930d541e01c34c54f048b249a48ceca9ca2e9a3a11e40016f7"
+    },
+    {
+      "test": "event_study.do",
+      "stata_rc": "0",
+      "log": "logs/event_study_do.log",
+      "log_sha256": "baafea2c04cc021617c84bf2b717b126236cf32a339acc06480ed3b1a4c60934"
+    },
+    {
+      "test": "UPSTREAM_NUMERICAL_PROBE",
+      "stata_rc": "0",
+      "log": "logs/UPSTREAM_NUMERICAL_PROBE.log",
+      "log_sha256": "30d4ba8d9736d0c1697709f6f91a070ef1a50a84f216ca0ded40211aa3935c6b"
+    }
+  ],
+  "numerical": {
+    "values": 422,
+    "maximum_absolute_gap": 2.3314683517128287e-14,
+    "status": "PASS"
+  },
+  "actual_sha256": "ff68403493dbb7f9880fccb9e151727c3fd08375572506609c67928cf1f3b043",
+  "coverage": {
+    "schema_version": 1,
+    "upstreams": [
+      {
+        "family": "cdh",
+        "repository": "Credible-Answers/did_multiplegt_dyn",
+        "commit": "ead294efe15c36af83091a1ec68edda4145e35c5",
+        "branch": "main",
+        "engine": "official Stata",
+        "scope": "binary absorbing average total effect; frozen full/deletion and assignment oracles"
+      },
+      {
+        "family": "didint",
+        "repository": "ebjamieson97/DiDInt.jl",
+        "commit": "a90db9636e1e55d8f4f4a82d63259035e11015d2",
+        "branch": "main",
+        "engine": "official Julia",
+        "scope": "integrated common/staggered adoption; internal deletion vectors; frozen oracle"
+      }
+    ],
+    "other_checks": [
+      {
+        "family": "twfe",
+        "script": "oracle.do",
+        "reference": "Stata regress with explicit state/year dummies; native cluster variance and all deletion estimates"
+      },
+      {
+        "family": "csdid",
+        "script": "csdid_weighting.do",
+        "reference": "frozen cross-language weighting/control/deletion regression; not a claim of live official csdid parity"
+      }
+    ],
+    "tolerances": {
+      "estimate": 2e-11,
+      "native_se": 2e-10,
+      "jackknife_se": 2e-11,
+      "csdid_fixture_assertions": 1e-08
+    },
+    "coverage_note": "The other estimator families receive suite regression coverage, not a newly claimed independent upstream oracle. Hosted CI verifies source-bound licensed evidence; it does not execute Stata. Latest source monitoring is not numerical verification."
+  }
+}

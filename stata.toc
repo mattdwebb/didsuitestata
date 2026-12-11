@@ -1,4 +1,3 @@
 v 3
-d Native DiD Suite comparison harness
-p didsuite Native same-language estimator comparison harness
-
+d DiD Suite 0.2.0
+p didsuite Native same-language estimator comparison and inference

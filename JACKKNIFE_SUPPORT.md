@@ -17,9 +17,11 @@ deleted-sample ATT. Two clusters do not by themselves guarantee feasibility.
 CSDID full-sample fits require every requested ATT(g,t) cell. An unidentified
 cell returns or propagates IDENTIFICATION_FAILURE, rather than a reweighted
 full-sample estimate labeled PASS. During a changing-support deletion, only
-the surviving identified cells enter the aggregation. Python and R record per-deletion support changes. The Stata suite
-retains all deletion estimates; it does not yet return a separate per-deletion
-cell-support table. No successful-deletion-only denominator is used.
+the surviving identified cells enter the aggregation. The Stata suite retains
+all deletion estimates and reports cohort losses and available full/deleted
+term counts in `e(deletion_diagnostics#)`. It does not return the identity of
+every surviving cell. Missing counts mean unavailable information, not
+unchanged support. No successful-deletion-only denominator is used.
 
 Python and R expose an optional fixed-support CSDID policy for users who
 explicitly require the original cells. The default remains changing support.

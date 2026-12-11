@@ -1,0 +1,229 @@
+-------------------------------------------------------------------------------
+      name:  compatibility_evidence
+       log:  $SCRATCH/diagnos
+> tics_do.log
+  log type:  text
+ opened on:  11 Dec 2026, 17:29:42
+
+. display "LICENSED_STATA_VERSION=" c(stata_version)
+LICENSED_STATA_VERSION=18.5
+
+. capture noisily do "C:/Users/mattw/AppData/Local/Temp/didsuite-compat-7_zwvru
+> g/diagnostics_do.do"
+
+. version 16
+
+. set more off
+
+. adopath ++ ".."
+  [1]              ".."
+  [2]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/fastcsdid/stata"
+  [3]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/fastlpdidstata"
+  [4]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/faststackedstata"
+  [5]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/suitedidintstata"
+  [6]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/suiteundidstata"
+  [7]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/fastflexstata"
+  [8]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/fastbjsstata"
+  [9]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/fastdid2sstata"
+  [10]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/fasttwfestata"
+  [11]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/didsuitestata"
+  [12] (BASE)      "C:\Program Files\Stata18\ado\base/"
+  [13] (SITE)      "C:\Program Files\Stata18\ado\site/"
+  [14]             "."
+  [15] (PERSONAL)  "C:\Users\mattw\ado\personal/"
+  [16] (PLUS)      "C:\Users\mattw\ado\plus/"
+  [17] (OLDPLACE)  "c:\ado/"
+
+. import delimited using "fixtures/cdh/single_cohorts.csv", clear varnames(1) a
+> sdouble
+(8 vars, 1,007 obs)
+
+. didsuite y x1 x2, time(time) cluster(state) gvar(g) estimators(didint) infere
+> nce(standard) diagnostics
+(1 missing value generated)
+(1 missing value generated)
+(1 missing value generated)
+
+DiD Suite: estimates and clustered uncertainty
+                   Model        ATT  Native SE      JK SE       Status
+                  didint    -1.7735          .     1.1065      PARTIAL
+Analysis samples: N, clusters, treated clusters, controls, periods
+
+            nobs     nclusters  n_treated_~s  n_control_~s     n_periods
+r1          1007             8             2             6             7
+Method codes: 0=PASS 1=NOT_REQUESTED 2=NATIVE_UNAVAILABLE 3=UNSUPPORTED 4=IDENT
+> IFICATION_FAILURE 5=NUMERICAL_FAILURE
+
+      point_code   native_code  jackknife_~e  ri_beta_code  ri_t_nativ~e
+r1             0             2             0             1             1
+didint: DIDINT; ATT(s,t)-first; target-cell size weights
+Declared treatment cohorts: 2003 2005; analysis periods: 2000 2001 2002 2003 20
+> 04 2005 2006
+Deletion diagnostics for analysis sample 1 (cluster indices follow: 1 2 3 4 5 6
+>  7 8)
+
+    estimator_~x  cluster_in~x      estimate   return_code  cohorts_re~d
+r1             1             1        -.7264             0             1
+r2             1             2        -2.258             0             1
+r3             1             3        -1.949             0             0
+r4             1             4        -1.915             0             0
+r5             1             5         -1.81             0             0
+r6             1             6        -1.748             0             0
+r7             1             7        -1.627             0             0
+r8             1             8         -1.59             0             0
+
+      full_terms  remaining_~s  support_ch~d  weights_re~d  controls_r~d
+r1             6             2             1             1             0
+r2             6             4             1             1             0
+r3             6             6             0             1             1
+r4             6             6             0             1             1
+r5             6             6             0             1             1
+r6             6             6             0             1             1
+r7             6             6             0             1             1
+r8             6             6             0             1             1
+Cohort loss and backend-reported term counts. Missing support_changed means ter
+> m support unavailable; weights are recomputed for every valid deletion.
+
+. matrix status=e(method_status)
+
+. assert status[1,1]==0 & status[1,2]==2 & status[1,3]==0
+
+. assert strpos("`e(status_codes)'","2=NATIVE_UNAVAILABLE")>0
+
+. matrix d=e(deletion_diagnostics1)
+
+. assert d[1,5]==1 & d[2,5]==1
+
+. assert d[1,8]==1 & d[2,8]==1
+
+. assert d[1,9]==1 & d[2,9]==1
+
+. matrix info=e(analysis_diagnostics)
+
+. assert info[1,2]==8 & info[1,3]==2 & info[1,4]==6
+
+. replace x2=x1
+(1,007 real changes made)
+
+. didsuite y x1 x2, time(time) cluster(state) gvar(g) estimators(cdh) diagnosti
+> cs
+(1 missing value generated)
+(1 missing value generated)
+(1 missing value generated)
+(1 missing value generated)
+(1 missing value generated)
+
+DiD Suite: estimates and clustered uncertainty
+                   Model        ATT  Native SE      JK SE       Status
+                     cdh          .          .          .      FAIL-ID
+Analysis samples: N, clusters, treated clusters, controls, periods
+
+            nobs     nclusters  n_treated_~s  n_control_~s     n_periods
+r1          1007             8             2             6             7
+Method codes: 0=PASS 1=NOT_REQUESTED 2=NATIVE_UNAVAILABLE 3=UNSUPPORTED 4=IDENT
+> IFICATION_FAILURE 5=NUMERICAL_FAILURE
+
+      point_code   native_code  jackknife_~e  ri_beta_code  ri_t_nativ~e
+r1             4             4             4             1             1
+cdh: CDH; 
+Declared treatment cohorts: 2003 2005; analysis periods: 2000 2001 2002 2003 20
+> 04 2005 2006
+Deletion diagnostics for analysis sample 1 (cluster indices follow: 1 2 3 4 5 6
+>  7 8)
+
+    estimator_~x  cluster_in~x      estimate   return_code  cohorts_re~d
+r1             .             .             .             .             .
+r2             .             .             .             .             .
+r3             .             .             .             .             .
+r4             .             .             .             .             .
+r5             .             .             .             .             .
+r6             .             .             .             .             .
+r7             .             .             .             .             .
+r8             .             .             .             .             .
+
+      full_terms  remaining_~s  support_ch~d  weights_re~d  controls_r~d
+r1             .             .             .             .             .
+r2             .             .             .             .             .
+r3             .             .             .             .             .
+r4             .             .             .             .             .
+r5             .             .             .             .             .
+r6             .             .             .             .             .
+r7             .             .             .             .             .
+r8             .             .             .             .             .
+Cohort loss and backend-reported term counts. Missing support_changed means ter
+> m support unavailable; weights are recomputed for every valid deletion.
+
+. matrix status=e(method_status)
+
+. assert status[1,1]==4 & status[1,2]!=2
+
+. display "PASS diagnostics"
+PASS diagnostics
+
+. 
+. * A backend returning success with a missing estimate must not create a
+. * usable permutation p-value or a successful deletion diagnostic.
+. import delimited using "fixtures/cdh/staggered.csv", clear varnames(1) asdoub
+> le
+(8 vars, 1,007 obs)
+
+. quietly _didsuite_assign, time(time) cluster(state) gvar(g) seed(42) reps(3)
+
+. matrix alternatives=r(assignments)
+
+. capture program drop _didsuite_eval
+
+. program define _didsuite_eval, rclass
+  1.     version 16
+  2.     syntax anything [if] [aw] [, *]
+  3.     global DID_SUITE_TEST_CALLS=$DID_SUITE_TEST_CALLS+1
+  4.     return scalar estimate=cond($DID_SUITE_TEST_CALLS==1,1,.)
+  5.     return scalar cells_used=2
+  6.     return local target_label "test aggregate"
+  7. end
+
+. global DID_SUITE_TEST_CALLS=0
+
+. quietly _didsuite_single y, time(time) cluster(state) gvar(g) ///
+>     estimators(cdh) inference(ri_beta) assignments(alternatives)
+
+. matrix results=e(results)
+
+. assert missing(results[1,10])
+
+. global DID_SUITE_TEST_CALLS=0
+
+. quietly _didsuite_jk y, time(time) cluster(state) gvar(g) estimator(cdh)
+
+. assert missing(r(se))
+
+. matrix deleted=r(deletion_diagnostics)
+
+. forvalues j=1/8 {
+  2.     assert deleted[`j',3]==498
+  3.     assert deleted[`j',8]==0
+  4. }
+
+. macro drop DID_SUITE_TEST_CALLS
+
+. program drop _didsuite_eval
+
+. display "PASS non-finite backend guards"
+PASS non-finite backend guards
+
+. 
+end of do-file
+
+. local rc=_rc
+
+. capture log close _all

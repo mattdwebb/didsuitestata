@@ -1,0 +1,306 @@
+-------------------------------------------------------------------------------
+      name:  compatibility_evidence
+       log:  $SCRATCH/audit_r
+> outing_do.log
+  log type:  text
+ opened on:  11 Dec 2026, 17:29:22
+
+. display "LICENSED_STATA_VERSION=" c(stata_version)
+LICENSED_STATA_VERSION=18.5
+
+. capture noisily do "C:/Users/mattw/AppData/Local/Temp/didsuite-compat-7_zwvru
+> g/audit_routing_do.do"
+
+. clear all
+
+. set more off
+
+. set type double
+
+. adopath ++ ".."
+  [1]              ".."
+  [2]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/fastcsdid/stata"
+  [3]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/fastlpdidstata"
+  [4]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/faststackedstata"
+  [5]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/suitedidintstata"
+  [6]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/suiteundidstata"
+  [7]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/fastflexstata"
+  [8]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/fastbjsstata"
+  [9]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/fastdid2sstata"
+  [10]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/fasttwfestata"
+  [11]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/didsuitestata"
+  [12] (BASE)      "C:\Program Files\Stata18\ado\base/"
+  [13] (SITE)      "C:\Program Files\Stata18\ado\site/"
+  [14]             "."
+  [15] (PERSONAL)  "C:\Users\mattw\ado\personal/"
+  [16] (PLUS)      "C:\Users\mattw\ado\plus/"
+  [17] (OLDPLACE)  "c:\ado/"
+
+. adopath ++ "../../fastlpdidstata"
+  [1]              "../../fastlpdidstata"
+  [2]              ".."
+  [3]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/fastcsdid/stata"
+  [4]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/fastlpdidstata"
+  [5]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/faststackedstata"
+  [6]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/suitedidintstata"
+  [7]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/suiteundidstata"
+  [8]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/fastflexstata"
+  [9]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/fastbjsstata"
+  [10]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/fastdid2sstata"
+  [11]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/fasttwfestata"
+  [12]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/didsuitestata"
+  [13] (BASE)      "C:\Program Files\Stata18\ado\base/"
+  [14] (SITE)      "C:\Program Files\Stata18\ado\site/"
+  [15]             "."
+  [16] (PERSONAL)  "C:\Users\mattw\ado\personal/"
+  [17] (PLUS)      "C:\Users\mattw\ado\plus/"
+  [18] (OLDPLACE)  "c:\ado/"
+
+. adopath ++ "../../fasttwfestata"
+  [1]              "../../fasttwfestata"
+  [2]              "../../fastlpdidstata"
+  [3]              ".."
+  [4]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/fastcsdid/stata"
+  [5]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/fastlpdidstata"
+  [6]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/faststackedstata"
+  [7]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/suitedidintstata"
+  [8]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/suiteundidstata"
+  [9]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/fastflexstata"
+  [10]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/fastbjsstata"
+  [11]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/fastdid2sstata"
+  [12]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/fasttwfestata"
+  [13]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/didsuitestata"
+  [14] (BASE)      "C:\Program Files\Stata18\ado\base/"
+  [15] (SITE)      "C:\Program Files\Stata18\ado\site/"
+  [16]             "."
+  [17] (PERSONAL)  "C:\Users\mattw\ado\personal/"
+  [18] (PLUS)      "C:\Users\mattw\ado\plus/"
+  [19] (OLDPLACE)  "c:\ado/"
+
+. log using audit_routing_results.log, text replace
+-------------------------------------------------------------------------------
+      name:  <unnamed>
+       log:  C:\Users\mattw\Dropbox\research\placebo\output\didsuite_cdh_didint
+> _20261211\repos\didsuitestata\tests\audit_routing_results.log
+  log type:  text
+ opened on:  11 Dec 2026, 17:29:22
+
+. set obs 225
+Number of observations (_N) was 0, now 225.
+
+. gen int state=ceil(_n/25)
+
+. bysort state: gen int time=ceil(_n/5)
+
+. bysort state time: gen int person=_n
+
+. gen double g=cond(state<=3,3,cond(state<=6,4,0))
+
+. gen byte D=g>0 & time>=g
+
+. gen double x=sin(person*2+state*.3+time*.7)
+
+. gen double y=state*.3+time*.2+.4*x+2*D+sin(state*time)*.3+cos(person+state)*.
+> 2
+
+. gen long unit=state*10+person
+
+. foreach cov in none x {
+  2.     local xopt
+  3.     local nativeopt
+  4.     if "`cov'"=="x" {
+  5.         local xopt x
+  6.         local nativeopt covariates(x)
+  7.     }
+  8.     fastlpdid y, unit(unit) time(time) cluster(state) gvar(g) window(0 1) 
+> `nativeopt'
+  9.     scalar refb=e(estimate)
+ 10.     scalar refs=e(native_se)
+ 11.     scalar refdf=e(native_df)
+ 12.     scalar refp=e(native_p)
+ 13.     if "`cov'"=="none" assert refdf==8
+ 14.     else assert missing(refdf)
+ 15.     didsuite y `xopt', time(time) cluster(state) gvar(g) ivar(unit) datamo
+> de(panel) ///
+>         estimators(lpdid) lpdidwindow(0 1) inference(native)
+ 16.     matrix R=e(results)
+ 17.     assert abs(R[1,1]-refb)<1e-10
+ 18.     assert abs(R[1,2]-refs)<1e-10
+ 19.     assert R[1,4]==refdf
+ 20.     assert abs(R[1,5]-refp)<1e-12
+ 21. }
+(results __000001 are active now)
+------------------------------------------------------------------------------
+             | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+      pooled |   2.062917     .15655    13.18   0.000     1.701912    2.423922
+------------------------------------------------------------------------------
+(1 missing value generated)
+(1 missing value generated)
+(1 missing value generated)
+
+DiD Suite: estimates and clustered uncertainty
+                   Model        ATT  Native SE      JK SE       Status
+                   lpdid     2.0629     0.1566          .         PASS
+(results __000001 are active now)
+------------------------------------------------------------------------------
+             | Coefficient  Std. err.      z    P>|z|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+      pooled |   2.011442   .1511772    13.31   0.000      1.71514    2.307744
+------------------------------------------------------------------------------
+(1 missing value generated)
+(1 missing value generated)
+(1 missing value generated)
+
+DiD Suite: estimates and clustered uncertainty
+                   Model        ATT  Native SE      JK SE       Status
+                   lpdid     2.0114     0.1512          .         PASS
+
+. fasttwfe y x, time(time) cluster(state) gvar(g) inference(native)
+fasttwfe: development reference implementation
+estimate =   2.01511980
+
+. scalar refb=e(estimate)
+
+. scalar refs=e(native_se)
+
+. scalar refdf=e(native_df)
+
+. scalar refp=e(native_p)
+
+. didsuite y x, time(time) cluster(state) gvar(g) estimators(twfe) inference(na
+> tive)
+(1 missing value generated)
+(1 missing value generated)
+(1 missing value generated)
+
+DiD Suite: estimates and clustered uncertainty
+                   Model        ATT  Native SE      JK SE       Status
+                    twfe     2.0151     0.0955          .         PASS
+
+. matrix R=e(results)
+
+. assert abs(R[1,1]-refb)<1e-10
+
+. assert abs(R[1,2]-refs)<1e-10
+
+. assert R[1,4]==refdf
+
+. assert abs(R[1,5]-refp)<1e-12
+
+. preserve
+
+. drop if inlist(state,5,6)
+(50 observations deleted)
+
+. fastlpdid y, unit(unit) time(time) cluster(state) gvar(g) window(0 1) inferen
+> ce(point)
+(results __000001 are active now)
+------------------------------------------------------------------------------
+             | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+      pooled |   2.078433   .1759504    11.81   0.000     1.647898    2.508968
+------------------------------------------------------------------------------
+
+. assert e(estimate)<.
+
+. * The late cohort has only state 4. Its deletion leaves the early-cohort ATT
+. * estimable, so retain that deletion and recompute the supported pooled effec
+> t.
+. fastlpdid y, unit(unit) time(time) cluster(state) gvar(g) window(0 1) inferen
+> ce(jackknife)
+(results __000001 are active now)
+------------------------------------------------------------------------------
+             | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+      pooled |   2.078433   .1759504    11.81   0.000     1.647898    2.508968
+------------------------------------------------------------------------------
+
+. matrix support_deletions=e(jk_deletions)
+
+. scalar reported_jk=e(jk_se)
+
+. assert rowsof(support_deletions)==7
+
+. assert e(jk_df)==6
+
+. levelsof state, local(surviving_states)
+1 2 3 4 7 8 9
+
+. tempfile support_sample
+
+. quietly save "`support_sample'"
+
+. local row=0
+
+. foreach state_id of local surviving_states {
+  2.     local ++row
+  3.     quietly use "`support_sample'", clear
+  4.     drop if state==`state_id'
+  5.     quietly fastlpdid y, unit(unit) time(time) cluster(state) gvar(g) wind
+> ow(0 1) inference(point)
+  6.     assert e(estimate)<.
+  7.     assert abs(e(estimate)-support_deletions[`row',1])<1e-10
+  8. }
+(25 observations deleted)
+(25 observations deleted)
+(25 observations deleted)
+(25 observations deleted)
+(25 observations deleted)
+(25 observations deleted)
+(25 observations deleted)
+
+. mata: st_numscalar("reference_jk",sqrt(6/7*sum((st_matrix("support_deletions"
+> ):-mean(st_matrix("support_deletions"))):^2)))
+
+. assert abs(reported_jk-reference_jk)<1e-10
+
+. restore
+
+. display "DIDSUITE_AUDIT_ROUTING_PASS"
+DIDSUITE_AUDIT_ROUTING_PASS
+
+. log close
+      name:  <unnamed>
+       log:  C:\Users\mattw\Dropbox\research\placebo\output\didsuite_cdh_didint
+> _20261211\repos\didsuitestata\tests\audit_routing_results.log
+  log type:  text
+ closed on:  11 Dec 2026, 17:29:25
+-------------------------------------------------------------------------------
+
+. 
+end of do-file
+
+. local rc=_rc
+
+. capture log close _all

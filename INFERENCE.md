@@ -18,30 +18,35 @@ point estimate is retained. Failed deletions are never dropped to reduce G.
 
 ## A runnable RI example
 
-The wrapper accepts supplied assignments rather than generating them itself.
-The native TWFE dependency can generate a count-preserving reference set on the
-same data. After the installation steps in the main README, run:
+The wrapper generates count-preserving alternatives with `seed()` and `reps()`.
+After the installation steps in the main README, run:
 
 ```stata
 clear
 set type double
 insheet using "examples/school_policy.csv", comma names clear
-fasttwfe test_score baseline_score, time(year) cluster(school) ///
-    gvar(first_treat) inference(ri_beta) rireps(99) seed(123)
-matrix A=e(assignments)
 didsuite test_score baseline_score, time(year) cluster(school) ///
     gvar(first_treat) estimators(twfe did2s bjs) datamode(rcs) ///
-    inference(full) assignments(A)
+    inference(full) seed(123) reps(99)
+matrix A=e(assignments1)
 ```
 
 Here 99 alternatives keep the teaching example small; the p-value resolution
 is 0.01. Choose an adequate reference count for the actual research design.
-Use the saved matrix to compare estimators on identical assignments.
+The three rows use the same saved matrix. To reuse it in another call with the
+same declared sample and cluster order, replace `seed(123) reps(99)` with
+`assignments(A)`. Supplied assignments are validated before inference.
 
 Rows of A are unique, nonobserved alternative assignments. Columns follow sorted
 cluster identifiers, matching `e(observed_assignment)` and `e(cluster_order)`.
 Each row must preserve the observed cohort counts. Stata matrix column names
 are not currently used to validate alignment, so preserve the numeric ordering.
+
+For named `specs()` comparisons, same-family models share draws when their
+declared rows and cluster/cohort structure agree. Different samples or families
+use separate deterministic streams. Keep model order fixed for reproducibility;
+inspect `e(ri_group#)` and `e(assignments#)`. Internal comparison support may
+differ even when the declared sample and random assignments match.
 
 Only a zero sharp null is supported by these RI routes. The finite-sample
 randomization justification requires the observed and reference assignments to

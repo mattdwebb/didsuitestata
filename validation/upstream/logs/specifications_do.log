@@ -1,0 +1,194 @@
+-------------------------------------------------------------------------------
+      name:  compatibility_evidence
+       log:  $SCRATCH/specifi
+> cations_do.log
+  log type:  text
+ opened on:  11 Dec 2026, 17:29:40
+
+. display "LICENSED_STATA_VERSION=" c(stata_version)
+LICENSED_STATA_VERSION=18.5
+
+. capture noisily do "C:/Users/mattw/AppData/Local/Temp/didsuite-compat-7_zwvru
+> g/specifications_do.do"
+
+. version 16
+
+. set more off
+
+. set type double
+
+. adopath ++ ".."
+  [1]              ".."
+  [2]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/fastcsdid/stata"
+  [3]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/fastlpdidstata"
+  [4]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/faststackedstata"
+  [5]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/suitedidintstata"
+  [6]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/suiteundidstata"
+  [7]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/fastflexstata"
+  [8]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/fastbjsstata"
+  [9]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/fastdid2sstata"
+  [10]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/fasttwfestata"
+  [11]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
+> _didint_20261211/repos/didsuitestata"
+  [12] (BASE)      "C:\Program Files\Stata18\ado\base/"
+  [13] (SITE)      "C:\Program Files\Stata18\ado\site/"
+  [14]             "."
+  [15] (PERSONAL)  "C:\Users\mattw\ado\personal/"
+  [16] (PLUS)      "C:\Users\mattw\ado\plus/"
+  [17] (OLDPLACE)  "c:\ado/"
+
+. import delimited using "fixtures/cdh/staggered.csv", clear varnames(1) asdoub
+> le
+(8 vars, 1,007 obs)
+
+. didsuite y, time(time) cluster(state) gvar(g) ///
+>     specs("plain: cdh, cdheffects(2) | adjusted: cdh, covariates(x1 x2) cdhef
+> fects(2)") ///
+>     inference(full) seed(119) reps(9)
+(2 missing values generated)
+
+DiD Suite: estimates and clustered uncertainty
+                   Model        ATT  Native SE      JK SE       Status
+                   plain    -1.0266     0.2463     0.2633         PASS
+                adjusted    -1.1928     0.2214     0.2679         PASS
+
+. matrix got=e(results)
+
+. matrix a=e(assignments1)
+
+. matrix b=e(assignments2)
+
+. assert mreldif(a,b)==0
+
+. assert e(ri_group1)==e(ri_group2)
+
+. assert rowsof(got)==2
+
+. assert !missing(got[1,1],got[1,6],got[1,10],got[2,11])
+
+. count if e(sample)
+  1,007
+
+. assert r(N)==_N
+
+. didsuite y, time(time) cluster(state) gvar(g) ///
+>     specs("plain: cdh, cdheffects(2) | adjusted: cdh, covariates(x1 x2) cdhef
+> fects(2)") ///
+>     inference(full) seed(119) reps(9)
+(2 missing values generated)
+
+DiD Suite: estimates and clustered uncertainty
+                   Model        ATT  Native SE      JK SE       Status
+                   plain    -1.0266     0.2463     0.2633         PASS
+                adjusted    -1.1928     0.2214     0.2679         PASS
+
+. assert mreldif(got,e(results))==0
+
+. assert mreldif(a,e(assignments1))==0
+
+. gen byte subset=state!=8
+
+. didsuite y, time(time) cluster(state) gvar(g) ///
+>     specs("whole: cdh, cdheffects(2) | restricted: cdh, sample(subset) cdheff
+> ects(2)") ///
+>     inference(full) seed(119) reps(9)
+(2 missing values generated)
+
+DiD Suite: estimates and clustered uncertainty
+                   Model        ATT  Native SE      JK SE       Status
+                   whole    -1.0266     0.2463     0.2633         PASS
+              restricted    -0.8771     0.2372     0.2715         PASS
+Sample differs for specification 2; see e(sample_overlap). RI draws use a separ
+> ate stream.
+Analysis samples: N, clusters, treated, controls, periods
+                   whole:     1007     8     4     4     7
+  Cohorts: 2003 2005; periods: 2000 2001 2002 2003 2004 2005 2006
+              restricted:      884     7     4     3     7
+  Cohorts: 2003 2005; periods: 2000 2001 2002 2003 2004 2005 2006
+
+. assert e(ri_group1)!=e(ri_group2)
+
+. matrix a=e(assignments1)
+
+. matrix b=e(assignments2)
+
+. assert colsof(a)==8 & colsof(b)==7
+
+. matrix overlap=e(sample_overlap)
+
+. assert overlap[1,1]>overlap[2,2] & overlap[1,2]==overlap[2,2]
+
+. * Missing adjustment data changes the declared analysis sample even if the
+. * cluster list is unchanged; do not share assignment streams in that case.
+. replace x2=. in 1
+(1 real change made, 1 to missing)
+
+. didsuite y, time(time) cluster(state) gvar(g) ///
+>     specs("plain: cdh, cdheffects(2) | adjusted: cdh, covariates(x1 x2) cdhef
+> fects(2)") ///
+>     inference(full) seed(119) reps(9)
+(2 missing values generated)
+
+DiD Suite: estimates and clustered uncertainty
+                   Model        ATT  Native SE      JK SE       Status
+                   plain    -1.0266     0.2463     0.2633         PASS
+                adjusted    -1.1928     0.2217     0.2681         PASS
+Sample differs for specification 2; see e(sample_overlap). RI draws use a separ
+> ate stream.
+Analysis samples: N, clusters, treated, controls, periods
+                   plain:     1007     8     4     4     7
+  Cohorts: 2003 2005; periods: 2000 2001 2002 2003 2004 2005 2006
+                adjusted:     1006     8     4     4     7
+  Cohorts: 2003 2005; periods: 2000 2001 2002 2003 2004 2005 2006
+
+. matrix overlap=e(sample_overlap)
+
+. assert overlap[1,1]==overlap[2,2]+1
+
+. assert e(ri_group1)!=e(ri_group2)
+
+. matrix info=e(analysis_diagnostics)
+
+. assert info[1,2]==info[2,2]
+
+. capture didsuite y, time(time) cluster(state) gvar(g) specs("same: cdh | same
+> : cdh")
+
+. assert _rc==198
+
+. display "PASS specifications"
+PASS specifications
+
+. preserve
+
+. replace g=0
+(511 real changes made)
+
+. local before=c(rngstate)
+
+. capture _didsuite_assign, time(time) cluster(state) gvar(g) seed(22) reps(9)
+
+. assert _rc==498
+
+. assert c(rngstate)=="`before'"
+
+. restore
+
+. display "PASS failed assignment sampler preserves RNG"
+PASS failed assignment sampler preserves RNG
+
+. 
+end of do-file
+
+. local rc=_rc
+
+. capture log close _all

@@ -9,7 +9,11 @@
     "csdid_weighting.do",
     "unidentified_cells.do",
     "cdh.do",
-    "didint_common.do"
+    "didint_common.do",
+    "publication.do",
+    "specifications.do",
+    "diagnostics.do",
+    "event_study.do"
   ],
   "cwd": "tests"
 }
