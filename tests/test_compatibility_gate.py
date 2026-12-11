@@ -6,6 +6,17 @@ spec=importlib.util.spec_from_file_location('compat',ROOT/'tools/upstream_compat
 compat=importlib.util.module_from_spec(spec); spec.loader.exec_module(compat)
 
 class CompatibilityGate(unittest.TestCase):
+    def test_wrapped_and_case_variant_paths_are_sanitized(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory).resolve()
+            raw=root.as_posix()+"/tests/example.do"
+            cut=max(1,len(raw)//2)
+            transcript=raw[:cut]+"\n> "+raw[cut:]+"\n"+raw.upper()+"\nestimate = 1.2345\n"
+            clean=compat.sanitize_transcript(transcript,[(root,"$REPO")])
+            self.assertNotIn(str(root).lower(),clean.lower())
+            self.assertNotIn(root.as_posix().lower(),clean.lower())
+            self.assertEqual(clean.count("$REPO"),2)
+            self.assertIn("estimate = 1.2345",clean)
     def write(self,path,rows):
         with path.open('w',newline='') as f:
             w=csv.DictWriter(f,fieldnames=['family','design','adjusted','effects','deletion','metric','actual']);w.writeheader();w.writerows(rows)

@@ -1,15 +1,13 @@
--------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
       name:  compatibility_evidence
-       log:  $SCRATCH/oracle_
-> do.log
+       log:  $SCRATCH/oracle_do.log
   log type:  text
- opened on:  11 Dec 2026, 17:29:16
+ opened on:  11 Dec 2026, 17:34:31
 
 . display "LICENSED_STATA_VERSION=" c(stata_version)
 LICENSED_STATA_VERSION=18.5
 
-. capture noisily do "C:/Users/mattw/AppData/Local/Temp/didsuite-compat-7_zwvru
-> g/oracle_do.do"
+. capture noisily do "$SCRATCH/oracle_do.do"
 
 . version 16
 
@@ -22,72 +20,51 @@ LICENSED_STATA_VERSION=18.5
 . 
 . adopath ++ ".."
   [1]              ".."
-  [2]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fastcsdid/stata"
-  [3]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fastlpdidstata"
-  [4]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/faststackedstata"
-  [5]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/suitedidintstata"
-  [6]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/suiteundidstata"
-  [7]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fastflexstata"
-  [8]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fastbjsstata"
-  [9]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fastdid2sstata"
-  [10]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fasttwfestata"
-  [11]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/didsuitestata"
-  [12] (BASE)      "C:\Program Files\Stata18\ado\base/"
-  [13] (SITE)      "C:\Program Files\Stata18\ado\site/"
+  [2]              "$BACKENDS/fastcsdid/stata"
+  [3]              "$BACKENDS/fastlpdidstata"
+  [4]              "$BACKENDS/faststackedstata"
+  [5]              "$BACKENDS/suitedidintstata"
+  [6]              "$BACKENDS/suiteundidstata"
+  [7]              "$BACKENDS/fastflexstata"
+  [8]              "$BACKENDS/fastbjsstata"
+  [9]              "$BACKENDS/fastdid2sstata"
+  [10]             "$BACKENDS/fasttwfestata"
+  [11]             "$REPO"
+  [12] (BASE)      "$STATA_HOME\ado\base/"
+  [13] (SITE)      "$STATA_HOME\ado\site/"
   [14]             "."
-  [15] (PERSONAL)  "C:\Users\mattw\ado\personal/"
-  [16] (PLUS)      "C:\Users\mattw\ado\plus/"
-  [17] (OLDPLACE)  "c:\ado/"
+  [15] (PERSONAL)  "$USER_HOME\ado\personal/"
+  [16] (PLUS)      "$USER_HOME\ado\plus/"
+  [17] (OLDPLACE)  "$USER_ADO/"
 
 . 
 . adopath ++ "../../fasttwfestata"
   [1]              "../../fasttwfestata"
   [2]              ".."
-  [3]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fastcsdid/stata"
-  [4]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fastlpdidstata"
-  [5]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/faststackedstata"
-  [6]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/suitedidintstata"
-  [7]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/suiteundidstata"
-  [8]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fastflexstata"
-  [9]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fastbjsstata"
-  [10]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fastdid2sstata"
-  [11]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fasttwfestata"
-  [12]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/didsuitestata"
-  [13] (BASE)      "C:\Program Files\Stata18\ado\base/"
-  [14] (SITE)      "C:\Program Files\Stata18\ado\site/"
+  [3]              "$BACKENDS/fastcsdid/stata"
+  [4]              "$BACKENDS/fastlpdidstata"
+  [5]              "$BACKENDS/faststackedstata"
+  [6]              "$BACKENDS/suitedidintstata"
+  [7]              "$BACKENDS/suiteundidstata"
+  [8]              "$BACKENDS/fastflexstata"
+  [9]              "$BACKENDS/fastbjsstata"
+  [10]             "$BACKENDS/fastdid2sstata"
+  [11]             "$BACKENDS/fasttwfestata"
+  [12]             "$REPO"
+  [13] (BASE)      "$STATA_HOME\ado\base/"
+  [14] (SITE)      "$STATA_HOME\ado\site/"
   [15]             "."
-  [16] (PERSONAL)  "C:\Users\mattw\ado\personal/"
-  [17] (PLUS)      "C:\Users\mattw\ado\plus/"
-  [18] (OLDPLACE)  "c:\ado/"
+  [16] (PERSONAL)  "$USER_HOME\ado\personal/"
+  [17] (PLUS)      "$USER_HOME\ado\plus/"
+  [18] (OLDPLACE)  "$USER_ADO/"
 
 . 
 . log using "oracle_results.log", text replace
--------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
       name:  <unnamed>
-       log:  C:\Users\mattw\Dropbox\research\placebo\output\didsuite_cdh_didint
-> _20261211\repos\didsuitestata\tests\oracle_results.log
+       log:  $REPO\tests\oracle_results.log
   log type:  text
- opened on:  11 Dec 2026, 17:29:16
+ opened on:  11 Dec 2026, 17:34:31
 
 . 
 . set obs 225
@@ -112,15 +89,13 @@ Number of observations (_N) was 0, now 225.
 . generate double x=sin(person*2+state*.3+time*.7)
 
 . 
-. generate double y=state*.3+time*.2+.4*x+2*D+sin(state*time)*.3+cos(person+sta
-> te)*.2
+. generate double y=state*.3+time*.2+.4*x+2*D+sin(state*time)*.3+cos(person+state)*.2
 
 . 
 . matrix A=(4,4,4,0,0,0,3,3,3 \ 0,0,0,3,3,3,4,4,4 \ 3,3,4,4,4,0,0,0,3)
 
 . 
-. quietly didsuite y x, time(time) cluster(state) gvar(g) estimators(twfe) infe
-> rence(full) assignments(A)
+. quietly didsuite y x, time(time) cluster(state) gvar(g) estimators(twfe) inference(full) assignments(A)
 
 . 
 . matrix got=e(results)
@@ -159,8 +134,7 @@ Number of observations (_N) was 0, now 225.
  16.             quietly regress y dt x i.state i.time if state!=`c'
  17.             matrix deletions[`c',1]=_b[dt]
  18.         }
- 19.         mata: st_numscalar("jkse",sqrt(8/9*sum((st_matrix("deletions"):-me
-> an(st_matrix("deletions"))):^2)))
+ 19.         mata: st_numscalar("jkse",sqrt(8/9*sum((st_matrix("deletions"):-mean(st_matrix("deletions"))):^2)))
  20.         assert abs(got[1,6]-jkse)<1e-9
  21.         assert abs(got[1,7]-stats[1,1]/jkse)<1e-9
  22.         assert abs(got[1,9]-2*ttail(8,abs(stats[1,1]/jkse)))<1e-12
@@ -176,8 +150,7 @@ Number of observations (_N) was 0, now 225.
   3. 
 .     forvalues i=2/4 {
   4. 
-.         scalar hits=hits+(abs(stats[`i',`method'])>=abs(stats[1,`method'])-1e
-> -12)
+.         scalar hits=hits+(abs(stats[`i',`method'])>=abs(stats[1,`method'])-1e-12)
   5. 
 .     }
   6. 
@@ -186,8 +159,7 @@ Number of observations (_N) was 0, now 225.
 . }
 
 . 
-. display "PASS independent dummy-regression native and all three RI statistics
-> "
+. display "PASS independent dummy-regression native and all three RI statistics"
 PASS independent dummy-regression native and all three RI statistics
 
 . 
@@ -203,8 +175,7 @@ PASS independent dummy-regression native and all three RI statistics
 . scalar ws=_se[D]
 
 . 
-. quietly didsuite y x [aw=w], time(time) cluster(state) gvar(g) estimators(twf
-> e) inference(standard)
+. quietly didsuite y x [aw=w], time(time) cluster(state) gvar(g) estimators(twfe) inference(standard)
 
 . 
 . matrix got=e(results)
@@ -223,8 +194,7 @@ PASS weighted native oracle
 . generate str10 sid="state"+string(state)
 
 . 
-. quietly didsuite y x, time(time) cluster(sid) gvar(g) estimators(twfe) infere
-> nce(point)
+. quietly didsuite y x, time(time) cluster(sid) gvar(g) estimators(twfe) inference(point)
 
 . 
 . matrix got=e(results)
@@ -244,8 +214,7 @@ PASS string cluster labels
 (50 observations deleted)
 
 . 
-. quietly didsuite y x, time(time) cluster(state) gvar(g) estimators(twfe) infe
-> rence(standard)
+. quietly didsuite y x, time(time) cluster(state) gvar(g) estimators(twfe) inference(standard)
 
 . 
 . matrix got=e(results)
@@ -267,8 +236,7 @@ PASS string cluster labels
 (75 real changes made)
 
 . 
-. quietly didsuite y x, time(time) cluster(state) gvar(g) estimators(twfe) infe
-> rence(standard)
+. quietly didsuite y x, time(time) cluster(state) gvar(g) estimators(twfe) inference(standard)
 
 . 
 . matrix got=e(results)
@@ -284,8 +252,7 @@ PASS string cluster labels
 PASS singleton deletion does not erase point
 
 . 
-. quietly didsuite y x, time(time) cluster(state) gvar(g) estimators(all) infer
-> ence(point)
+. quietly didsuite y x, time(time) cluster(state) gvar(g) estimators(all) inference(point)
 
 . 
 . matrix got=e(results)
@@ -301,8 +268,7 @@ PASS all estimator rows retained
 . matrix Bad=(3,3,3,4,4,4,0,0,0)
 
 . 
-. capture didsuite y x, time(time) cluster(state) gvar(g) estimators(twfe) infe
-> rence(ri_beta) assignments(Bad)
+. capture didsuite y x, time(time) cluster(state) gvar(g) estimators(twfe) inference(ri_beta) assignments(Bad)
 
 . 
 . assert _rc!=0
@@ -314,8 +280,7 @@ PASS all estimator rows retained
 . matrix Bad[1,1]=5
 
 . 
-. capture didsuite y x, time(time) cluster(state) gvar(g) estimators(twfe) infe
-> rence(ri_beta) assignments(Bad)
+. capture didsuite y x, time(time) cluster(state) gvar(g) estimators(twfe) inference(ri_beta) assignments(Bad)
 
 . 
 . assert _rc!=0
@@ -333,11 +298,10 @@ DIDSUITE_STATA_ORACLE_PASS
 . 
 . log close
       name:  <unnamed>
-       log:  C:\Users\mattw\Dropbox\research\placebo\output\didsuite_cdh_didint
-> _20261211\repos\didsuitestata\tests\oracle_results.log
+       log:  $REPO\tests\oracle_results.log
   log type:  text
- closed on:  11 Dec 2026, 17:29:18
--------------------------------------------------------------------------------
+ closed on:  11 Dec 2026, 17:34:33
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 . 
 end of do-file

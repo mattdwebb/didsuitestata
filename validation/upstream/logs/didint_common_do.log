@@ -1,15 +1,13 @@
--------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
       name:  compatibility_evidence
-       log:  $SCRATCH/didint_
-> common_do.log
+       log:  $SCRATCH/didint_common_do.log
   log type:  text
- opened on:  11 Dec 2026, 17:29:36
+ opened on:  11 Dec 2026, 17:34:51
 
 . display "LICENSED_STATA_VERSION=" c(stata_version)
 LICENSED_STATA_VERSION=18.5
 
-. capture noisily do "C:/Users/mattw/AppData/Local/Temp/didsuite-compat-7_zwvru
-> g/didint_common_do.do"
+. capture noisily do "$SCRATCH/didint_common_do.do"
 
 . version 16
 
@@ -19,76 +17,53 @@ LICENSED_STATA_VERSION=18.5
 
 . adopath ++ ".."
   [1]              ".."
-  [2]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fastcsdid/stata"
-  [3]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fastlpdidstata"
-  [4]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/faststackedstata"
-  [5]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/suitedidintstata"
-  [6]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/suiteundidstata"
-  [7]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fastflexstata"
-  [8]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fastbjsstata"
-  [9]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fastdid2sstata"
-  [10]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fasttwfestata"
-  [11]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/didsuitestata"
-  [12] (BASE)      "C:\Program Files\Stata18\ado\base/"
-  [13] (SITE)      "C:\Program Files\Stata18\ado\site/"
+  [2]              "$BACKENDS/fastcsdid/stata"
+  [3]              "$BACKENDS/fastlpdidstata"
+  [4]              "$BACKENDS/faststackedstata"
+  [5]              "$BACKENDS/suitedidintstata"
+  [6]              "$BACKENDS/suiteundidstata"
+  [7]              "$BACKENDS/fastflexstata"
+  [8]              "$BACKENDS/fastbjsstata"
+  [9]              "$BACKENDS/fastdid2sstata"
+  [10]             "$BACKENDS/fasttwfestata"
+  [11]             "$REPO"
+  [12] (BASE)      "$STATA_HOME\ado\base/"
+  [13] (SITE)      "$STATA_HOME\ado\site/"
   [14]             "."
-  [15] (PERSONAL)  "C:\Users\mattw\ado\personal/"
-  [16] (PLUS)      "C:\Users\mattw\ado\plus/"
-  [17] (OLDPLACE)  "c:\ado/"
+  [15] (PERSONAL)  "$USER_HOME\ado\personal/"
+  [16] (PLUS)      "$USER_HOME\ado\plus/"
+  [17] (OLDPLACE)  "$USER_ADO/"
 
 . adopath ++ "../../suitedidintstata"
   [1]              "../../suitedidintstata"
   [2]              ".."
-  [3]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fastcsdid/stata"
-  [4]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fastlpdidstata"
-  [5]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/faststackedstata"
-  [6]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/suitedidintstata"
-  [7]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/suiteundidstata"
-  [8]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fastflexstata"
-  [9]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fastbjsstata"
-  [10]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fastdid2sstata"
-  [11]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fasttwfestata"
-  [12]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/didsuitestata"
-  [13] (BASE)      "C:\Program Files\Stata18\ado\base/"
-  [14] (SITE)      "C:\Program Files\Stata18\ado\site/"
+  [3]              "$BACKENDS/fastcsdid/stata"
+  [4]              "$BACKENDS/fastlpdidstata"
+  [5]              "$BACKENDS/faststackedstata"
+  [6]              "$BACKENDS/suitedidintstata"
+  [7]              "$BACKENDS/suiteundidstata"
+  [8]              "$BACKENDS/fastflexstata"
+  [9]              "$BACKENDS/fastbjsstata"
+  [10]             "$BACKENDS/fastdid2sstata"
+  [11]             "$BACKENDS/fasttwfestata"
+  [12]             "$REPO"
+  [13] (BASE)      "$STATA_HOME\ado\base/"
+  [14] (SITE)      "$STATA_HOME\ado\site/"
   [15]             "."
-  [16] (PERSONAL)  "C:\Users\mattw\ado\personal/"
-  [17] (PLUS)      "C:\Users\mattw\ado\plus/"
-  [18] (OLDPLACE)  "c:\ado/"
+  [16] (PERSONAL)  "$USER_HOME\ado\personal/"
+  [17] (PLUS)      "$USER_HOME\ado\plus/"
+  [18] (OLDPLACE)  "$USER_ADO/"
 
 . tempfile reference
 
-. import delimited using "fixtures/didint_common/internal_jackknife.csv", clear
->  varnames(1) asdouble
+. import delimited using "fixtures/didint_common/internal_jackknife.csv", clear varnames(1) asdouble
 (7 vars, 99 obs)
 
 . keep if ccc=="int"
 (27 observations deleted)
 
 . save `reference'
-file
-    $SCRATCH\ST_4d20_000001
-    > .tmp saved as .dta format
+file $SCRATCH\ST_2f50_000001.tmp saved as .dta format
 
 . foreach design in common common_sparse single_cohorts {
   2.  forvalues adjusted=0/1 {
@@ -101,17 +76,14 @@ file
   9.   scalar expected_jk=jackknife_se[1]
  10.   drop if deletion==0
  11.   mkmat estimate, matrix(expected_delete)
- 12.   import delimited using "fixtures/didint_common/`design'.csv", clear varn
-> ames(1) asdouble
+ 12.   import delimited using "fixtures/didint_common/`design'.csv", clear varnames(1) asdouble
  13.   local x
  14.   if `adjusted' local x x1 x2
- 15.   quietly _didsuite_jk y `x', time(time) cluster(state) gvar(g) estimator(
-> didint) datamode(rcs)
+ 15.   quietly _didsuite_jk y `x', time(time) cluster(state) gvar(g) estimator(didint) datamode(rcs)
  16.   assert abs(r(se)-expected_jk)<2e-11
  17.   matrix delta=r(deletions)-expected_delete
  18.   mata: assert(max(abs(st_matrix("delta")))<2e-11)
- 19.   quietly didsuite y `x', time(time) cluster(state) gvar(g) estimators(did
-> int) inference(jackknife)
+ 19.   quietly didsuite y `x', time(time) cluster(state) gvar(g) estimators(didint) inference(jackknife)
  20.   matrix result=e(results)
  21.   assert abs(result[1,1]-expected_b)<2e-11
  22.   assert abs(result[1,6]-expected_jk)<2e-11
@@ -137,8 +109,7 @@ file
 (1 observation deleted)
 (8 vars, 1,007 obs)
 
-. display "PASS suite common-adoption regression and parent staggered deletion 
-> rule"
+. display "PASS suite common-adoption regression and parent staggered deletion rule"
 PASS suite common-adoption regression and parent staggered deletion rule
 
 . 

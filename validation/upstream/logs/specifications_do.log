@@ -1,15 +1,13 @@
--------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
       name:  compatibility_evidence
-       log:  $SCRATCH/specifi
-> cations_do.log
+       log:  $SCRATCH/specifications_do.log
   log type:  text
- opened on:  11 Dec 2026, 17:29:40
+ opened on:  11 Dec 2026, 17:34:55
 
 . display "LICENSED_STATA_VERSION=" c(stata_version)
 LICENSED_STATA_VERSION=18.5
 
-. capture noisily do "C:/Users/mattw/AppData/Local/Temp/didsuite-compat-7_zwvru
-> g/specifications_do.do"
+. capture noisily do "$SCRATCH/specifications_do.do"
 
 . version 16
 
@@ -19,41 +17,27 @@ LICENSED_STATA_VERSION=18.5
 
 . adopath ++ ".."
   [1]              ".."
-  [2]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fastcsdid/stata"
-  [3]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fastlpdidstata"
-  [4]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/faststackedstata"
-  [5]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/suitedidintstata"
-  [6]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/suiteundidstata"
-  [7]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fastflexstata"
-  [8]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fastbjsstata"
-  [9]              "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fastdid2sstata"
-  [10]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/fasttwfestata"
-  [11]             "C:/Users/mattw/Dropbox/research/placebo/output/didsuite_cdh
-> _didint_20261211/repos/didsuitestata"
-  [12] (BASE)      "C:\Program Files\Stata18\ado\base/"
-  [13] (SITE)      "C:\Program Files\Stata18\ado\site/"
+  [2]              "$BACKENDS/fastcsdid/stata"
+  [3]              "$BACKENDS/fastlpdidstata"
+  [4]              "$BACKENDS/faststackedstata"
+  [5]              "$BACKENDS/suitedidintstata"
+  [6]              "$BACKENDS/suiteundidstata"
+  [7]              "$BACKENDS/fastflexstata"
+  [8]              "$BACKENDS/fastbjsstata"
+  [9]              "$BACKENDS/fastdid2sstata"
+  [10]             "$BACKENDS/fasttwfestata"
+  [11]             "$REPO"
+  [12] (BASE)      "$STATA_HOME\ado\base/"
+  [13] (SITE)      "$STATA_HOME\ado\site/"
   [14]             "."
-  [15] (PERSONAL)  "C:\Users\mattw\ado\personal/"
-  [16] (PLUS)      "C:\Users\mattw\ado\plus/"
-  [17] (OLDPLACE)  "c:\ado/"
+  [15] (PERSONAL)  "$USER_HOME\ado\personal/"
+  [16] (PLUS)      "$USER_HOME\ado\plus/"
+  [17] (OLDPLACE)  "$USER_ADO/"
 
-. import delimited using "fixtures/cdh/staggered.csv", clear varnames(1) asdoub
-> le
+. import delimited using "fixtures/cdh/staggered.csv", clear varnames(1) asdouble
 (8 vars, 1,007 obs)
 
-. didsuite y, time(time) cluster(state) gvar(g) ///
->     specs("plain: cdh, cdheffects(2) | adjusted: cdh, covariates(x1 x2) cdhef
-> fects(2)") ///
->     inference(full) seed(119) reps(9)
+. didsuite y, time(time) cluster(state) gvar(g) ///    specs("plain: cdh, cdheffects(2) | adjusted: cdh, covariates(x1 x2) cdheffects(2)") ///    inference(full) seed(119) reps(9)
 (2 missing values generated)
 
 DiD Suite: estimates and clustered uncertainty
@@ -80,10 +64,7 @@ DiD Suite: estimates and clustered uncertainty
 
 . assert r(N)==_N
 
-. didsuite y, time(time) cluster(state) gvar(g) ///
->     specs("plain: cdh, cdheffects(2) | adjusted: cdh, covariates(x1 x2) cdhef
-> fects(2)") ///
->     inference(full) seed(119) reps(9)
+. didsuite y, time(time) cluster(state) gvar(g) ///    specs("plain: cdh, cdheffects(2) | adjusted: cdh, covariates(x1 x2) cdheffects(2)") ///    inference(full) seed(119) reps(9)
 (2 missing values generated)
 
 DiD Suite: estimates and clustered uncertainty
@@ -97,18 +78,14 @@ DiD Suite: estimates and clustered uncertainty
 
 . gen byte subset=state!=8
 
-. didsuite y, time(time) cluster(state) gvar(g) ///
->     specs("whole: cdh, cdheffects(2) | restricted: cdh, sample(subset) cdheff
-> ects(2)") ///
->     inference(full) seed(119) reps(9)
+. didsuite y, time(time) cluster(state) gvar(g) ///    specs("whole: cdh, cdheffects(2) | restricted: cdh, sample(subset) cdheffects(2)") ///    inference(full) seed(119) reps(9)
 (2 missing values generated)
 
 DiD Suite: estimates and clustered uncertainty
                    Model        ATT  Native SE      JK SE       Status
                    whole    -1.0266     0.2463     0.2633         PASS
               restricted    -0.8771     0.2372     0.2715         PASS
-Sample differs for specification 2; see e(sample_overlap). RI draws use a separ
-> ate stream.
+Sample differs for specification 2; see e(sample_overlap). RI draws use a separate stream.
 Analysis samples: N, clusters, treated, controls, periods
                    whole:     1007     8     4     4     7
   Cohorts: 2003 2005; periods: 2000 2001 2002 2003 2004 2005 2006
@@ -132,18 +109,14 @@ Analysis samples: N, clusters, treated, controls, periods
 . replace x2=. in 1
 (1 real change made, 1 to missing)
 
-. didsuite y, time(time) cluster(state) gvar(g) ///
->     specs("plain: cdh, cdheffects(2) | adjusted: cdh, covariates(x1 x2) cdhef
-> fects(2)") ///
->     inference(full) seed(119) reps(9)
+. didsuite y, time(time) cluster(state) gvar(g) ///    specs("plain: cdh, cdheffects(2) | adjusted: cdh, covariates(x1 x2) cdheffects(2)") ///    inference(full) seed(119) reps(9)
 (2 missing values generated)
 
 DiD Suite: estimates and clustered uncertainty
                    Model        ATT  Native SE      JK SE       Status
                    plain    -1.0266     0.2463     0.2633         PASS
                 adjusted    -1.1928     0.2217     0.2681         PASS
-Sample differs for specification 2; see e(sample_overlap). RI draws use a separ
-> ate stream.
+Sample differs for specification 2; see e(sample_overlap). RI draws use a separate stream.
 Analysis samples: N, clusters, treated, controls, periods
                    plain:     1007     8     4     4     7
   Cohorts: 2003 2005; periods: 2000 2001 2002 2003 2004 2005 2006
@@ -160,8 +133,7 @@ Analysis samples: N, clusters, treated, controls, periods
 
 . assert info[1,2]==info[2,2]
 
-. capture didsuite y, time(time) cluster(state) gvar(g) specs("same: cdh | same
-> : cdh")
+. capture didsuite y, time(time) cluster(state) gvar(g) specs("same: cdh | same: cdh")
 
 . assert _rc==198
 

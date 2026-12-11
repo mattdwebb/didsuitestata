@@ -33,6 +33,16 @@ def now():
     return datetime.now(timezone.utc).isoformat()
 
 
+def sanitize_transcript(text, paths):
+    # Stata wraps long paths at the display width, including inside words.
+    # Join its continuation lines before replacing complete path prefixes.
+    text=re.sub(r"\n> ?", "", text)
+    for path,token in sorted(paths,key=lambda item:len(str(item[0])),reverse=True):
+        for spelling in {str(path),Path(path).as_posix()}:
+            text=re.sub(re.escape(spelling),lambda match:token,text,flags=re.I)
+    return text
+
+
 def source_hashes(root):
     files = set(root.glob("*.ado")) | set(root.glob("*.mata")) | set(root.glob("*.pkg"))
     files |= {root/"estimator-lock.json", root/"tools/upstream-pins.json", root/"tools/upstream_compatibility.py"}
@@ -162,6 +172,7 @@ def licensed_record(args):
             launch.write_text(f'''version 16
 clear all
 set more off
+set linesize 255
 capture set processors 1
 {setup}
 cd "{(root/"tests").as_posix()}"
@@ -179,8 +190,12 @@ exit, clear
             run_stata(args.stata,launch,scratch,env)
             rc=status.read_text().strip() if status.exists() else "NO_COMPLETION_RECORD"
             text=log.read_text(errors="replace") if log.exists() else "No transcript was produced."
-            for path,token in [(root,"$REPO"),(args.backends.resolve(),"$BACKENDS"),(scratch,"$SCRATCH"),(evidence,"$EVIDENCE")]:
-                text=text.replace(str(path),token).replace(path.as_posix(),token)
+            paths=[(root,"$REPO"),(args.backends.resolve(),"$BACKENDS"),
+                   (scratch,"$SCRATCH"),(evidence,"$EVIDENCE"),
+                   (args.stata.resolve().parent,"$STATA_HOME"),(Path.home(),"$USER_HOME")]
+            if os.name=="nt":
+                paths.append((Path(os.environ.get("SYSTEMDRIVE","C:")+"/ado"),"$USER_ADO"))
+            text=sanitize_transcript(text,paths)
             output=evidence/"logs"/(label+".log"); output.parent.mkdir(exist_ok=True)
             output.write_text(text,encoding="utf-8",newline="\n")
             records.append({"test":case,"stata_rc":rc,"log":output.relative_to(evidence).as_posix(),"log_sha256":sha(output)})
