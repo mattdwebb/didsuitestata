@@ -32,4 +32,17 @@ foreach design in ordinary singleton {
         }
     }
 }
+// The prepared RI helper must actually succeed rather than silently falling back.
+matrix A=(0,4,4,6,6,0,0,0 \ 0,0,4,4,6,6,0,0 \ 0,0,0,4,4,6,6,0)
+foreach estimator in undid didint {
+    use `fixture', clear
+    quietly _didsuite_ri_silo y x1 x2, time(time) cluster(state) gvar(g) estimator(`estimator') datamode(rcs) assignments(A)
+    matrix V=r(statistics)
+    assert rowsof(V)==3 & colsof(V)==1
+    forvalues draw=1/3 {
+        mata: st_store(.,"g",st_matrix("A")[`draw',st_data(.,"state")]')
+        quietly _didsuite_eval y x1 x2, time(time) cluster(state) gvar(g) estimator(`estimator') datamode(rcs)
+        assert reldif(r(estimate),V[`draw',1])<1e-10
+    }
+}
 display "PREPARED_BACKEND_BATCHES_PASS"

@@ -2,7 +2,7 @@
       name:  compatibility_evidence
        log:  $SCRATCH/backend_prepared_do.log
   log type:  text
- opened on:  12 Dec 2026, 01:47:47
+ opened on:  12 Dec 2026, 01:57:41
 
 . display "LICENSED_STATA_VERSION=" c(stata_version)
 LICENSED_STATA_VERSION=18.5
@@ -37,7 +37,7 @@ Number of observations (_N) was 0, now 640.
 . tempfile fixture
 
 . save `fixture'
-file $SCRATCH\ST_5654_000001.tmp saved as .dta format
+file $SCRATCH\ST_47bc_000001.tmp saved as .dta format
 
 . foreach design in ordinary singleton {
   2.     foreach estimator in csdid undid didint lpdid stacked {
@@ -64,6 +64,21 @@ file $SCRATCH\ST_5654_000001.tmp saved as .dta format
 (160 real changes made)
 (160 real changes made)
 (160 real changes made)
+
+. // The prepared RI helper must actually succeed rather than silently falling back.
+. matrix A=(0,4,4,6,6,0,0,0 \ 0,0,4,4,6,6,0,0 \ 0,0,0,4,4,6,6,0)
+
+. foreach estimator in undid didint {
+  2.     use `fixture', clear
+  3.     quietly _didsuite_ri_silo y x1 x2, time(time) cluster(state) gvar(g) estimator(`estimator') datamode(rcs) assignments(A)
+  4.     matrix V=r(statistics)
+  5.     assert rowsof(V)==3 & colsof(V)==1
+  6.     forvalues draw=1/3 {
+  7.         mata: st_store(.,"g",st_matrix("A")[`draw',st_data(.,"state")]')
+  8.         quietly _didsuite_eval y x1 x2, time(time) cluster(state) gvar(g) estimator(`estimator') datamode(rcs)
+  9.         assert reldif(r(estimate),V[`draw',1])<1e-10
+ 10.     }
+ 11. }
 
 . display "PREPARED_BACKEND_BATCHES_PASS"
 PREPARED_BACKEND_BATCHES_PASS

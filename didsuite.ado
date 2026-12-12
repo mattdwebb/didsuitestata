@@ -4,7 +4,7 @@ program define didsuite, eclass
     syntax varlist(min=1 numeric) [if] [in] [aw], TIME(varname numeric) CLuster(varname) ///
         [GVAR(varname numeric) TREATment(varname numeric) SPECS(string asis) ///
         INference(string) ASSignments(name) SEED(integer 0) REPS(integer 999) ///
-        SAVing(string) CSV(string) FULL DIAGnostics Level(cilevel) RICHECKpoint(string) *]
+        SAVing(string) CSV(string) FULL DIAGnostics Level(cilevel) RICHECKpoint(string) RIPROGress *]
     if "`inference'"=="" local inference standard
     local hasri=("`inference'"=="full" | strpos("`inference'","ri")>0)
     if `reps'<1 | `seed'<0 exit 198
@@ -101,8 +101,10 @@ program define didsuite, eclass
             capture mkdir "`richeckpoint'"
             local checkpointopt richeckpoint("`richeckpoint'/`name'")
         }
-        quietly _didsuite_single `y' `cov' if `mask`k'' `wopt', `timing' `select' ///
-            inference(`inference') `riopt' `checkpointopt' `options' `specopts' saving("`one'")
+        local runquiet quietly
+        if "`riprogress'"!="" local runquiet noisily
+        `runquiet' _didsuite_single `y' `cov' if `mask`k'' `wopt', `timing' `select' ///
+            inference(`inference') `riopt' `checkpointopt' `riprogress' `options' `specopts' saving("`one'")
         tempname res`k' del`k' observed`k' diag`k'
         matrix `res`k''=e(results)
         matrix `observed`k''=e(observed_assignment)

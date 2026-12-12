@@ -141,7 +141,7 @@ program define _didsuite_single, eclass
     matrix colnames `results'=estimate native_se native_stat native_df native_p jackknife_se jackknife_t jackknife_df jackknife_p ri_beta_p ri_t_native_p N N_clust
     matrix rownames `results'=`estimators'
     tempfile table
-    postfile `posts' str12 estimator str8 language str24 status str120 failure_reason ///
+    quietly postfile `posts' str12 estimator str8 language str24 status str120 failure_reason ///
         str100 target_label double estimate double native_se double native_p ///
         double jackknife_se double jackknife_p double ri_beta_p ///
         double ri_t_native_p double nobs double nclusters ///
@@ -239,7 +239,7 @@ program define _didsuite_single, eclass
                     `show' _didsuite_ri_jobs `varlist' `wopt', cluster(`cc') gvar(`gg') assignments(`assignments') observed(`observed') point(`ripoint') options(`opts') `rimodes' checkpoint("`richeckpoint'/`id'") workers(`riworkers') `resumeopt' `progressopt'
                 }
                 else {
-                    if "`riprogress'"!="" noisily display as text "RI: estimating `id' with `=rowsof(`assignments')' fixed reference assignments"
+                    noisily if "`riprogress'"!="" display as text "RI: estimating `id' with `=rowsof(`assignments')' fixed reference assignments"
                     quietly _didsuite_ri `varlist' `wopt', cluster(`cc') gvar(`gg') assignments(`assignments') observed(`observed') point(`ripoint') options(`opts') `rimodes'
                 }
                 local ribrc=r(beta_rc)
@@ -311,11 +311,11 @@ program define _didsuite_single, eclass
             (`results'[`index',6]) (`results'[`index',9]) (`results'[`index',10]) ///
             (`results'[`index',11]) (_N) (`G') (`B') (`used') (`eligible') (`mincontrols') (`maxcontrols') (`point_code') (`native_code') (`jackknife_code') (`ri_beta_code') (`ri_t_native_code')
     }
-    postclose `posts'
+    quietly postclose `posts'
     quietly use "`table'", clear
     foreach method in point native jackknife ri_beta ri_t_native {
-        generate byte `method'_status_code=`method'_code
-        generate str24 `method'_status=""
+        quietly generate byte `method'_status_code=`method'_code
+        quietly generate str24 `method'_status=""
         local label0 PASS
         local label1 NOT_REQUESTED
         local label2 NATIVE_UNAVAILABLE
@@ -326,30 +326,30 @@ program define _didsuite_single, eclass
             quietly replace `method'_status="`label`code''" if `method'_code==`code'
         }
     }
-    generate str12 target_mode="`targetmode'"
-    generate str32 estimator_variant=upper(estimator)
+    quietly generate str12 target_mode="`targetmode'"
+    quietly generate str32 estimator_variant=upper(estimator)
     local csvariant=cond("`csdidmethod'"=="","dripw","`csdidmethod'")
     if inlist("`csvariant'","reg","ra") local csvariant RA
     quietly replace estimator_variant="CSDID-"+upper("`csvariant'") if estimator=="csdid"
-    generate byte target_compatible=0
-    generate str12 sample_mode="`samplemode'"
-    generate str8 data_mode="`datamode'"
-    generate str12 csdid_backend=cond(estimator=="csdid","suite","")
+    quietly generate byte target_compatible=0
+    quietly generate str12 sample_mode="`samplemode'"
+    quietly generate str8 data_mode="`datamode'"
+    quietly generate str12 csdid_backend=cond(estimator=="csdid","suite","")
     if "`csdidbackend'"=="original" quietly replace csdid_backend="original" if estimator=="csdid"
-    generate str64 assignment_hash=""
-    generate str40 hash_status="UNSUPPORTED_SHA256"
-    generate str80 event_window="`window'"
+    quietly generate str64 assignment_hash=""
+    quietly generate str40 hash_status="UNSUPPORTED_SHA256"
+    quietly generate str80 event_window="`window'"
     if "`stackedwindow'"!="" quietly replace event_window="`stackedwindow'" if estimator=="stacked"
     if "`lpdidwindow'"!="" quietly replace event_window="`lpdidwindow'" if estimator=="lpdid"
-    generate str32 inference_cluster="`cluster'"
-    generate str32 assignment_unit="`cluster'"
-    generate str24 estimator_version="0.2.0"
-    generate double native_stat=el(`results',_n,3)
-    generate double native_df=el(`results',_n,4)
-    generate double jackknife_t=el(`results',_n,7)
-    generate double jackknife_df=el(`results',_n,8)
-    generate str80 cohorts_used="`cohorts'"
-    generate str64 control_group="native"
+    quietly generate str32 inference_cluster="`cluster'"
+    quietly generate str32 assignment_unit="`cluster'"
+    quietly generate str24 estimator_version="0.2.0"
+    quietly generate double native_stat=el(`results',_n,3)
+    quietly generate double native_df=el(`results',_n,4)
+    quietly generate double jackknife_t=el(`results',_n,7)
+    quietly generate double jackknife_df=el(`results',_n,8)
+    quietly generate str80 cohorts_used="`cohorts'"
+    quietly generate str64 control_group="native"
     quietly replace control_group="all observations; TWFE coefficient" if estimator=="twfe"
     quietly replace control_group="untreated observations: never and not-yet" if inlist(estimator,"did2s","bjs","flex")
     quietly replace control_group="never" if estimator=="csdid"
@@ -360,22 +360,22 @@ program define _didsuite_single, eclass
     quietly replace control_group="native clean through pooled horizon" if estimator=="lpdid"
     quietly replace control_group="not_yet" if estimator=="cdh"
     if "`cdhcontrol'"!="" quietly replace control_group="`cdhcontrol'" if estimator=="cdh"
-    generate str80 covariate_mode="native supplied covariates; no freezing"
-    generate str80 weighting_scheme="native; positive analytic weights"
+    quietly generate str80 covariate_mode="native supplied covariates; no freezing"
+    quietly generate str80 weighting_scheme="native; positive analytic weights"
     quietly replace weighting_scheme="treated group-period mass across supported horizons" if estimator=="cdh"
     quietly replace covariate_mode="untreated first differences with period effects" if estimator=="cdh"
     quietly replace weighting_scheme="post-year treated state counts" if estimator=="undid"
     if "`undidweights'"=="comparison" quietly replace weighting_scheme="two-period weights within cohort, post counts across cells" if estimator=="undid"
     quietly replace weighting_scheme="full-window cohort mass" if estimator=="csdid"
     if "`csdidweights'"=="comparison" quietly replace weighting_scheme="comparison-period cohort mass" if estimator=="csdid"
-    generate str64 native_method="estimator-specific; see adapter"
+    quietly generate str64 native_method="estimator-specific; see adapter"
     quietly replace native_method="CDH dynamic group-level analytic normal" if estimator=="cdh"
     foreach part in setup point native jk ri total {
-        generate double runtime_`part'=.
+        quietly generate double runtime_`part'=.
     }
-    generate str40 runtime_status="NOT_INSTRUMENTED"
-    generate double assignment_space=.
-    generate double n_treated_clusters=.
+    quietly generate str40 runtime_status="NOT_INSTRUMENTED"
+    quietly generate double assignment_space=.
+    quietly generate double n_treated_clusters=.
     if "`saving'"!="" quietly save "`saving'", replace
     if "`csv'"!="" {
         format estimate native_se native_p jackknife_se jackknife_p ri_beta_p ri_t_native_p native_stat native_df jackknife_t jackknife_df %24.17g

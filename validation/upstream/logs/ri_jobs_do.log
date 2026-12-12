@@ -2,7 +2,7 @@
       name:  compatibility_evidence
        log:  $SCRATCH/ri_jobs_do.log
   log type:  text
- opened on:  12 Dec 2026, 01:47:51
+ opened on:  12 Dec 2026, 01:57:45
 
 . display "LICENSED_STATA_VERSION=" c(stata_version)
 LICENSED_STATA_VERSION=18.5
@@ -39,6 +39,16 @@ Number of observations (_N) was 0, now 640.
 
 . tempfile checkpoint
 
+. tempfile quietlog progresslog
+
+. log using "`quietlog'", text replace name(quiet_capture)
+(file $SCRATCH\ST_1a10_000002.tmp not found)
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+      name:  quiet_capture
+       log:  $SCRATCH\ST_1a10_000002.tmp
+  log type:  text
+ opened on:  12 Dec 2026, 01:57:45
+
 . didsuite y x, time(time) cluster(state) gvar(g) estimators(twfe) inference(full) assignments(A)
 (1 missing value generated)
 
@@ -48,7 +58,39 @@ DiD Suite: estimates and clustered uncertainty
 
 . matrix SERIAL=e(results)
 
+. log close quiet_capture
+      name:  quiet_capture
+       log:  $SCRATCH\ST_1a10_000002.tmp
+  log type:  text
+ closed on:  12 Dec 2026, 01:57:45
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+. log using "`progresslog'", text replace name(progress_capture)
+(file $SCRATCH\ST_1a10_000003.tmp not found)
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+      name:  progress_capture
+       log:  $SCRATCH\ST_1a10_000003.tmp
+  log type:  text
+ opened on:  12 Dec 2026, 01:57:45
+
 . didsuite y x, time(time) cluster(state) gvar(g) estimators(twfe) inference(full) assignments(A) riworkers(2) richeckpoint("`checkpoint'") riprogress
+(file $SCRATCH\ST_1a10_000008.tmp/worker1.do not found)
+(file $SCRATCH\ST_1a10_000008.tmp/worker2.do not found)
+RI chunks completed: 0/1 (2 workers)
+RI chunks completed: 1/1 (2 workers)
+
+DiD Suite: native estimates and clustered inference
+------------------------------------------------------------------------------
+   Estimator  Estimate Native SE     JK SE  Native p      JK p    Status
+------------------------------------------------------------------------------
+        twfe   -0.0630    0.1313    0.1502      .646      .687      PASS
+------------------------------------------------------------------------------
+
+Randomization p-values (3 alternative assignments)
+   Estimator  Coefficient     Native t 
+        twfe       0.5000       0.5000
+JK: delete-cluster jackknife. A dot means unavailable or not requested.
+Targets can differ across estimators; inspect the exported target labels.
 (1 missing value generated)
 
 DiD Suite: estimates and clustered uncertainty
@@ -56,6 +98,28 @@ DiD Suite: estimates and clustered uncertainty
                     twfe    -0.0630     0.1313     0.1502         PASS
 
 . matrix JOB=e(results)
+
+. log close progress_capture
+      name:  progress_capture
+       log:  $SCRATCH\ST_1a10_000003.tmp
+  log type:  text
+ closed on:  12 Dec 2026, 01:57:47
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+. tempname reader
+
+. foreach which in quiet progress {
+  2.     local messages=0
+  3.     file open `reader' using "``which'log'", read text
+  4.     file read `reader' line
+  5.     while r(eof)==0 {
+  6.         if strpos(`"`line'"',"RI chunks completed:")==1 local ++messages
+  7.         file read `reader' line
+  8.     }
+  9.     file close `reader'
+ 10.     if "`which'"=="quiet" assert `messages'==0
+ 11.     else assert `messages'>=2
+ 12. }
 
 . mata: assert(mreldif(st_matrix("SERIAL"),st_matrix("JOB"))<1e-12)
 

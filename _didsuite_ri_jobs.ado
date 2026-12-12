@@ -55,7 +55,7 @@ program define _didsuite_ri_jobs, rclass
         while _rc {
             if "`progress'"!="" {
                 mata: st_local("completed",strofreal(_dsj_completed(st_local("checkpoint"),`chunks')))
-                if `completed'!=`printed' noisily display as text "RI chunks completed: `completed'/`chunks' (`workers' workers)"
+                noisily if `completed'!=`printed' display as text "RI chunks completed: `completed'/`chunks' (`workers' workers)"
                 local printed=`completed'
             }
             sleep 250
@@ -78,6 +78,7 @@ program define _didsuite_ri_jobs, rclass
     }
     tempname vals codes obs ps
     mata: _dsj_collect(st_local("checkpoint"),"`vals'","`codes'","`obs'","`ps'")
+    noisily if "`progress'"!="" display as text "RI chunks completed: `chunks'/`chunks' (`workers' workers)"
     return scalar beta_rc=`jobbrc'
     return scalar native_rc=`jobnrc'
     return scalar beta_p=`ps'[1,1]
