@@ -19,31 +19,30 @@
     },
     {
       "repository": "mattdwebb/suiteundidstata",
-      "commit": "64bf73d0a06b6b12602a23d363dfa7e0c641fef4"
+      "commit": "7dff23806b4b5b376eb9a6f733daf61af0ff7ed2"
     },
     {
       "repository": "mattdwebb/suitedidintstata",
-      "commit": "d41f9adf5d0f9b64338933a6fb7ef21abf346ceb"
+      "commit": "0b8ebb6d4693c80bbbe2f205ca4413de35dcc9e6"
     },
     {
       "repository": "mattdwebb/faststackedstata",
-      "commit": "8fbba58f4aefe450aced38cac87c6a3db769084e"
+      "commit": "6bc02a1c9011685ced26cc3d70825faf308dba44"
     },
     {
       "repository": "mattdwebb/fastlpdidstata",
-      "commit": "889844c4597d87bdab52342c8915233dbbc20a6c"
+      "commit": "b753878559a9eb0a64892781417fc26773dc8a4c"
     },
     {
       "repository": "mattdwebb/fastcsdid",
-      "commit": "bf4a7ada2e3e0dabaa693a050ab3f6df32416904",
+      "commit": "78312e22c7e13a99d7cee7d7d0f4f0668667d88b",
       "subdirectory": "stata",
       "sibling_directory": "fastcsdid/stata",
-      "version": "1.0.1",
-      "tag": "v1.0.1",
-      "tag_status": "published; annotated v1.0.1 resolves to the pinned commit; immutable"
+      "version": "Unreleased after 1.0.1",
+      "tag_status": "Unreleased after immutable v1.0.1; pinned source commit is not a release tag"
     }
   ],
-  "status": "Pinned public repository commits; canonical Fast CSDID v1.0.1; CDH built into the suite",
+  "status": "Pinned public source commits; prepared inference improvements are Unreleased; CDH built into the suite",
   "built_in_estimators": [
     "cdh"
   ]

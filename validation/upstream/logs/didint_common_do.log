@@ -2,7 +2,7 @@
       name:  compatibility_evidence
        log:  $SCRATCH/didint_common_do.log
   log type:  text
- opened on:  11 Dec 2026, 19:47:23
+ opened on:  12 Dec 2026, 01:47:32
 
 . display "LICENSED_STATA_VERSION=" c(stata_version)
 LICENSED_STATA_VERSION=18.5
@@ -63,7 +63,7 @@ LICENSED_STATA_VERSION=18.5
 (27 observations deleted)
 
 . save `reference'
-file $SCRATCH\ST_1cb0_000001.tmp saved as .dta format
+file $SCRATCH\ST_9b00_000001.tmp saved as .dta format
 
 . foreach design in common common_sparse single_cohorts {
   2.  forvalues adjusted=0/1 {

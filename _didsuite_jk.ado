@@ -3,7 +3,7 @@ program define _didsuite_jk, rclass
     version 16
     syntax varlist(min=1 numeric) [aw], TIME(varname numeric) CLuster(varname numeric) ///
         GVAR(varname numeric) ESTimator(string) [IVAR(varname) DATAMode(string) ///
-        WINDOW(numlist integer min=2 max=2) METHOD(string) CONTROLGroup(string) AGGWeights(string) COHORTFirst ORIGINALCS CDHEffects(integer 0) CDHCACHE(name)]
+        WINDOW(numlist integer min=2 max=2) METHOD(string) CONTROLGroup(string) AGGWeights(string) COHORTFirst ORIGINALCS CDHEffects(integer 0) CDHCACHE(name) LPCACHE(name) STACKCACHE(name)]
     local wopt
     if "`weight'"!="" local wopt "[aw`exp']"
     local opts time(`time') cluster(`cluster') gvar(`gvar') estimator(`estimator') datamode(`datamode')
@@ -12,6 +12,8 @@ program define _didsuite_jk, rclass
     if "`method'"!="" local opts `opts' method(`method')
     if "`controlgroup'"!="" local opts `opts' controlgroup(`controlgroup')
     if "`aggweights'"!="" local opts `opts' aggweights(`aggweights')
+    if "`lpcache'"!="" local opts `opts' lpcache(`lpcache')
+    if "`stackcache'"!="" local opts `opts' stackcache(`stackcache')
     if "`cdhcache'"!="" local opts `opts' cdhcache(`cdhcache')
     local opts `opts' `cohortfirst' `originalcs'
     if "`estimator'"=="cdh" local opts `opts' cdheffects(`cdheffects')
@@ -35,6 +37,7 @@ program define _didsuite_jk, rclass
     // Successful exact backend batches retain every deletion. On any failure
     // or incomplete vector, use the transparent loop for its full diagnostics.
     local batch=0
+    local batchterms=0
     if inlist("`estimator'","twfe","did2s","bjs","flex") {
         local unitopt
         if "`ivar'"!="" local unitopt ivar(`ivar')
@@ -49,6 +52,55 @@ program define _didsuite_jk, rclass
             }
         }
     }
+    if inlist("`estimator'","undid","didint") {
+        local unitopt
+        if "`ivar'"!="" local unitopt ivar(`ivar')
+        if "`estimator'"=="didint" local unitopt `unitopt' adoption(`adoption')
+        capture quietly suite_`estimator' `varlist', time(`time') cluster(`cluster') gvar(`gvar') datamode(`datamode') inference(jackknife) `unitopt' `cohortfirst'
+        if !_rc {
+            tempname candidate support
+            matrix `candidate'=e(delete_estimates)
+            matrix `support'=e(deletion_support)
+            mata: st_local("batch",strofreal(rows(st_matrix("`candidate'"))==`G' & !hasmissing(st_matrix("`candidate'")) & rows(st_matrix("`support'"))==`G' & cols(st_matrix("`support'"))==5))
+            if `batch' {
+                matrix `dels'=`candidate'
+                local batchterms=1
+            }
+        }
+    }
+    if "`estimator'"=="csdid" & "`originalcs'"=="" & "`aggweights'"!="comparison" & "`datamode'"=="rcs" {
+        tempname supportlong support cells csM csD csS
+        local csmethod `method'
+        if "`csmethod'"=="" | "`csmethod'"=="dripw" local csmethod dr
+        if "`csmethod'"=="ra" local csmethod reg
+        if "`csmethod'"=="stdipw" local csmethod ipw
+        local cscontrol `controlgroup'
+        if "`cscontrol'"=="" local cscontrol never
+        tempvar csw
+        quietly generate double `csw'=1
+        if "`weight'"!="" quietly replace `csw' `exp'
+        gettoken csy csx : varlist
+        capture findfile fastcsdid.ado
+        if !_rc {
+            local csfile "`r(fn)'"
+            mata: st_local("cshelper",strofreal(findexternal("fcs_delete_support()")!=NULL))
+            if !`cshelper' {
+                capture program drop fastcsdid
+                capture mata: mata drop fcs_*()
+                quietly run "`csfile'"
+            }
+            capture mata: `csM'=`csD'=`csS'=J(0,0,.); fcs_delete_support(st_data(.,"`csy' `time' `gvar' `cluster' `csw' `csx'"),"`csmethod'","`cscontrol'",0,.,`csM',"changing",`csD',`csS')
+            if !_rc {
+                mata: st_matrix("`support'",`csD'); st_matrix("`supportlong'",`csS')
+                mata: st_local("batch",strofreal(rows(`csD')==`G' & cols(`csD')==5 & all(`csD'[,3]:==0) & !hasmissing(`csD'[,2])))
+                if `batch' {
+                    mata: st_matrix("`dels'",`csD'[,2])
+                    local batchterms=2
+                }
+                mata: mata drop `csM' `csD' `csS'
+            }
+        }
+    }
     local i=0
     foreach c of local ids {
         local ++i
@@ -59,6 +111,8 @@ program define _didsuite_jk, rclass
         local controlremoved=(r(N)>0)
         local rc=0
         local remain=.
+        if `batchterms'==1 local remain=`support'[`i',4]
+        if `batchterms'==2 local remain=`support'[`i',5]
         if !`batch' {
             capture quietly _didsuite_eval `varlist' if `cluster'!=`c' `wopt', `opts' deletion
             local rc=_rc
@@ -71,6 +125,8 @@ program define _didsuite_jk, rclass
         local changed=.
         if !missing(`fullterms',`remain') local changed=(`fullterms'!=`remain')
         if `nr'>0 local changed=1
+        if `batchterms'==2 local changed=`support'[`i',4]
+        if `batchterms'==1 local changed=`support'[`i',5]
         matrix `diag'[`i',1]=(`i',`dels'[`i',1],`rc',`nr',`fullterms',`remain',`changed',(`rc'==0),`controlremoved')
     }
     tempname se
@@ -83,4 +139,3 @@ program define _didsuite_jk, rclass
     return matrix deletions=`dels'
     return matrix deletion_diagnostics=`diag'
 end
-

@@ -19,4 +19,3 @@ program define didsuite_discover, rclass
     return local estimators "`ids'"
     return local available "`available'"
 end
-

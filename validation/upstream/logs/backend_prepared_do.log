@@ -1,0 +1,76 @@
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+      name:  compatibility_evidence
+       log:  $SCRATCH/backend_prepared_do.log
+  log type:  text
+ opened on:  12 Dec 2026, 01:47:47
+
+. display "LICENSED_STATA_VERSION=" c(stata_version)
+LICENSED_STATA_VERSION=18.5
+
+. capture noisily do "$SCRATCH/backend_prepared_do.do"
+
+. version 16
+
+. clear all
+
+. set more off
+
+. set type double
+
+. set obs 640
+Number of observations (_N) was 0, now 640.
+
+. generate state=ceil(_n/80)
+
+. generate time=mod(ceil(_n/10)-1,8)+1
+
+. generate id=(state-1)*10+mod(_n-1,10)+1
+
+. generate g=cond(state<=2,4,cond(state<=4,6,0))
+
+. generate x1=sin(id*.31+time*.7)
+
+. generate x2=cos(id*.13-time*.4)
+
+. generate y=state*.1+time*.2+.8*x1-.4*x2+sin(state*time*.2)+cos(id*time*.17)
+
+. tempfile fixture
+
+. save `fixture'
+file $SCRATCH\ST_5654_000001.tmp saved as .dta format
+
+. foreach design in ordinary singleton {
+  2.     foreach estimator in csdid undid didint lpdid stacked {
+  3.         use `fixture', clear
+  4.         if "`design'"=="singleton" replace g=0 if inlist(state,2,4)
+  5.         local opts datamode(rcs)
+  6.         if "`estimator'"=="stacked" local opts `opts' window(-1 2)
+  7.         if "`estimator'"=="lpdid" local opts datamode(panel) ivar(id) window(0 2)
+  8.         quietly _didsuite_jk y x1 x2, time(time) cluster(state) gvar(g) estimator(`estimator') `opts'
+  9.         matrix D=r(deletions)
+ 10.         matrix S=r(deletion_diagnostics)
+ 11.         assert r(df)==7 & rowsof(D)==8
+ 12.         local adoption
+ 13.         if "`estimator'"=="didint" local adoption adoption(staggered)
+ 14.         forvalues omit=1/8 {
+ 15.             quietly _didsuite_eval y x1 x2 if state!=`omit', time(time) cluster(state) gvar(g) estimator(`estimator') `opts' `adoption' deletion
+ 16.             assert reldif(r(estimate),D[`omit',1])<1e-10
+ 17.             assert S[`omit',3]==0
+ 18.         }
+ 19.     }
+ 20. }
+(160 real changes made)
+(160 real changes made)
+(160 real changes made)
+(160 real changes made)
+(160 real changes made)
+
+. display "PREPARED_BACKEND_BATCHES_PASS"
+PREPARED_BACKEND_BATCHES_PASS
+
+. 
+end of do-file
+
+. local rc=_rc
+
+. capture log close _all

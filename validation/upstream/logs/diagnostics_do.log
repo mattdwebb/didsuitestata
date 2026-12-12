@@ -2,7 +2,7 @@
       name:  compatibility_evidence
        log:  $SCRATCH/diagnostics_do.log
   log type:  text
- opened on:  11 Dec 2026, 19:47:28
+ opened on:  12 Dec 2026, 01:47:36
 
 . display "LICENSED_STATA_VERSION=" c(stata_version)
 LICENSED_STATA_VERSION=18.5

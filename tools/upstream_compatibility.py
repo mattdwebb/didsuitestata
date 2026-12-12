@@ -44,7 +44,7 @@ def sanitize_transcript(text, paths):
 
 
 def source_hashes(root):
-    files = set(root.glob("*.ado")) | set(root.glob("*.mata")) | set(root.glob("*.pkg"))
+    files = set(root.glob("*.ado")) | set(root.glob("*.mata")) | set(root.glob("*.pkg")) | set(root.glob("*.ps1"))
     files |= {root/"estimator-lock.json", root/"tools/upstream-pins.json", root/"tools/upstream_compatibility.py"}
     files |= set((root/"tests").glob("*.do")) | set((root/"tests").glob("*.py")) | set((root/"tests").glob("*.json"))
     files |= set((root/"tests/fixtures").rglob("*.csv")) | set((root/"tests/fixtures").rglob("PROVENANCE.json"))

@@ -14,7 +14,9 @@
     "specifications.do",
     "diagnostics.do",
     "event_study.do",
-    "prepared_inference.do"
+    "prepared_inference.do",
+    "backend_prepared.do",
+    "ri_jobs.do"
   ],
   "cwd": "tests"
 }

@@ -194,3 +194,7 @@ agreement; the live CDH comparator produces an explicit numerical diff.
 {title:See also}
 {p 4 4 2}{help didsuite_export}, {help didsuite_diagnostics},
 {help didsuite_event}, {help didsuite_plot}, {help didsuite_discover}
+
+{title:Optional Windows RI workers}
+
+{p 4 4 2}{cmd:riworkers(1)} through {cmd:riworkers(8)} use hidden licensed Stata processes when {cmd:richeckpoint(directory)} is supplied. Default serial execution is portable. {cmd:riresume} requires the same data, row order, assignments, options, source, and executable; the worker count may change. {cmd:riprogress} reports progress. Statistical failures retain their original assignments; completed chunks are never replaced. The original external CSDID backend remains serial. See PERFORMANCE.md for restart and checkpoint data-storage details.

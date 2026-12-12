@@ -2,7 +2,7 @@
       name:  compatibility_evidence
        log:  $SCRATCH/publication_do.log
   log type:  text
- opened on:  11 Dec 2026, 19:47:25
+ opened on:  12 Dec 2026, 01:47:34
 
 . display "LICENSED_STATA_VERSION=" c(stata_version)
 LICENSED_STATA_VERSION=18.5
@@ -24,14 +24,14 @@ LICENSED_STATA_VERSION=18.5
 . assert colsof(e(results))==17
 
 . didsuite_export using "`single'", format(markdown)
-DiD Suite results exported as markdown: $SCRATCH\ST_1714_000001.tmp
+DiD Suite results exported as markdown: $SCRATCH\ST_49fc_000001.tmp
 
 . quietly didsuite test_score baseline_score, time(year) cluster(school) gvar(first_treat) ///    specs("adjusted: cdh, cdheffects(2) | bare: cdh, nocovariates cdheffects(2)")
 
 . assert rowsof(e(results))==2 & "`e(model1)'"=="adjusted" & "`e(model2)'"=="bare"
 
 . didsuite_export using "`actual_multi'", format(latex)
-DiD Suite results exported as latex: $SCRATCH\ST_1714_000002.tmp
+DiD Suite results exported as latex: $SCRATCH\ST_49fc_000002.tmp
 
 . capture program drop _didsuite_publication_fixture
 
@@ -64,10 +64,10 @@ DiD Suite results exported as latex: $SCRATCH\ST_1714_000002.tmp
 . tempfile tex md
 
 . didsuite_export using "`tex'", format(latex)
-DiD Suite results exported as latex: $SCRATCH\ST_1714_000003.tmp
+DiD Suite results exported as latex: $SCRATCH\ST_49fc_000003.tmp
 
 . didsuite_export using "`md'", format(markdown)
-DiD Suite results exported as markdown: $SCRATCH\ST_1714_000004.tmp
+DiD Suite results exported as markdown: $SCRATCH\ST_49fc_000004.tmp
 
 . assert "`e(cmd)'"=="didsuite" & e(results)[1,1]==1.25
 
@@ -76,7 +76,7 @@ DiD Suite results exported as markdown: $SCRATCH\ST_1714_000004.tmp
 . assert _rc==602
 
 . didsuite_export using "`tex'", format(latex) replace
-DiD Suite results exported as latex: $SCRATCH\ST_1714_000003.tmp
+DiD Suite results exported as latex: $SCRATCH\ST_49fc_000003.tmp
 
 . capture didsuite_export using "`tex'", format(html) replace
 

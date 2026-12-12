@@ -1,43 +1,70 @@
 # Reusing calculations in clustered inference
 
-The normal `didsuite` commands automatically reuse calculations in three places:
+Normal suite commands reuse exact, call-owned primitives. Treatment assignments,
+comparison groups, supported effects, nuisance models, and aggregation weights
+are evaluated under the assignment or deletion being tested.
 
-- CDH prepares weighted state-year outcome and covariate means, weight totals,
-  and observation counts once per analysis specification. Every assignment and
-  deletion still recalculates control eligibility, the covariate adjustment,
-  supported horizons, aggregation weights, and analytic variance contributions.
-  Original observations and sample diagnostics remain available. Event-study
-  jackknife uses the same preparation. Calls requiring only a point estimate
-  skip analytic variance calculations.
-- Coefficient and native-studentized RI share an assignment evaluation when
-  both are requested. A failed analytic standard error does not discard a valid
-  coefficient estimate. The observed assignment is restored before returning.
-- TWFE, did2s, BJS, and FLEX use their exact backend deletion batches when all
-  cluster estimates are available. If a batch fails or is incomplete, the suite
-  returns to individual deletion evaluations so failure diagnostics are retained.
+- CDH prepares weighted state-year means, weight totals, and observation counts.
+  LP-DiD prepares panel outcome changes and covariate lags for the requested
+  pooled scalar. Neither rebuilds these transformations for each draw.
+- Repeated-cross-section stacked DiD prepares weighted cell QR factors and raw
+  score cross-products, retaining within-cell covariate variation. Assignment-specific
+  stacks and corrective weights are rebuilt; native corrections use original N.
+  Panel stacked DiD retains the transparent path. Ill-conditioned or
+  cancellation-prone compressed regressions also use the transparent path.
+- UN-DID and DID-INT prepare comparison primitives or cell outcome models.
+  DID-INT recomputes treated targets and common-adoption standardization under
+  each assignment. Complete deletion batches retain failures, remaining term
+  counts, and support-change flags based on exact term keys.
+- CSDID coefficient-only calls skip influence-function variance work. Cohort
+  weighting uses its complete exact-refit deletion batch with keyed support
+  diagnostics; comparison-period weighting retains its separate path.
+- TWFE, did2s, BJS, and FLEX retain their exact backend deletion batches.
+- Coefficient and native-studentized RI share an assignment evaluation when both
+  are requested. A failed native variance does not discard a valid coefficient.
 
-No approximate deletion estimates are substituted. Every required cluster
-deletion enters the mean-centered jackknife variance, with the existing
-Student t reference degrees of freedom. Cohorts and weights may change after
-deletion according to the estimator's supported aggregation rule. Missing
-deletions are never silently omitted. UN-DID, DID-INT, and CSDID retain individual
-evaluations: their batch vectors alone do not supply the suite's per-deletion
-remaining-term counts. CSDID comparison-period weighting also has a separate
-aggregation path. Stacked DiD and LP-DiD retain their existing deletion routes.
-Batch speed measurements from a separate prototype are not implemented gains
-for these routes.
+Every required deletion enters the mean-centered jackknife variance, using
+Student t with G−1 degrees of freedom. Surviving estimable aggregates remain
+valid when support or weights change. An incomplete batch returns to individual
+deletions to retain failure diagnostics. Missing deletions are never omitted.
+Scalar-only paths skip unrequested event/horizon output and native variance work.
+No approximate or linearized deletion estimates replace exact refits.
 
-Preparation belongs to one call and one analysis specification. It is not a
-persistent cache. CDH uses the transparent path if preparation fails or if a
-row subset is not a complete collection of cached clusters. Treatment-dependent
-nuisance parameters and standard errors are never held fixed across assignments.
-The supported designs, nonzero-null RI limitation, tie rule, and plus-one
-p-values are unchanged.
+## Optional Windows RI jobs
 
-`tests/prepared_inference.do` compares every deletion and assignment statistic
-with transparent evaluations, including unequal individual weights, disappearing
-cohorts, rank failure, zero native variance, and a transformed outcome. The
-source-bound licensed test record includes this regression alongside the
-established numerical references. Runtime depends on the dataset and requested
-methods; fewer repeated observation-level operations do not imply equal gains
-for every estimator.
+Serial execution remains the default on every supported platform. On Windows:
+
+```stata
+didsuite y x, time(year) cluster(state) gvar(first_treated) ///
+    estimators(csdid) inference(full) seed(12345) reps(999) ///
+    riworkers(2) richeckpoint("my-ri-run") riprogress
+```
+
+Repeat the command with `riresume` to continue. The worker count may change.
+The dataset, row order, assignments, options, requested statistics, source files,
+and Stata executable must match. Source updates invalidate old checkpoints.
+Keep the directory intact; it stores analysis data and needs the same access
+restrictions as the original data. Each specification and estimator has its own
+subdirectory.
+
+Draw order is fixed before workers start. Chunks contain 25 preassigned draws.
+Hidden workers use one computation thread each. Only processes created by this
+invocation are stopped on cancellation or worker failure. Completed chunks are
+atomically published and checked by SHA256 before restart and final reduction.
+Full request contents are also compared exactly. Statistical failures are
+retained as completed draws, never replaced by new assignments. Worker failures
+stop the command and retain completed chunks for explicit restart. Corrupt
+completed chunks are rejected rather than replaced.
+
+`riworkers(1)` through `riworkers(8)` are accepted. More than one worker and
+`riresume` require `richeckpoint()`. Workers require Windows, local licensed Stata,
+and Windows PowerShell. The external original CSDID backend remains serial.
+Default methods, zero-null RI boundaries, tie rules, and plus-one p-values are
+unchanged. Parallel startup can cost more than it saves on small jobs.
+
+Portable regressions compare complete deletion vectors and statistics with
+transparent evaluations. The licensed source-bound suite record also checks
+public worker execution, restart with a different worker count, and identity
+mismatch. Additional retained development checks cover killed-worker restart,
+payload corruption, all ten families, and normal-command timings. Hosted CI
+verifies source-bound evidence; it does not execute licensed Stata.
