@@ -2,7 +2,7 @@
       name:  compatibility_evidence
        log:  $SCRATCH/surviving_att_do.log
   log type:  text
- opened on:  12 Dec 2026, 01:47:21
+ opened on:  12 Dec 2026, 01:57:15
 
 . display "LICENSED_STATA_VERSION=" c(stata_version)
 LICENSED_STATA_VERSION=18.5

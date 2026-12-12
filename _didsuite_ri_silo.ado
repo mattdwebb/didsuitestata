@@ -13,5 +13,7 @@ program define _didsuite_ri_silo, rclass
     if "`ivar'"!="" local opt ivar(`ivar')
     if "`adoption'"!="" local opt `opt' adoption(`adoption')
     quietly suite_`estimator' `varlist', time(`time') cluster(`cluster') gvar(`gvar') datamode(`datamode') inference(ri_beta) assignments(`assignments') `opt' `cohortfirst'
-    return matrix statistics=e(ri_statistics)
+    tempname statistics
+    matrix `statistics'=e(ri_statistics)
+    return matrix statistics=`statistics'
 end

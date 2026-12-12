@@ -26,7 +26,9 @@ discard
 didsuite_discover
 ```
 
-For CSDID, use `net install fastcsdid, from("https://raw.githubusercontent.com/mattdwebb/fastcsdid/v1.0.1/stata/") replace`.
+For CSDID, use `net install fastcsdid, from("https://raw.githubusercontent.com/mattdwebb/fastcsdid/78312e22c7e13a99d7cee7d7d0f4f0668667d88b/stata/") replace`.
+This exact post-v1.0.1 source commit supplies the prepared inference APIs used by
+the suite. It is an unreleased source pin; the immutable v1.0.1 tag is unchanged.
 The public Fast CSDID distribution is the canonical CSDID dependency. For
 UN-DID, install the separately named `suite_undid` adapter; it does not replace
 the upstream SSC `undid` command. Source checkouts can also be added with
