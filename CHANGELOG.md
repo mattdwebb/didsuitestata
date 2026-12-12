@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Reuse exact LP-DiD and RCS stacked primitives, complete UN-DID/DID-INT/CSDID deletion batches, and coefficient-only CSDID evaluation.
+- Add optional deterministic Windows RI workers with progress, atomic checkpoints, strict identity checks, and explicit restart.
+- Preserve every deletion and assignment failure and recompute treatment-dependent support and weights.
+
+
+## Unreleased
+
 - Prepare CDH state-year moments once per inference call, preserving the original
   sample and recomputing assignment-specific adjustment, support, and weights.
 - Share coefficient and native-studentized RI evaluations; retain coefficient

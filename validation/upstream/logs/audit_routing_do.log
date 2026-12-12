@@ -2,7 +2,7 @@
       name:  compatibility_evidence
        log:  $SCRATCH/audit_routing_do.log
   log type:  text
- opened on:  11 Dec 2026, 19:47:09
+ opened on:  12 Dec 2026, 01:47:18
 
 . display "LICENSED_STATA_VERSION=" c(stata_version)
 LICENSED_STATA_VERSION=18.5
@@ -80,7 +80,7 @@ LICENSED_STATA_VERSION=18.5
       name:  <unnamed>
        log:  $REPO\tests\audit_routing_results.log
   log type:  text
- opened on:  11 Dec 2026, 19:47:09
+ opened on:  12 Dec 2026, 01:47:18
 
 . set obs 225
 Number of observations (_N) was 0, now 225.
@@ -188,9 +188,9 @@ DiD Suite: estimates and clustered uncertainty
 . fastlpdid y, unit(unit) time(time) cluster(state) gvar(g) window(0 1) inference(point)
 (results __000001 are active now)
 ------------------------------------------------------------------------------
-             | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+             | Coefficient
 -------------+----------------------------------------------------------------
-      pooled |   2.078433   .1759504    11.81   0.000     1.647898    2.508968
+      pooled |   2.078433
 ------------------------------------------------------------------------------
 
 . assert e(estimate)<.
@@ -251,7 +251,7 @@ DIDSUITE_AUDIT_ROUTING_PASS
       name:  <unnamed>
        log:  $REPO\tests\audit_routing_results.log
   log type:  text
- closed on:  11 Dec 2026, 19:47:12
+ closed on:  12 Dec 2026, 01:47:21
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 . 

@@ -22,3 +22,9 @@ f didsuite_event.sthlp
 f didsuite_plot.sthlp
 f didsuite_diagnostics.ado
 f didsuite_diagnostics.sthlp
+f _didsuite_ri_silo.ado
+f _didsuite_ri_jobs.ado
+f _didsuite_ri_request.ado
+f _didsuite_ri_worker.ado
+f _didsuite_ri_io.mata
+f didsuite_ri_jobs.ps1

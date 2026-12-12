@@ -8,7 +8,7 @@ program define _didsuite_single, eclass
         WINDOW(numlist integer min=2 max=2) STACKEDWindow(numlist integer min=2 max=2) ///
         STACKEDControl(string) CSDIDMethod(string) CSDIDControl(string) CSDIDWeights(string) CSDIDBackend(string) UNDIDWeights(string) ///
         LPDIDWindow(numlist integer min=2 max=2) CDHEffects(integer 0) CDHControl(string) ///
-        NULL(real 0) SAVing(string) CSV(string)]
+        NULL(real 0) SAVing(string) CSV(string) RIWORKers(integer 1) RICHECKpoint(string) RIRESume RIPROGress]
     if "`gvar'`treatment'"=="" exit 198
     if missing(`null') exit 198
     if "`assignunit'"!="" & "`assignunit'"!="`cluster'" exit 198
@@ -42,6 +42,14 @@ program define _didsuite_single, eclass
         exit 198
     }
     if !`hasri' & "`assignments'"!="" exit 198
+    if !inrange(`riworkers',1,8) exit 198
+    if !`hasri' & (`riworkers'!=1 | "`richeckpoint'`riresume'`riprogress'"!="") exit 198
+    if (`riworkers'>1 | "`riresume'"!="") & "`richeckpoint'"=="" {
+        di as error "riworkers()>1 and riresume require richeckpoint()."
+        exit 198
+    }
+    if "`richeckpoint'"!="" capture mkdir "`richeckpoint'"
+
     if "`datamode'"=="" | "`datamode'"=="auto" {
         local datamode "rcs"
         if "`ivar'"!="" {
@@ -71,11 +79,13 @@ program define _didsuite_single, eclass
     local wopt "[aw=`w']"
     if "`datamode'"=="panel" {
         quietly isid `ivar' `time'
-        bysort `ivar': assert `cc'==`cc'[1]
+        sort `ivar' `time', stable
+        by `ivar': assert `cc'==`cc'[1]
     }
     if "`gvar'"!="" {
         quietly gen double `gg'=`gvar'
-        bysort `cc': assert `gg'==`gg'[1] & `gg'>=0
+        sort `cc', stable
+        by `cc': assert `gg'==`gg'[1] & `gg'>=0
     }
     else {
         quietly assert inlist(`treatment',0,1)
@@ -176,6 +186,20 @@ program define _didsuite_single, eclass
         if "`id'"=="undid" & "`undidweights'"=="comparison" local opts `opts' cohortfirst
         if "`id'"=="csdid" & "`csdidbackend'"=="original" local opts `opts' originalcs
         if "`id'"=="csdid" & "`csdidweights'"!="" local opts `opts' aggweights(`csdidweights')
+        if "`id'"=="lpdid" & "`datamode'"=="panel" & "`ivar'"!="" {
+            local cachewindow `window'
+            if "`lpdidwindow'"!="" local cachewindow `lpdidwindow'
+            if "`cachewindow'"!="" {
+                tempname lpcache
+                capture quietly _fastlpdid_prepare `varlist', unit(`ivar') time(`time') cluster(`cc') window(`cachewindow') cache(`lpcache')
+                if !_rc local opts `opts' lpcache(`lpcache')
+            }
+        }
+        if "`id'"=="stacked" & "`datamode'"=="rcs" {
+            tempname stackcache
+            capture quietly _faststacked_prepare `varlist' `wopt', time(`time') cluster(`cc') cache(`stackcache')
+            if !_rc local opts `opts' stackcache(`stackcache')
+        }
         capture quietly _didsuite_eval `varlist' `wopt', `opts'
         local rc=_rc
         if !`rc' & missing(r(estimate)) local rc=498
@@ -205,7 +229,19 @@ program define _didsuite_single, eclass
                 if strpos(" `inference' "," ri_t_native ") local rimodes `rimodes' native
                 tempname ripoint ribp rinp
                 scalar `ripoint'=`results'[`index',1]
-                quietly _didsuite_ri `varlist' `wopt', cluster(`cc') gvar(`gg') assignments(`assignments') observed(`observed') point(`ripoint') options(`opts') `rimodes'
+                if "`richeckpoint'"!="" {
+                    local resumeopt
+                    local progressopt
+                    if "`riresume'"!="" local resumeopt resume
+                    if "`riprogress'"!="" local progressopt progress
+                    local show quietly
+                    if "`riprogress'"!="" local show noisily
+                    `show' _didsuite_ri_jobs `varlist' `wopt', cluster(`cc') gvar(`gg') assignments(`assignments') observed(`observed') point(`ripoint') options(`opts') `rimodes' checkpoint("`richeckpoint'/`id'") workers(`riworkers') `resumeopt' `progressopt'
+                }
+                else {
+                    if "`riprogress'"!="" noisily display as text "RI: estimating `id' with `=rowsof(`assignments')' fixed reference assignments"
+                    quietly _didsuite_ri `varlist' `wopt', cluster(`cc') gvar(`gg') assignments(`assignments') observed(`observed') point(`ripoint') options(`opts') `rimodes'
+                }
                 local ribrc=r(beta_rc)
                 local rinrc=r(native_rc)
                 scalar `ribp'=r(beta_p)

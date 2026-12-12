@@ -4,7 +4,7 @@ program define _didsuite_eval, rclass
     syntax varlist(min=1 numeric) [if] [in] [aw], TIME(varname numeric) ///
         CLuster(varname numeric) GVAR(varname numeric) ESTimator(string) ///
         [IVAR(varname) DATAMode(string) WINDOW(numlist integer min=2 max=2) ///
-        METHOD(string) CONTROLGroup(string) COHORTFirst AGGWeights(string) ORIGINALCS NATIVE DELETION CDHEffects(integer 0) ADOption(string) CDHCACHE(name)]
+        METHOD(string) CONTROLGroup(string) COHORTFirst AGGWeights(string) ORIGINALCS NATIVE DELETION CDHEffects(integer 0) ADOption(string) CDHCACHE(name) LPCACHE(name) STACKCACHE(name)]
     marksample use, novarlist
     gettoken y x : varlist
     local wopt
@@ -125,8 +125,10 @@ program define _didsuite_eval, rclass
             return add
             exit
         }
+        local pointopt
+        if "`native'"=="" local pointopt pointonly
         quietly fastcsdid `y' if `use', time(`time') cluster(`cluster') ///
-            gvar(`gvar') weights(`w') method(`method') control(`controlgroup') `covopt'
+            gvar(`gvar') weights(`w') method(`method') control(`controlgroup') `covopt' `pointopt'
         tempname cells
         matrix `cells'=e(attgt)
         if "`aggweights'"=="comparison" {
@@ -147,6 +149,18 @@ program define _didsuite_eval, rclass
         if "`datamode'"!="panel" | "`ivar'"=="" | "`window'"=="" exit 198
         capture which fastlpdid
         if _rc exit 199
+        if "`lpcache'"!="" {
+            tempvar wwcache
+            quietly generate double `wwcache'=1 if `use'
+            if "`weight'"!="" quietly replace `wwcache' `exp' if `use'
+            quietly count if `use' & `wwcache'!=1
+            if r(N)>0 exit 198
+            capture quietly _fastlpdid_cached if `use', cache(`lpcache') cluster(`cluster') gvar(`gvar') window(`window') `native'
+            if !_rc {
+                return add
+                exit
+            }
+        }
         preserve
         quietly keep if `use'
         tempvar uu ww
@@ -160,7 +174,7 @@ program define _didsuite_eval, rclass
         local mode "point"
         if "`native'"!="" local mode "native"
         quietly fastlpdid `y', unit(`uu') time(`time') cluster(`cluster') ///
-            gvar(`gvar') window(`window') datamode(panel) inference(`mode') `covopt'
+            gvar(`gvar') window(`window') datamode(panel) inference(`mode') scalaronly `covopt'
         tempname b se df
         scalar `b'=e(estimate)
         scalar `se'=e(native_se)
@@ -178,6 +192,15 @@ program define _didsuite_eval, rclass
         capture which faststacked
         if _rc exit 199
         if "`window'"=="" exit 198
+        if "`stackcache'"!="" & "`datamode'"=="rcs" {
+            local ctrl
+            if "`controlgroup'"!="" local ctrl controlgroup(`controlgroup')
+            capture quietly _faststacked_cached if `use', cache(`stackcache') cluster(`cluster') gvar(`gvar') window(`window') `native' `ctrl'
+            if !_rc {
+                return add
+                exit
+            }
+        }
         preserve
         quietly keep if `use'
         tempvar cohort w
@@ -212,4 +235,3 @@ program define _didsuite_eval, rclass
     }
     exit 199
 end
-

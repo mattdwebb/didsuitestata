@@ -27,7 +27,24 @@ program define _didsuite_ri, rclass
         }
     }
     local nativeok=("`native'"!="" & `nrc'==0)
-    if "`beta'"!="" | `nativeok' {
+    local bulk=0
+    if "`beta'"!="" & !`nativeok' {
+        if strpos(" `options' "," estimator(undid) ") | strpos(" `options' "," estimator(didint) ") {
+            capture quietly _didsuite_ri_silo `varlist' `wopt', `options' assignments(`assignments')
+            if !_rc {
+                tempname raw
+                matrix `raw'=r(statistics)
+                mata: st_local("bulk",strofreal(rows(st_matrix("`raw'"))==`B' & cols(st_matrix("`raw'"))==1 & !hasmissing(st_matrix("`raw'"))))
+                if `bulk' {
+                    matrix `vals'[1,1]=`raw'
+                    forvalues i=1/`B' {
+                        matrix `codes'[`i',1]=0
+                    }
+                }
+            }
+        }
+    }
+    if ("`beta'"!="" | `nativeok') & !`bulk' {
     forvalues i=1/`B' {
         // The suite uses dense cluster codes in the validated inference sample.
         mata: st_store(.,"`gvar'",st_matrix("`assignments'")[`i',st_data(.,"`cluster'")]')

@@ -2,7 +2,7 @@
       name:  compatibility_evidence
        log:  $SCRATCH/oracle_do.log
   log type:  text
- opened on:  11 Dec 2026, 19:47:03
+ opened on:  12 Dec 2026, 01:47:13
 
 . display "LICENSED_STATA_VERSION=" c(stata_version)
 LICENSED_STATA_VERSION=18.5
@@ -64,7 +64,7 @@ LICENSED_STATA_VERSION=18.5
       name:  <unnamed>
        log:  $REPO\tests\oracle_results.log
   log type:  text
- opened on:  11 Dec 2026, 19:47:03
+ opened on:  12 Dec 2026, 01:47:13
 
 . 
 . set obs 225
@@ -300,7 +300,7 @@ DIDSUITE_STATA_ORACLE_PASS
       name:  <unnamed>
        log:  $REPO\tests\oracle_results.log
   log type:  text
- closed on:  11 Dec 2026, 19:47:05
+ closed on:  12 Dec 2026, 01:47:15
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 . 

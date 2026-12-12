@@ -307,3 +307,7 @@ has a narrower public inference API, so its API checker rejects those option
 names; that restriction does not remove the suite's separately tested methods.
 See [jackknife support and identification](JACKKNIFE_SUPPORT.md) for surviving
 ATT aggregation, full-sample failures, overlap limits, and interface differences.
+
+## Repeated inference and optional RI workers
+
+The suite reuses exact estimator primitives and complete deletion batches where supported. Serial execution remains the default. Optional Windows `riworkers()`, `richeckpoint()`, `riresume`, and `riprogress` controls provide deterministic checkpointed RI. See [performance and restart instructions](PERFORMANCE.md) for platform limits, failure handling, and a complete example.
