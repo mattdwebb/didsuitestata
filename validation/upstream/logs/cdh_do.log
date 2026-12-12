@@ -2,7 +2,7 @@
       name:  compatibility_evidence
        log:  $SCRATCH/cdh_do.log
   log type:  text
- opened on:  11 Dec 2026, 17:34:46
+ opened on:  11 Dec 2026, 19:47:19
 
 . display "LICENSED_STATA_VERSION=" c(stata_version)
 LICENSED_STATA_VERSION=18.5
@@ -40,7 +40,7 @@ LICENSED_STATA_VERSION=18.5
 (7 vars, 162 obs)
 
 . save `reference'
-file $SCRATCH\ST_add4_000001.tmp saved as .dta format
+file $SCRATCH\ST_6314_000001.tmp saved as .dta format
 
 . foreach design in common staggered single_cohorts {
   2.  forvalues adjusted=0/1 {

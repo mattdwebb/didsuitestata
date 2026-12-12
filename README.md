@@ -273,6 +273,7 @@ sample size, not the size of every estimator's internally trimmed/stacked sample
 - [Command help](didsuite.sthlp)
 - [Method and targets](METHOD_SPECIFICATION.md)
 - [Inference definitions](INFERENCE.md)
+- [Calculation reuse and performance scope](PERFORMANCE.md)
 - [Publication exporter](didsuite_export.sthlp)
 - [Diagnostics](didsuite_diagnostics.sthlp)
 - [Event studies and plotting](docs/EVENT_STUDIES.md)

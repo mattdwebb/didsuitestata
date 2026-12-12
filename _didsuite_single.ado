@@ -153,6 +153,9 @@ program define _didsuite_single, eclass
         local opts time(`time') cluster(`cc') gvar(`gg') estimator(`id') datamode(`datamode')
         if "`id'"=="cdh" {
             local opts `opts' cdheffects(`cdheffects')
+            tempname cdhcache
+            capture quietly _didsuite_cdh `varlist' `wopt', time(`time') cluster(`cc') gvar(`gg') prepare(`cdhcache')
+            if !_rc local opts `opts' cdhcache(`cdhcache')
             if "`cdhcontrol'"!="" local opts `opts' controlgroup(`cdhcontrol')
         }
         if "`ivar'"!="" local opts `opts' ivar(`ivar')
@@ -196,6 +199,18 @@ program define _didsuite_single, eclass
             local maxcontrols=r(max_controls)
             matrix `results'[`index',1]=r(estimate)
             local target "`r(target_label)'"
+            if `hasri' {
+                local rimodes
+                if strpos(" `inference' "," ri_beta ") local rimodes beta
+                if strpos(" `inference' "," ri_t_native ") local rimodes `rimodes' native
+                tempname ripoint ribp rinp
+                scalar `ripoint'=`results'[`index',1]
+                quietly _didsuite_ri `varlist' `wopt', cluster(`cc') gvar(`gg') assignments(`assignments') observed(`observed') point(`ripoint') options(`opts') `rimodes'
+                local ribrc=r(beta_rc)
+                local rinrc=r(native_rc)
+                scalar `ribp'=r(beta_p)
+                scalar `rinp'=r(native_p)
+            }
             foreach method of local inference {
                 local rc=0
                 local `method'_code=0
@@ -236,48 +251,13 @@ program define _didsuite_single, eclass
                     }
                 }
                 else {
-                    local column=10
-                    if "`method'"=="ri_t_native" local column=11
-                    tempname obs den vals
-                    scalar `obs'=`results'[`index',1]
-                    if "`method'"=="ri_t_native" {
-                        capture quietly _didsuite_eval `varlist' `wopt', `opts' native
-                        local rc=_rc
-                        if !`rc' {
-                            scalar `den'=r(native_se)
-                            if missing(scalar(`den')) | scalar(`den')<=0 local rc=498
-                            else scalar `obs'=scalar(`obs')/scalar(`den')
-                        }
+                    if "`method'"=="ri_beta" {
+                        local rc=`ribrc'
+                        if !`rc' matrix `results'[`index',10]=scalar(`ribp')
                     }
-                    matrix `vals'=J(`B',1,.)
-                    if !`rc' {
-                        forvalues i=1/`B' {
-                            foreach c of local ids {
-                                quietly replace `gg'=`assignments'[`i',`c'] if `cc'==`c'
-                            }
-                            local nat
-                            if "`method'"=="ri_t_native" local nat "native"
-                            capture quietly _didsuite_eval `varlist' `wopt', `opts' `nat'
-                            local drawrc=_rc
-                            if !`drawrc' & missing(r(estimate)) local drawrc=498
-                            if !`drawrc' {
-                                matrix `vals'[`i',1]=r(estimate)
-                                if "`method'"=="ri_t_native" {
-                                    scalar `den'=r(native_se)
-                                    if missing(scalar(`den')) | scalar(`den')<=0 local drawrc=498
-                                    else matrix `vals'[`i',1]=`vals'[`i',1]/scalar(`den')
-                                }
-                            }
-                            if `drawrc' local rc=`drawrc'
-                        }
-                    }
-                    foreach c of local ids {
-                        quietly replace `gg'=`observed'[1,`c'] if `cc'==`c'
-                    }
-                    if !`rc' {
-                        tempname hits
-                        mata: st_numscalar("`hits'",sum(abs(st_matrix("`vals'")):>=abs(st_numscalar("`obs'")):-64*epsilon(1)*rowmax((J(`B',1,1),abs(st_matrix("`vals'")),J(`B',1,abs(st_numscalar("`obs'")))))))
-                        matrix `results'[`index',`column']=(1+scalar(`hits'))/(`B'+1)
+                    else {
+                        local rc=`rinrc'
+                        if !`rc' matrix `results'[`index',11]=scalar(`rinp')
                     }
                 }
                 if `rc' {

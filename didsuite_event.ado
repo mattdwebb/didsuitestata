@@ -62,6 +62,11 @@ program define didsuite_event, eclass sortpreserve
     if "`ivar'"!="" local opts `opts' ivar(`ivar')
     if "`controlgroup'"!="" local opts `opts' controlgroup(`controlgroup')
     if "`weighting'"!="" local opts `opts' weighting(`weighting')
+    if "`estimator'"=="cdh" & "`citype'"=="jackknife" {
+        tempname cdhcache
+        capture quietly _didsuite_cdh `varlist' `wopt', time(`time') cluster(`cid') gvar(`gvar') prepare(`cdhcache')
+        if !_rc local opts `opts' cdhcache(`cdhcache')
+    }
     quietly _didsuite_event_native `varlist' `wopt', `opts'
     tempname raw events deletions sub vals se critical scale
     matrix `raw'=r(events)
@@ -146,7 +151,7 @@ program define _didsuite_event_native, rclass
     version 16
     syntax varlist(numeric min=1) [if] [in] [aw], TIME(varname numeric) CLuster(varname numeric) ///
         GVAR(varname numeric) ESTimator(string) WINDOW(numlist integer min=2 max=2) ///
-        DATAMode(string) [IVAR(varname numeric) CONTROLGroup(string) WEIGHTing(string) COVLag(integer 1) POINT]
+        DATAMode(string) [IVAR(varname numeric) CONTROLGroup(string) WEIGHTing(string) COVLag(integer 1) POINT CDHCACHE(name)]
     marksample use, novarlist
     preserve
     quietly keep if `use'
@@ -165,8 +170,9 @@ program define _didsuite_event_native, rclass
     local mode native
     if "`point'"!="" local mode point
     if "`estimator'"=="cdh" {
-        local opt
-        if "`controlgroup'"!="" local opt controlgroup(`controlgroup')
+        local opt `point'
+        if "`cdhcache'"!="" local opt `opt' cdhcache(`cdhcache')
+        if "`controlgroup'"!="" local opt `opt' controlgroup(`controlgroup')
         quietly _didsuite_cdh `varlist' `wopt', time(`time') cluster(`cluster') gvar(`gvar') effects(`=`hi'+1') `opt'
         matrix `raw'=r(events)
         quietly levelsof `time', local(periods)

@@ -3,7 +3,7 @@ program define _didsuite_jk, rclass
     version 16
     syntax varlist(min=1 numeric) [aw], TIME(varname numeric) CLuster(varname numeric) ///
         GVAR(varname numeric) ESTimator(string) [IVAR(varname) DATAMode(string) ///
-        WINDOW(numlist integer min=2 max=2) METHOD(string) CONTROLGroup(string) AGGWeights(string) COHORTFirst ORIGINALCS CDHEffects(integer 0)]
+        WINDOW(numlist integer min=2 max=2) METHOD(string) CONTROLGroup(string) AGGWeights(string) COHORTFirst ORIGINALCS CDHEffects(integer 0) CDHCACHE(name)]
     local wopt
     if "`weight'"!="" local wopt "[aw`exp']"
     local opts time(`time') cluster(`cluster') gvar(`gvar') estimator(`estimator') datamode(`datamode')
@@ -12,6 +12,7 @@ program define _didsuite_jk, rclass
     if "`method'"!="" local opts `opts' method(`method')
     if "`controlgroup'"!="" local opts `opts' controlgroup(`controlgroup')
     if "`aggweights'"!="" local opts `opts' aggweights(`aggweights')
+    if "`cdhcache'"!="" local opts `opts' cdhcache(`cdhcache')
     local opts `opts' `cohortfirst' `originalcs'
     if "`estimator'"=="cdh" local opts `opts' cdheffects(`cdheffects')
     if "`estimator'"=="didint" {
@@ -31,6 +32,23 @@ program define _didsuite_jk, rclass
     matrix `diag'=J(`G',9,.)
     matrix colnames `diag'=cluster_index estimate return_code cohorts_removed full_terms remaining_terms support_changed weights_recomputed controls_removed
     matrix `dels'=J(`G',1,.)
+    // Successful exact backend batches retain every deletion. On any failure
+    // or incomplete vector, use the transparent loop for its full diagnostics.
+    local batch=0
+    if inlist("`estimator'","twfe","did2s","bjs","flex") {
+        local unitopt
+        if "`ivar'"!="" local unitopt ivar(`ivar')
+        capture quietly fast`estimator' `varlist' `wopt', time(`time') cluster(`cluster') gvar(`gvar') datamode(`datamode') inference(jackknife) `unitopt'
+        if !_rc {
+            tempname candidate
+            capture matrix `candidate'=e(deletions)
+            if !_rc {
+                mata: st_matrix("`candidate'",vec(st_matrix("`candidate'")))
+                mata: st_local("batch",strofreal(rows(st_matrix("`candidate'"))==`G' & !hasmissing(st_matrix("`candidate'"))))
+                if `batch' matrix `dels'=`candidate'
+            }
+        }
+    }
     local i=0
     foreach c of local ids {
         local ++i
@@ -39,13 +57,16 @@ program define _didsuite_jk, rclass
         local nr : word count `removed'
         quietly count if `cluster'==`c' & `gvar'==0
         local controlremoved=(r(N)>0)
-        capture quietly _didsuite_eval `varlist' if `cluster'!=`c' `wopt', `opts' deletion
-        local rc=_rc
-        if !`rc' & missing(r(estimate)) local rc=498
+        local rc=0
         local remain=.
-        if !`rc' {
-            matrix `dels'[`i',1]=r(estimate)
-            local remain=r(cells_used)
+        if !`batch' {
+            capture quietly _didsuite_eval `varlist' if `cluster'!=`c' `wopt', `opts' deletion
+            local rc=_rc
+            if !`rc' & missing(r(estimate)) local rc=498
+            if !`rc' {
+                matrix `dels'[`i',1]=r(estimate)
+                local remain=r(cells_used)
+            }
         }
         local changed=.
         if !missing(`fullterms',`remain') local changed=(`fullterms'!=`remain')

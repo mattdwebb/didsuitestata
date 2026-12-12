@@ -2,7 +2,7 @@
       name:  compatibility_evidence
        log:  $SCRATCH/routes_do.log
   log type:  text
- opened on:  11 Dec 2026, 17:34:33
+ opened on:  11 Dec 2026, 19:47:05
 
 . display "LICENSED_STATA_VERSION=" c(stata_version)
 LICENSED_STATA_VERSION=18.5
@@ -102,7 +102,7 @@ LICENSED_STATA_VERSION=18.5
       name:  <unnamed>
        log:  $REPO\tests\routes_results.log
   log type:  text
- opened on:  11 Dec 2026, 17:34:33
+ opened on:  11 Dec 2026, 19:47:05
 
 . set obs 225
 Number of observations (_N) was 0, now 225.
@@ -280,7 +280,7 @@ DIDSUITE_STATA_ROUTES_PASS
       name:  <unnamed>
        log:  $REPO\tests\routes_results.log
   log type:  text
- closed on:  11 Dec 2026, 17:34:36
+ closed on:  11 Dec 2026, 19:47:08
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 . 

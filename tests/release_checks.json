@@ -13,7 +13,8 @@
     "publication.do",
     "specifications.do",
     "diagnostics.do",
-    "event_study.do"
+    "event_study.do",
+    "prepared_inference.do"
   ],
   "cwd": "tests"
 }

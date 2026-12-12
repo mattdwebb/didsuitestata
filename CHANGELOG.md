@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+- Prepare CDH state-year moments once per inference call, preserving the original
+  sample and recomputing assignment-specific adjustment, support, and weights.
+- Share coefficient and native-studentized RI evaluations; retain coefficient
+  results when only native inference fails.
+- Use complete exact backend deletion batches for TWFE, did2s, BJS, and FLEX,
+  with transparent fallback and unchanged all-cluster diagnostics.
+- Skip analytic variance calculations in CDH point-only evaluations. Add scalar,
+  event, weighted, surviving-cohort, failure, and assignment-statistic regressions.
+  See [performance scope](PERFORMANCE.md).
+
 ## 0.2.0 — 11 December 2026
 
 ### Numerical change: DID-INT common adoption
