@@ -2,7 +2,7 @@
       name:  compatibility_evidence
        log:  $SCRATCH/unidentified_cells_do.log
   log type:  text
- opened on:  11 Dec 2026, 17:34:44
+ opened on:  11 Dec 2026, 19:47:16
 
 . display "LICENSED_STATA_VERSION=" c(stata_version)
 LICENSED_STATA_VERSION=18.5
@@ -59,7 +59,7 @@ LICENSED_STATA_VERSION=18.5
 . tempname records
 
 . postfile `records' str3 method str10 weighting double cluster double deletion double att double se using "`summary'", replace
-(file $SCRATCH\ST_44b4_000001.tmp not found)
+(file $SCRATCH\ST_5e9c_000001.tmp not found)
 
 . foreach method in reg dr {
   2.  foreach weighting in fullwindow comparison {

@@ -2,7 +2,7 @@
       name:  compatibility_evidence
        log:  $SCRATCH/UPSTREAM_NUMERICAL_PROBE.log
   log type:  text
- opened on:  11 Dec 2026, 17:35:05
+ opened on:  11 Dec 2026, 19:47:38
 
 . display "LICENSED_STATA_VERSION=" c(stata_version)
 LICENSED_STATA_VERSION=18.5
@@ -41,13 +41,13 @@ LICENSED_STATA_VERSION=18.5
 . tempname out result deletes
 
 . postfile `out' str8 family str24 design byte adjusted effects deletion str20 metric double actual using `generated', replace
-(file $SCRATCH\ST_8e5c_000002.tmp not found)
+(file $SCRATCH\ST_63c_000002.tmp not found)
 
 . import delimited using "`root'/tests/fixtures/cdh/reference.csv", clear varnames(1) asdouble
 (7 vars, 162 obs)
 
 . save `ref'
-file $SCRATCH\ST_8e5c_000001.tmp saved as .dta format
+file $SCRATCH\ST_63c_000001.tmp saved as .dta format
 
 . foreach design in common staggered single_cohorts {
   2.     forvalues adjusted=0/1 {

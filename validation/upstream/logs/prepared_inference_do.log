@@ -1,0 +1,211 @@
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+      name:  compatibility_evidence
+       log:  $SCRATCH/prepared_inference_do.log
+  log type:  text
+ opened on:  11 Dec 2026, 19:47:35
+
+. display "LICENSED_STATA_VERSION=" c(stata_version)
+LICENSED_STATA_VERSION=18.5
+
+. capture noisily do "$SCRATCH/prepared_inference_do.do"
+
+. version 16
+
+. clear all
+
+. set more off
+
+. set type double
+
+. set seed 917113
+
+. set obs 640
+Number of observations (_N) was 0, now 640.
+
+. generate state=ceil(_n/80)
+
+. generate time=mod(ceil(_n/10)-1,8)+1
+
+. generate id=(state-1)*10+mod(_n-1,10)+1
+
+. generate g=cond(state<=2,4,cond(state<=4,6,0))
+
+. generate x1=rnormal()+state/7+time/5
+
+. generate x2=rnormal()+state*time/30
+
+. generate y=rnormal()+state/8+time/5+x1*.3-x2*.2
+
+. generate w=.5+mod(_n,17)/10
+
+. tempfile fixture
+
+. save `fixture'
+file $SCRATCH\ST_6cc8_000001.tmp saved as .dta format
+
+. 
+. // Transparent versus prepared CDH, including every deleted state, varying
+. // individual weights, disappearing cohorts, and a transformed outcome.
+. foreach design in ordinary weighted singleton adjusted {
+  2.     use `fixture', clear
+  3.     local wopt
+  4.     if "`design'"=="weighted" local wopt [aw=w]
+  5.     if "`design'"=="singleton" replace g=0 if inlist(state,2,4)
+  6.     if "`design'"=="adjusted" replace y=y-.7*(g>0 & time>=g)
+  7.     _didsuite_cdh y x1 x2 `wopt', time(time) cluster(state) gvar(g) prepare(C)
+  8.     forvalues deleted=0/8 {
+  9.         quietly _didsuite_cdh y x1 x2 if state!=`deleted' `wopt', time(time) cluster(state) gvar(g) effects(3)
+ 10.         scalar b=r(estimate)
+ 11.         scalar se=r(native_se)
+ 12.         matrix ev=r(events)
+ 13.         quietly _didsuite_cdh y x1 x2 if state!=`deleted' `wopt', time(time) cluster(state) gvar(g) effects(3) cdhcache(C)
+ 14.         assert reldif(r(estimate),b)<1e-11
+ 15.         assert reldif(r(native_se),se)<1e-11
+ 16.         mata: assert(mreldif(st_matrix("ev"),st_matrix("r(events)"))<1e-11)
+ 17.         quietly _didsuite_cdh y x1 x2 if state!=`deleted' `wopt', time(time) cluster(state) gvar(g) effects(3) cdhcache(C) point
+ 18.         assert reldif(r(estimate),b)<1e-11
+ 19.         assert missing(r(native_se))
+ 20.     }
+ 21.     // Arbitrary within-state selection is not a whole-state deletion: fallback.
+.     quietly _didsuite_cdh y x1 x2 if mod(_n,7)!=0 `wopt', time(time) cluster(state) gvar(g) effects(3)
+ 22.     scalar b=r(estimate)
+ 23.     quietly _didsuite_cdh y x1 x2 if mod(_n,7)!=0 `wopt', time(time) cluster(state) gvar(g) effects(3) cdhcache(C)
+ 24.     assert reldif(r(estimate),b)<1e-11
+ 25. }
+(160 real changes made)
+(160 real changes made)
+
+. 
+. // Exact backend batches must reproduce all G point deletions, including
+. // changing cohort support. The suite still builds its detailed diagnostics.
+. foreach design in ordinary singleton weighted rank {
+  2.     use `fixture', clear
+  3.     local wopt
+  4.     if "`design'"=="weighted" local wopt [aw=w]
+  5.     if "`design'"=="singleton" replace g=0 if inlist(state,2,4)
+  6.     if "`design'"=="rank" replace x2=x1
+  7.     foreach est in twfe did2s bjs flex {
+  8.         capture quietly _didsuite_jk y x1 x2 `wopt', time(time) cluster(state) gvar(g) estimator(`est') datamode(rcs)
+  9.         local jkrc=_rc
+ 10.         if `jkrc' {
+ 11.             capture quietly _didsuite_eval y x1 x2 `wopt', time(time) cluster(state) gvar(g) estimator(`est') datamode(rcs)
+ 12.             assert _rc==`jkrc'
+ 13.             continue
+ 14.         }
+ 15.         matrix dels=r(deletions)
+ 16.         matrix diag=r(deletion_diagnostics)
+ 17.         assert r(df)==7
+ 18.         forvalues c=1/8 {
+ 19.             capture quietly _didsuite_eval y x1 x2 if state!=`c' `wopt', time(time) cluster(state) gvar(g) estimator(`est') datamode(rcs) deletion
+ 20.             local rc=_rc
+ 21.             if !`rc' & missing(r(estimate)) local rc=498
+ 22.             assert diag[`c',3]==`rc'
+ 23.             if !`rc' assert reldif(dels[`c',1],r(estimate))<1e-10
+ 24.         }
+ 25.     }
+ 26. }
+(160 real changes made)
+(640 real changes made)
+
+. 
+. // Incomplete batches fall back without omitting required deletions.
+. use `fixture', clear
+
+. keep if inlist(state,1,5)
+(480 observations deleted)
+
+. foreach est in twfe did2s bjs flex {
+  2.     _didsuite_jk y x1 x2, time(time) cluster(state) gvar(g) estimator(`est') datamode(rcs)
+  3.     matrix diag=r(deletion_diagnostics)
+  4.     assert rowsof(diag)==2
+  5.     assert missing(r(se))
+  6.     local index=0
+  7.     foreach c in 1 5 {
+  8.         local ++index
+  9.         capture quietly _didsuite_eval y x1 x2 if state!=`c', time(time) cluster(state) gvar(g) estimator(`est') datamode(rcs) deletion
+ 10.         local rc=_rc
+ 11.         if !`rc' & missing(r(estimate)) local rc=498
+ 12.         assert diag[`index',3]==`rc'
+ 13.     }
+ 14. }
+
+. 
+. // One paired assignment pass must equal two separate reference evaluations.
+. use `fixture', clear
+
+. matrix observed=(4,4,6,6,0,0,0,0)
+
+. matrix A=(0,4,4,6,6,0,0,0\0,0,4,4,6,6,0,0\0,0,0,4,4,6,6,0)
+
+. foreach est in twfe did2s bjs flex csdid stacked cdh undid didint {
+  2.     display "PREPARED_RI_MODEL `est'"
+  3.     local opts time(time) cluster(state) gvar(g) estimator(`est') datamode(rcs)
+  4.     if "`est'"=="csdid" local opts `opts' method(reg)
+  5.     if "`est'"=="stacked" local opts `opts' window(-1 2)
+  6.     if "`est'"=="cdh" {
+  7.         _didsuite_cdh y x1 x2, time(time) cluster(state) gvar(g) prepare(C)
+  8.         local opts `opts' cdheffects(3) cdhcache(C)
+  9.     }
+ 10.     quietly _didsuite_eval y x1 x2, `opts'
+ 11.     scalar full=r(estimate)
+ 12.     quietly _didsuite_ri y x1 x2, cluster(state) gvar(g) assignments(A) observed(observed) point(full) options(`opts') beta native
+ 13.     matrix vals=r(statistics)
+ 14.     matrix codes=r(return_codes)
+ 15.     local nativeok=(r(native_rc)==0)
+ 16.     assert r(beta_rc)==0
+ 17.     if inlist("`est'","undid","didint") assert r(native_rc)==198
+ 18.     forvalues b=1/3 {
+ 19.         mata: st_store(.,"g",st_matrix("A")[`b',st_data(.,"state")]')
+ 20.         quietly _didsuite_eval y x1 x2, `opts'
+ 21.         assert reldif(vals[`b',1],r(estimate))<1e-10
+ 22.         assert codes[`b',1]==0
+ 23.         capture quietly _didsuite_eval y x1 x2, `opts' native
+ 24.         if !_rc {
+ 25.             scalar stat=r(estimate)/r(native_se)
+ 26.             if `nativeok' & !missing(scalar(stat)) assert reldif(vals[`b',2],scalar(stat))<1e-10
+ 27.         }
+ 28.     }
+ 29.     mata: st_store(.,"g",st_matrix("observed")[1,st_data(.,"state")]')
+ 30. }
+PREPARED_RI_MODEL twfe
+PREPARED_RI_MODEL did2s
+PREPARED_RI_MODEL bjs
+PREPARED_RI_MODEL flex
+PREPARED_RI_MODEL csdid
+PREPARED_RI_MODEL stacked
+PREPARED_RI_MODEL cdh
+PREPARED_RI_MODEL undid
+PREPARED_RI_MODEL didint
+
+. 
+. // A zero native standard error must leave coefficient inference available.
+. replace y=0
+(640 real changes made)
+
+. scalar full=0
+
+. _didsuite_ri y, cluster(state) gvar(g) assignments(A) observed(observed) point(full) options(time(time) cluster(state) gvar(g) estimator(cdh) datamode(rcs) cdheffects(3)) beta native
+
+. assert r(beta_rc)==0
+
+. assert r(beta_p)==1
+
+. assert r(native_rc)==498
+
+. assert missing(r(native_p))
+
+. 
+. // Existing nonzero RI limitation remains unchanged.
+. capture didsuite y, time(time) cluster(state) gvar(g) estimators(cdh) inference(ri_beta) assignments(A) null(.7)
+
+. assert _rc==198
+
+. display "PREPARED_INFERENCE_TEST_PASS"
+PREPARED_INFERENCE_TEST_PASS
+
+. 
+end of do-file
+
+. local rc=_rc
+
+. capture log close _all

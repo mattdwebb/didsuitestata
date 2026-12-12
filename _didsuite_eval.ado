@@ -4,7 +4,7 @@ program define _didsuite_eval, rclass
     syntax varlist(min=1 numeric) [if] [in] [aw], TIME(varname numeric) ///
         CLuster(varname numeric) GVAR(varname numeric) ESTimator(string) ///
         [IVAR(varname) DATAMode(string) WINDOW(numlist integer min=2 max=2) ///
-        METHOD(string) CONTROLGroup(string) COHORTFirst AGGWeights(string) ORIGINALCS NATIVE DELETION CDHEffects(integer 0) ADOption(string)]
+        METHOD(string) CONTROLGroup(string) COHORTFirst AGGWeights(string) ORIGINALCS NATIVE DELETION CDHEffects(integer 0) ADOption(string) CDHCACHE(name)]
     marksample use, novarlist
     gettoken y x : varlist
     local wopt
@@ -19,7 +19,9 @@ program define _didsuite_eval, rclass
         }
         if `h'==0 local h=1
         local ctrl
-        if "`controlgroup'"!="" local ctrl controlgroup(`controlgroup')
+        if "`native'"=="" local ctrl point
+        if "`cdhcache'"!="" local ctrl `ctrl' cdhcache(`cdhcache')
+        if "`controlgroup'"!="" local ctrl `ctrl' controlgroup(`controlgroup')
         quietly _didsuite_cdh `varlist' if `use' `wopt', time(`time') cluster(`cluster') gvar(`gvar') effects(`h') `ctrl'
         return add
         exit

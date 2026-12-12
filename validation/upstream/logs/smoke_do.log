@@ -2,7 +2,7 @@
       name:  compatibility_evidence
        log:  $SCRATCH/smoke_do.log
   log type:  text
- opened on:  11 Dec 2026, 17:34:29
+ opened on:  11 Dec 2026, 19:47:00
 
 . display "LICENSED_STATA_VERSION=" c(stata_version)
 LICENSED_STATA_VERSION=18.5
@@ -59,7 +59,7 @@ LICENSED_STATA_VERSION=18.5
       name:  <unnamed>
        log:  $REPO\tests\smoke_results.log
   log type:  text
- opened on:  11 Dec 2026, 17:34:29
+ opened on:  11 Dec 2026, 19:47:01
 
 . set obs 225
 Number of observations (_N) was 0, now 225.
@@ -219,7 +219,7 @@ DIDSUITE_STATA_SMOKE_PASS
       name:  <unnamed>
        log:  $REPO\tests\smoke_results.log
   log type:  text
- closed on:  11 Dec 2026, 17:34:30
+ closed on:  11 Dec 2026, 19:47:02
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 . 

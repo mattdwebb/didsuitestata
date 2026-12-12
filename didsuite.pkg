@@ -7,6 +7,7 @@ f didsuite.ado
 f didsuite_discover.ado
 f _didsuite_eval.ado
 f _didsuite_jk.ado
+f _didsuite_ri.ado
 f didsuite.sthlp
 f LICENSE
 f _didsuite_csdid_comparison.ado
